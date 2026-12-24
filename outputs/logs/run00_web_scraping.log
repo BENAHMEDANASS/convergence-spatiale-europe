@@ -1,0 +1,106 @@
+[2026-12-20 15:37:36] INFO  Demarrage de 00_web_scraping_nuts2.R
+[2026-12-20 15:37:36] INFO  Racine du projet : C:/Users/MSI/Documents/project boumahdi
+[2026-12-20 15:37:36] INFO  R : R version 4.6.1 (2026-06-24 ucrt) | REFRESH_WEB = FALSE
+[2026-12-20 15:37:37] INFO  --- 1. Telechargement / cache HTML ---
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_gdp_regions_eu     <- wikipedia_gdp_regions_eu.html (404482 octets) | https://en.wikipedia.org/wiki/List_of_European_Union_regions_by_GDP
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_AT           <- wikipedia_nuts2_AT.html (178735 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Austria
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_BE           <- wikipedia_nuts2_BE.html (150617 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Belgium
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_BG           <- wikipedia_nuts2_BG.html (156066 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Bulgaria
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_HR           <- wikipedia_nuts2_HR.html (101213 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Croatia
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_CY           <- wikipedia_nuts2_CY.html (118328 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Cyprus
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_CZ           <- wikipedia_nuts2_CZ.html (133291 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Czechia
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_DK           <- wikipedia_nuts2_DK.html (141237 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Denmark
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_EE           <- wikipedia_nuts2_EE.html (134427 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Estonia
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_FI           <- wikipedia_nuts2_FI.html (107776 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Finland
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_FR           <- wikipedia_nuts2_FR.html (134203 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_France
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_DE           <- wikipedia_nuts2_DE.html (262660 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Germany
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_EL           <- wikipedia_nuts2_EL.html (128117 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Greece
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_HU           <- wikipedia_nuts2_HU.html (140282 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Hungary
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_IE           <- wikipedia_nuts2_IE.html (123755 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Ireland
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_IT           <- wikipedia_nuts2_IT.html (197794 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Italy
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_LV           <- wikipedia_nuts2_LV.html (95945 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Latvia
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_LT           <- wikipedia_nuts2_LT.html (108718 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Lithuania
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_LU           <- wikipedia_nuts2_LU.html (91343 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Luxembourg
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_MT           <- wikipedia_nuts2_MT.html (84298 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Malta
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_NL           <- wikipedia_nuts2_NL.html (105083 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_the_Netherlands
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_PL           <- wikipedia_nuts2_PL.html (129433 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Poland
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_PT           <- wikipedia_nuts2_PT.html (139955 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Portugal
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_RO           <- wikipedia_nuts2_RO.html (121573 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Romania
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_SK           <- wikipedia_nuts2_SK.html (87470 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Slovakia
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_SI           <- wikipedia_nuts2_SI.html (93793 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Slovenia
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_ES           <- wikipedia_nuts2_ES.html (254730 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Spain
+[2026-12-20 15:37:37] INFO  CACHE  wikipedia_nuts2_SE           <- wikipedia_nuts2_SE.html (144698 octets) | https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Sweden
+[2026-12-20 15:37:37] INFO  Pages disponibles : 28/28 (dont 28 depuis le cache)
+[2026-12-20 15:37:37] INFO  --- 2. Extraction de la table PIB ---
+[2026-12-20 15:37:37] INFO  Nombre de tables HTML detectees sur la page PIB : 2
+[2026-12-20 15:37:37] INFO  Table PIB retenue : classe 'sortable wikitable', dimensions brutes = 245 x 7
+[2026-12-20 15:37:37] INFO  Ligne d'en-tete repetee retiree : 245 -> 244 lignes de donnees
+[2026-12-20 15:37:37] INFO  Valeurs numeriques manquantes apres conversion : gdp_nominal_meur_2024=0, gdp_pps_meur_2024=0, gdp_pps_pc_eur_2024=0, gdp_pps_pc_pct_eu_2024=0, population_millions_2025=0
+[2026-12-20 15:37:37] INFO  Table PIB nettoyee : 244 lignes, 27 pays, 5 colonnes numeriques
+[2026-12-20 15:37:37] INFO  --- 3. Extraction des tables code/libelle des pages pays ---
+[2026-12-20 15:37:37] INFO  Table code/libelle AT :  9 codes NUTS 2
+[2026-12-20 15:37:37] INFO  Table code/libelle BE : 11 codes NUTS 2
+[2026-12-20 15:37:37] INFO  Table code/libelle BG :  6 codes NUTS 2
+[2026-12-20 15:37:37] INFO  Table code/libelle HR :  4 codes NUTS 2
+[2026-12-20 15:37:37] WARN  Aucune table code NUTS 2 exploitable : CY (NUTS_statistical_regions_of_Cyprus)
+[2026-12-20 15:37:37] INFO  Table code/libelle CZ :  8 codes NUTS 2
+[2026-12-20 15:37:37] INFO  Table code/libelle DK :  5 codes NUTS 2
+[2026-12-20 15:37:37] INFO  Table code/libelle EE :  1 codes NUTS 2
+[2026-12-20 15:37:37] INFO  Table code/libelle FI :  5 codes NUTS 2
+[2026-12-20 15:37:37] INFO  Table code/libelle FR : 27 codes NUTS 2
+[2026-12-20 15:37:37] INFO  Table code/libelle DE : 38 codes NUTS 2
+[2026-12-20 15:37:37] INFO  Table code/libelle EL : 13 codes NUTS 2
+[2026-12-20 15:37:37] INFO  Table code/libelle HU :  8 codes NUTS 2
+[2026-12-20 15:37:37] INFO  Table code/libelle IE :  3 codes NUTS 2
+[2026-12-20 15:37:37] INFO  Table code/libelle IT : 21 codes NUTS 2
+[2026-12-20 15:37:37] WARN  Aucune table code NUTS 2 exploitable : LV (NUTS_statistical_regions_of_Latvia)
+[2026-12-20 15:37:37] WARN  Aucune table code NUTS 2 exploitable : LT (NUTS_statistical_regions_of_Lithuania)
+[2026-12-20 15:37:37] WARN  Aucune table code NUTS 2 exploitable : LU (NUTS_statistical_regions_of_Luxembourg)
+[2026-12-20 15:37:37] WARN  Aucune table code NUTS 2 exploitable : MT (NUTS_statistical_regions_of_Malta)
+[2026-12-20 15:37:37] INFO  Table code/libelle NL : 12 codes NUTS 2
+[2026-12-20 15:37:37] INFO  Table code/libelle PL : 17 codes NUTS 2
+[2026-12-20 15:37:37] INFO  Table code/libelle PT :  9 codes NUTS 2
+[2026-12-20 15:37:37] WARN  Aucune table code NUTS 2 exploitable : RO (NUTS_statistical_regions_of_Romania)
+[2026-12-20 15:37:37] WARN  Aucune table code NUTS 2 exploitable : SK (NUTS_statistical_regions_of_Slovakia)
+[2026-12-20 15:37:37] WARN  Aucune table code NUTS 2 exploitable : SI (NUTS_statistical_regions_of_Slovenia)
+[2026-12-20 15:37:37] INFO  Table code/libelle ES : 19 codes NUTS 2
+[2026-12-20 15:37:37] INFO  Table code/libelle SE :  8 codes NUTS 2
+[2026-12-20 15:37:37] INFO  Pages pays avec table code NUTS 2 exploitable : 19/27
+[2026-12-20 15:37:37] INFO  --- 4. Appariement avec le panel ---
+[2026-12-20 15:37:37] INFO  Panel : 4956 lignes, 236 regions uniques, annees 2001-2021
+[2026-12-20 15:37:37] INFO  nuts2_sf : 236 regions ; panel == nuts2_sf : TRUE
+[2026-12-20 15:37:37] INFO  Alignement AT :  9 lignes PIB ->  9 codes (ordre intra-pays + liste codes page pays)
+[2026-12-20 15:37:37] INFO  Alignement BE : 11 lignes PIB -> 11 codes (ordre intra-pays + liste codes page pays)
+[2026-12-20 15:37:37] INFO  Alignement BG :  6 lignes PIB ->  6 codes (ordre intra-pays + liste codes page pays)
+[2026-12-20 15:37:37] INFO  Alignement CY :  1 lignes PIB ->  1 codes (ordre intra-pays + codes panel)
+[2026-12-20 15:37:37] INFO  Alignement CZ :  8 lignes PIB ->  8 codes (ordre intra-pays + liste codes page pays)
+[2026-12-20 15:37:37] INFO  Alignement DE : 38 lignes PIB -> 38 codes (ordre intra-pays + liste codes page pays)
+[2026-12-20 15:37:37] INFO  Alignement DK :  5 lignes PIB ->  5 codes (ordre intra-pays + liste codes page pays)
+[2026-12-20 15:37:37] INFO  Alignement EE :  1 lignes PIB ->  1 codes (ordre intra-pays + liste codes page pays)
+[2026-12-20 15:37:37] INFO  Alignement EL : 13 lignes PIB -> 13 codes (ordre intra-pays + liste codes page pays)
+[2026-12-20 15:37:37] INFO  Alignement ES : 19 lignes PIB -> 19 codes (ordre intra-pays + liste codes page pays)
+[2026-12-20 15:37:37] INFO  Alignement FI :  5 lignes PIB ->  5 codes (ordre intra-pays + liste codes page pays)
+[2026-12-20 15:37:37] INFO  Alignement FR : 27 lignes PIB -> 27 codes (ordre intra-pays + liste codes page pays)
+[2026-12-20 15:37:37] INFO  Alignement HR :  4 lignes PIB ->  4 codes (ordre intra-pays + liste codes page pays)
+[2026-12-20 15:37:37] INFO  Alignement HU :  8 lignes PIB ->  8 codes (ordre intra-pays + liste codes page pays)
+[2026-12-20 15:37:37] INFO  Alignement IE :  3 lignes PIB ->  3 codes (ordre intra-pays + liste codes page pays)
+[2026-12-20 15:37:37] INFO  Alignement IT : 21 lignes PIB -> 21 codes (ordre intra-pays + liste codes page pays)
+[2026-12-20 15:37:37] INFO  Alignement LT :  2 lignes PIB ->  2 codes (ordre intra-pays + codes panel)
+[2026-12-20 15:37:37] INFO  Alignement LU :  1 lignes PIB ->  1 codes (ordre intra-pays + codes panel)
+[2026-12-20 15:37:37] INFO  Alignement LV :  1 lignes PIB ->  1 codes (ordre intra-pays + codes panel)
+[2026-12-20 15:37:37] INFO  Alignement MT :  1 lignes PIB ->  1 codes (ordre intra-pays + codes panel)
+[2026-12-20 15:37:37] INFO  Alignement NL : 12 lignes PIB -> 12 codes (ordre intra-pays + liste codes page pays)
+[2026-12-20 15:37:37] INFO  Alignement PL : 17 lignes PIB -> 17 codes (ordre intra-pays + liste codes page pays)
+[2026-12-20 15:37:37] INFO  Alignement PT :  9 lignes PIB ->  9 codes (ordre intra-pays + liste codes page pays)
+[2026-12-20 15:37:37] INFO  Alignement RO :  8 lignes PIB ->  8 codes (ordre intra-pays + codes panel)
+[2026-12-20 15:37:37] INFO  Alignement SE :  8 lignes PIB ->  8 codes (ordre intra-pays + codes panel)
+[2026-12-20 15:37:37] INFO  Alignement SI :  2 lignes PIB ->  2 codes (ordre intra-pays + codes panel)
+[2026-12-20 15:37:37] INFO  Alignement SK :  4 lignes PIB ->  4 codes (ordre intra-pays + codes panel)
+[2026-12-20 15:37:37] INFO  Taux de correspondance panel : 236/236 = 100.00%
+[2026-12-20 15:37:37] INFO  Regions scrapees hors panel : 8 (ES70, FRY1, FRY2, FRY3, FRY4, FRY5, PT20, PT30)
+[2026-12-20 15:37:37] INFO  Regions du panel non appariees : 0
+[2026-12-20 15:37:37] INFO  Controle libelles page pays / table PIB : AT 9/9 ; BE 11/11 ; BG 4/6 ; CZ 8/8 ; DE 27/38 ; DK 1/5 ; EE 1/1 ; EL 13/13 ; ES 17/19 ; FI 5/5 ; FR 26/27 ; HR 4/4 ; HU 8/8 ; IE 3/3 ; IT 15/21 ; NL 12/12 ; PL 2/17 ; PT 2/9 ; SE NA/NA
+[2026-12-20 15:37:38] INFO  Ecrit : C:/Users/MSI/Documents/project boumahdi/data/raw/web_scraped_nuts2.csv (244 lignes)
+[2026-12-20 15:37:38] INFO  Ecrit : C:/Users/MSI/Documents/project boumahdi/outputs/tables/16_web_scraping_validation.csv (236 lignes)
+[2026-12-20 15:37:38] INFO  Ecrit : C:/Users/MSI/Documents/project boumahdi/outputs/tables/16_web_scraping_summary.txt
+[2026-12-20 15:37:38] INFO  Termine avec succes en 1.6 s

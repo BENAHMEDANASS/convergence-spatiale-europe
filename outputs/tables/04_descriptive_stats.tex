@@ -1,0 +1,26 @@
+% Tableau genere par 01_data_and_eda.R -- necessite \usepackage{booktabs} et \usepackage{graphicx}
+\begin{table}[!htbp]
+\centering
+\caption{Statistiques descriptives du panel cylindre (236 regions NUTS 2, 2001-2021).}
+\label{tab:descriptives}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Variable & N & Moyenne & Ecart-type & Min & Q1 & Mediane & Q3 & Max & Ecart-type inter & Ecart-type intra \\
+\midrule
+Croissance PIB reel/hab. g (\%) & 4956 & 1.36 & 3.92 & -23.26 & -0.30 & 1.43 & 3.21 & 71.87 & 1.48 & 3.63 \\
+PIB par habitant (EUR courants) & 4956 & 24 807 & 13 759.25 & 1 400 & 14 100 & 24 600 & 32 625 & 113 900 & 12 997.06 & 4 590.76 \\
+ln PIB/hab. initial (t-1) & 4956 & 9.896 & 0.697 & 7.170 & 9.525 & 10.090 & 10.367 & 11.535 & 0.659 & 0.232 \\
+Investissement FBCF/PIB (\%) & 4956 & 22.31 & 9.65 & 1.82 & 18.85 & 21.48 & 24.20 & 229.74 & 6.68 & 6.98 \\
+Croissance population (\%) & 4956 & 0.17 & 0.79 & -6.12 & -0.22 & 0.16 & 0.55 & 6.67 & 0.58 & 0.54 \\
+ln(0,05 + n\_it) & 4956 & -2.975 & 0.172 & -4.605 & -3.041 & -2.964 & -2.891 & -2.148 & 0.119 & 0.125 \\
+Education superieure 25-64 (\%) & 4956 & 25.26 & 9.51 & 5.20 & 18.17 & 24.70 & 31.10 & 60.60 & 8.04 & 5.10 \\
+R\&D / PIB (\%) & 4956 & 1.51 & 1.18 & 0.00 & 0.68 & 1.23 & 1.99 & 12.21 & 1.09 & 0.44 \\
+HRST (\% population, robustesse) & 4956 & 28.06 & 8.95 & 7.50 & 21.30 & 27.70 & 34.20 & 59.60 & 7.75 & 4.51 \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip
+\begin{minipage}{0.95\linewidth}\footnotesize g : croissance du PIB reel par habitant en pourcentage (croissance du PIB en volume moins croissance de la population). PIB/hab. en euros courants. Ecart-type inter = ecart-type des moyennes regionales ; intra = ecart-type des ecarts a la moyenne regionale. Sources : Eurostat, calculs de l'auteur.\end{minipage}
+\end{table}

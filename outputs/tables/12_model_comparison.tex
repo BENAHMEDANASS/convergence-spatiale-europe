@@ -1,0 +1,24 @@
+% Tableau genere par 02_models_and_tables.R -- necessite \usepackage{booktabs}
+\begin{table}[!htbp]
+\centering
+\caption{Comparaison des modeles : vraisemblance, criteres d'information et vitesse de convergence.}
+\label{tab:comparaison}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+Modele & $k$ & LogL & AIC & $\Delta$AIC & BIC & $\Delta$BIC & $R^2$ & $\rho$ ($Wy$) & $\lambda$ ($Wu$) & $b$ (\%/an) & Demi-vie (ans) \\
+\midrule
+FE (M1) & 6 & 11 005.2 & -21 998.5 & 852.7 & -21 959.4 & 813.7 & 0.049 &  &  & 3.46 & 20.2 \\
+SLX & 11 & 11 044.7 & -22 067.3 & 783.9 & -21 995.7 & 777.4 & 0.064 &  &  & 5.74 & 12.6 \\
+SAR & 7 & 11 393.8 & -22 773.6 & 77.6 & -22 728.1 & 45.0 & 0.240 & 0.502 &  & 2.55 & 27.5 \\
+SEM & 7 & 11 415.9 & -22 817.8 & 33.4 & -22 772.3 & 0.8 & 0.047 &  & 0.524 & 4.60 & 15.2 \\
+SDM & 12 & 11 437.6 & -22 851.2 & 0.0 & -22 773.1 & 0.0 & 0.255 & 0.511 &  & 5.81 & 12.0 \\
+SDEM & 12 & 11 434.0 & -22 844.0 & 7.2 & -22 765.9 & 7.2 & 0.062 &  & 0.513 & 5.85 & 11.9 \\
+SARAR & 8 & 11 419.8 & -22 823.7 & 27.5 & -22 771.6 & 1.5 & 0.001 & -0.172 & 0.620 & 5.05 & 13.8 \\
+GNS & 13 & 11 438.0 & -22 850.0 & 1.2 & -22 765.4 & 7.7 & 0.258 & 0.555 & -0.073 & 5.79 & 12.1 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.95\linewidth}\footnotesize $k$ = nombre de parametres estimes, variance $\sigma^2$ incluse ; AIC $= -2\,$LogL $+ 2k$ ; BIC $= -2\,$LogL $+ k \ln(NT)$. LogL = quasi-log-vraisemblance within calculee directement aux estimes pour tous les modeles (y compris les modeles a erreur spatiale, pour lesquels la valeur stockee par \texttt{splm} est erronee) ; $NT = 4956$. $\Delta$AIC et $\Delta$BIC sont relatifs au minimum de la colonne. $b$ et la demi-vie sont deduits de l'effet direct simule de $\ln y_0$ (tableau 11). FE (M1) : modele non spatial conditionnel ; SLX : modele non spatial avec $WX$ ; SARAR = SARMA (SAC) ; GNS = Manski.\end{minipage}
+\end{table}

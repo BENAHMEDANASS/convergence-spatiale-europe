@@ -1,0 +1,9 @@
+﻿"table","dataset","filtres","colonnes","n_lignes","n_geo","niveaux_geo","annee_min","annee_max","n_valeurs_na"
+"growth","nama_10r_2gvagr","na_item=B1GQ; unit=PCH_PRE","freq,na_item,unit",11200,448,"2:825 3:3050 4:7300 9:25",2000,2024,1425
+"gdp","nama_10r_2gdp","unit=EUR_HAB+MIO_EUR","freq,unit",23550,471,"2:1700 3:6350 4:15450 9:50",2000,2024,1704
+"gfcf","nama_10r_2gfcf","sector=S1; currency=MIO_EUR; nace_r2=TOTAL","freq,sector,currency,nace_r2",10275,411,"2:775 3:2750 4:6750",2000,2024,558
+"pop","demo_r_gind3","indic_de=GROWRT","freq,indic_de",57591,2133,"2:999 3:3429 4:9423 5:43740",2000,2026,11232
+"jan","demo_r_gind3","indic_de=JAN","freq,indic_de",57591,2133,"2:999 3:3429 4:9423 5:43740",2000,2026,9090
+"edu","edat_lfse_04","sex=T; age=Y25-64; isced11=ED5-8; unit=PC","freq,sex,isced11,age,unit",13312,512,"2:936 3:3198 4:9152 9:26",2000,2025,1629
+"rd","rd_e_gerdreg","sectperf=TOTAL; unit=PC_GDP","freq,sectperf,unit",29164,634,"2:1932 3:7314 4:19826 7:46 9:46",1980,2025,20870
+"hrst","hrst_st_rcat","category=HRST; unit=PC_POP","freq,category,unit",13824,512,"2:972 3:3321 4:9504 9:27",1999,2025,1727

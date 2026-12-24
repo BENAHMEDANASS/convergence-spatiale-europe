@@ -1,0 +1,1079 @@
+                                                                         Econométrie spatiale
+
+                                                                                                    Boumahdi Ilyes
+
+        * Ce document est sujet à enrichissement. Merci de m’envoyer toute remarque pouvant en améliorer le
+                                       contenu et la forme. Version : 05-01-26 15:13
+                        Supports du cours : https://sites.google.com/site/ilyesboumahdi/
+INSEA                                                                                                         2025-2026
+                                  Objectifs du module
+
+ Objectif principal
+   • Introduire les méthodes économétriques adaptées aux données spatiales.
+
+ Objectifs intermédiaires :
+   • Choisir les techniques appropriées en fonction de la nature de l’autocorrélation spatiale
+     des données et de la problématique.
+   • Juger de la pertinence des choix faits.
+   • TP sur des cas d’études spécifiques.
+
+
+
+
+INSEA
+  I        FONDEMENTS ET CONCEPTS                 PLAN
+  II       TYPES D’UNITÉS SPATIALES
+
+ III       MATRICE(S) DE « VOISINAGE »
+
+ IV        AUTOCORRÉLATION SPATIALE
+
+  V        MODÈLES SPATIAUX
+
+       1      SAR
+
+       2      SEM
+
+       3      SLX
+
+       4      SDM
+
+       5      SDEM
+
+       6      MANSKI
+
+       7      SARAR
+
+       8      SARMA
+
+  VI          ECONOMÉTRIE SPATIALE DES DONNÉES EN PANEL
+
+INSEA
+                       Chronogramme
+
+
+
+
+                                     Volume horaire (VH)
+Module
+                             Cours   TP    Evaluation   VH global
+Econométrie spatiale          10      6          2          18
+% VH                         56%     33%       11%         100%
+                                       Evaluation
+
+
+ TP ou cas d’étude par 5
+
+ TP en 4 pages : Résumé; problématique; méthode; données; résultats; discussions et
+  perspectives
+
+ Arrêt des groupes et des sujets le 19/12/2025.
+
+ Envoi des travaux le 26/12/2025
+
+ Présentation éventuellement d’une sélection de 8*15min=2h le 31/12/2025
+                                                      Références
+ Bibliographie :
+1.   Bivand, R. S., Pebesma, E. J., & Gomez-Rubio,V. (2013).Applied spatial data analysis with R. 2nd Edition. Springer.
+2.   Gaetan, C., & Guyon, X. (2010). Spatial statistics and modeling (Vol. 90). New York: Springer.
+
+
+ Webographie :
+1.   https://cran.r-project.org/web/packages/spdep/spdep.pdf
+2.   https://cran.r-project.org/web/packages/spatialreg/spatialreg.pdf
+
+
+
+
+ INSEA
+        Econométrie des données spatiales
+
+
+                        Fondements et concepts
+
+
+
+
+INSEA                                   2025-2026
+                                 Données spatiales :Trois raisons majeures
+1. Hypothèse d’indépendance non valide : Les attributs de l’observation i peuvent
+   influencer les attributs de j :
+ Données en coupe : Observations de N                           Données spatiales : Observations de N
+ individus statistiques à un moment donné.                      « individus » avec une configuration spatiale
+                                                                donnée à un moment donné.
+
+
+
+Observation Individu Variable endogène Y Variables exogènes X
+     1          1              y1        X11      X1j    X1n
+     2          2              y2        X21      X2j    X2n
+      .          .              .         .        .      .
+      .          .              .         .        .      .
+      .          .              .         .        .      .
+     i          i              yi        Xi1      Xij    Xin
+      .          .              .         .        .      .
+      .          .              .         .        .      .
+      .          .              .         .        .      .
+    N          N              yN         XN1      XNj    XNn
+                   Données spatiales :Trois raisons majeures
+2. Autocorrélation spatiale : L’ampleur et la direction de l’effet d’un traitement
+   peuvent varier dans l’espace.
+                    Données spatiales :Trois raisons majeures
+3. Biais de variable omise : Influences non observées ou latentes partagées par des
+   voisins.
+                           Données spatiales : Spécificités
+
+
+ Les valeurs observées à l’emplacement i dépendent de celles à l’emplacement j, et
+  vice-versa ⟹
+    • Le processus de génération de données (PGD) spatial est simultané.
+    • Selon l’ampleur de l’autocorrélation spatiale, la rétroaction simultanée peut
+      surpassée les voisins de premier ordre à ceux d’ordre supérieur avec une influence
+      de moins en moins intense.
+    • Le PGD spatial représente le résultat d’équilibre du processus spatial entre les
+      observations géolocalisées.
+                          Données spatiales : Spécificités
+
+
+ Conséquences directes : Autocorrélation spatiale
+⟹
+   • Variations observées ne sont pas toutes indépendantes : Eléments spatiaux
+     permanents (identifiables) sont à l’œuvre dans la variabilité observée.
+   • Précision (qualité de l’identification) inférieure à celle du même échantillon iid.
+   • Matrice variance-covariance n’est pas scalaire unité.
+⟹ Hypothèses MCO non valides.
+                      Données spatiales: Méthodes
+
+
+
+
+Hypothèses différentes sur les éléments spatiaux ⟹ Modèles différents ⟹
+                   Méthodes d’estimation différentes
+                            Données spatiales : Formats
+
+
+ Il existe de nombreux formats de données spatiales (SIG), mais le plus répandu est le
+  shapefile.
+ Les données spatiales sont répertoriées dans un ensemble de fichiers avec des
+  extensions différentes(.shp, .dbf, .prj...) mais portant le même nom.
+                        Données spatiales : Types et formats
+
+
+
+ Comparer les fichiers et les données spatiales du fichier shp et al. : UE Maroc.
+ https://sites.google.com/site/ilyesboumahdi/
+
+ Projeter sur Arcgis et sur R.
+
+ Boumahdi, I., Zaoujal, N. Is there a Proven Relationship Between the Economic
+ Complexity of Moroccan Regions and their Well-being?. J Knowl Econ (2024).
+ https://doi-org /10.1007/s13132-024-02115-4
+        Econométrie des données spatiales
+
+
+                         Types d’unités spatiales
+
+
+
+INSEA                                      2025-2026
+                        Données spatiales :Trois types majeurs
+1. Points géolocalisés : Forme la plus basique de données spatiales identifiés par une
+   paire de coordonnées (x : longitude , y : latitude), représentant des événements
+   (séisme), des postes d’observation (station météorologique), des individus (porteur
+   de smartphone), des établissements (hôtel), des villes ou tout autre objet discret
+   défini dans l’espace.
+              Offre touristique territoriale sur le web de l’Afrique du nord par catégorie
+
+
+
+
+                                        Source : (Boumahdi et al., 2025)
+                         Données spatiales :Trois types majeurs
+2. Polygone : Séquence de points géolocalisés connectés, qui peuvent être :
+   ► Fermés : Zone avec une surface définie (Région, province, commune, …).
+
+   Ou
+   ► Ouverts : ligne (rivière, ligne ferroviaire, …).
+
+    Découpage administratif et prix moyen   Réseau du transport terrestre entre Casablanca et Rabat
+      d’une nuitée en Afrique du nord
+
+
+
+
+        Source : (Boumahdi et al., 2025)                  Source : OpenStreetMap
+                        Données spatiales :Trois types majeurs
+3. Raster : Grille d’éléments discrets identiques et régulièrement espacés (pixels), dont
+   chacun enregistre une valeur généralement binaire (présence ou absence d’une
+   quantité d’intérêt). Issus du traitement d’images (de plus en plus satellites), elles
+   permettent d’enregistrer des propriétés variant en permanence dans l’espace
+   (élévation du terrain, relevées météorologiques, télédétection spatiale, ...).
+                       Intensité des lumières nocturnes entre Casablanca et Rabat
+
+
+
+
+         Source :VIIRS/NPP Bande de jour et de nuit quadrillée quotidienne 500 m Grille linéaire lat. lon. nuit
+                                  Données spatiales : Types et formats
+ Projeter sur le fichier de données spatiales de type raster Raster.R. https://sites.google.com/site/ilyesboumahdi/
+
+ Ouvrir la template word-Africa sur ArcMap. Projeter les points et les polygones ouverts (lignes : rivières, tropiques,
+  …) et fermés (lacs, pays, …). Ajouter une couche de données spatiales (Africa_Boundaries.shp) et associer un
+  fichier de données (Africa Infrastructure Development Index AIDI 2022.csv). Projeter AIDI pour l’Afrique puis
+  sélectionner la zone de l’Initiative Atlantique pour le Sahel.
+
+ Ajouter les régions du Maroc (polygones fermés Region.shp), les villes (points Toponymie.shp et faire une sélection
+  sur les villes Definition Query : "place" ='city‘), les routes (polygones ouverts ou plylines et faire une sélection sur
+  les autoroutes Definition Query : "highway" = 'motorway‘).
+
+ Inversement, aller sur https://lighttrends.lightpollutionmap.info/#zoom=5&lon=-6.74830&lat=28.88906 tracer un
+  polygone (un triangle autour d’Agadir par exemple) télécharger les coordonnées du polygone (remarquer qu’il est
+  fermé avec le dernier point semblable au premier)
+        Econométrie des données spatiales
+
+
+                       Matrice(s) de « voisinage »
+
+
+
+INSEA                                       2025-2026
+                    Matrice(s) de « voisinage » : Fondements et concepts
+ La diffusion spatiale prend la forme des liens entre les unités spatiales. Ces liens sont mis en évidence par des
+  pondérations dans des matrices de voisinage.
+
+ Plusieurs matrices de voisinage W, de taille N × N, dont les éléments diagonaux sont nuls, ont été proposées
+  dans la littérature pour mesurer la corrélation spatiale entre les territoires telles que les matrices de contiguïté
+  qui associent à chaque voisin immédiat la valeur 1 (et 0 dans le cas contraire), les k plus proches voisins, la
+  matrice de distance, ....
+
+ La plupart sont des matrices de pondération spatiale W basées sur des matrices de connectivité C binaire N ×
+  N, où i ϵ <1,N> et j ϵ <1,N> représentent les unités spatiales (pays, régions, communes, ….) :
+
+
+                                               1 𝑠𝑖 𝑖 𝑒𝑡 𝑗 𝑠𝑜𝑛𝑡 𝑐𝑜𝑛𝑛𝑒𝑐𝑡é𝑠
+                                        𝐶𝑖𝑗 = ቊ
+                                               0            𝑆𝑖𝑛𝑜𝑛
+
+ La nuance entre les matrices réside dans la définition de la « connexion ».
+           Matrice(s) de « voisinage » : Types de connectivité
+Queen : Bords et sommets communs                Rook : Bords communs
+
+
+
+
+      j        j        j                                  j
+      j        i        j                        j         i         j
+      j        j        j                                  j
+
+
+   Bishop : Sommets communs          Rook 2nd Ordre : Bords communs des 1er voisins
+                                                           k
+      j                 j                        k         j         k
+               i                       k         j         i         j         k
+      j                 j                        k         j         k
+                                                           k
+                    Matrice(s) de « voisinage » : Fondements et concepts
+ Une fois le choix de la connectivité établie, les indicateurs binaires sont convertis en pondérations wij de la
+  matrice W.
+
+ Les méthodes de conversion les plus répandues sont la distance inverse, exponentielles négatives de distance,
+  longueur de frontière commune, aire relative, accessibilité, ...
+
+ Le choix des pondérations est fait en concordance avec la conceptualisation théorique de la structure de
+  dépendance spatiale.
+
+ W est souvent standardisée, de sorte que σ𝑁
+                                            𝑗=1 𝑊𝑖𝑗 = 1, facilitant l’interprétation des variables spatialement
+
+  décalées WX comme une moyenne pondérée des valeurs voisines de cette variable X.
+
+ Ainsi, moins il y a de voisins, plus leur influence sur i est forte.
+                    Matrice(s) de « voisinage » : Fondements et concepts
+ Ces conceptions de la contiguïté sont pertinents lorsqu’il s'agit de grilles carrées régulières mais sont compromises
+  lorsque les unités spatiales sont des polygones irréguliers.
+
+ (Harris et al., 2011) ont mis en exergue l’estimation biaisée du débordement spatial due au choix à priori des matrices
+  W. Ils pointent la principale limite de l’utilisation de W, à savoir qu’elle synthétise en une seule variable pondérée
+  l’ensemble des interactions spatiales alors que les interactions peuvent être spécifiques à chaque région. Ils ont, dès
+  lors, relevé l’opportunité du choix de certains chercheurs d’introduire des variables proxies directement dans le
+  modèle économétrique.
+
+ (LeSage, 2008) atteste de ce potentiel mais relève les complications inhérentes en termes d’application. Il suggère, dès
+  lors, de se tenir aux matrices de voisinage, pour mettre en évidence les effets de débordement spatial, et propose une
+  démarche bayésienne pour le choix du nombre pertinent de voisins. Aussi, pour évaluer l’effet potentiel de
+  l’autocorrélation spatiale entre les régions, on peut considérer la matrice de voisinage des k plus proches voisins.
+                   Matrice(s) de « voisinage » : Fondements et concepts
+ Polygones voisins s’ils partagent une frontière commune : Inconvénient des unités sans voisins (îles) problématiques
+  pour l’estimation des poids spatiaux (zéro ou une valeur manquante) et les tests spatiaux.
+
+ La contiguïté n’est pas appropriée pour les unités spatiales « points », l’agrégation en polygones a du sens si le
+  phénomène sous-jacent est spatialement homogène dans l'espace ce qui n’est souvent pas le cas. Le niveau
+  d’agrégation affecte l’ampleur des tests spatiaux et des paramètres de régression estimés.
+
+ Voisins à distance minimale (entre capital ou centroïde ?), de sorte que toutes les unités ont des voisins, mais peut
+  donner lieu à des connexions non pertinentes.
+                   Matrice(s) de « voisinage » : Fondements et concepts
+ Les k plus proches voisins : (entre capital ou centroïde ?), de sorte que toutes les unités ont le même nombre k de
+  voisins, mais peut donner lieu à des connexions non pertinentes et ne pas refléter le niveau réel de l’isolement (d’une
+  unité spatiale. Exemple de la Guyane).
+                          Réseau des 3 plus proches voisins (centroïde) du Maroc et l’Europe
+
+
+
+
+                                               Source : (Boumahdi et al., 2021)
+                 Matrice(s) de « voisinage » : Au-delà de la géographie
+                                             Réseau de citations en science régionale
+
+
+ La    dépendance         spatiale   peut
+ transgresser les règles standards
+ de proximité géographique.
+
+ Toute         relation         dyadique
+ pertinente peut constituer la base
+ de la connectivité :
+
+    Individus : linkedin, citations,
+       filiation, …
+
+
+
+                                                        Source : (Boumahdi, 2023)
+                  Matrice(s) de « voisinage » : Au-delà de la géographie
+ Organisation nationale :Affiliation des entreprises, spécialisation commune, ….
+
+ Organisation internationale : Echanges commerciaux, ALE, organisation monétaire ou
+  économique commune, flux migratoires, …
+Réseau bipartite Régions-Activités des exportations         Réseau des ALE du Maroc
+          industrielles du Maroc en 2015
+
+
+
+
+                        Source : (Boumahdi et al., 2024)      Source : AMDIE
+                          Matrice(s) de « voisinage » : TP
+
+
+
+ Explorer et visualiser les différents types de matrices de voisinages fichiers des types
+ de         données           spatiales         Convergence          UE          Maroc.R.
+ https://sites.google.com/site/ilyesboumahdi/
+
+ Boumahdi, I., Zaoujal, N. Is there a Proven Relationship Between the Economic
+ Complexity of Moroccan Regions and their Well-being?. J Knowl Econ (2024).
+ https://doi-org /10.1007/s13132-024-02115-4
+        Econométrie des données spatiales
+
+
+                        Autocorrélation spatiale
+
+
+
+
+INSEA                                     2025-2026
+                  Autocorrélation spatiale : Fondements et concepts
+
+ L’autocorrélation spatiale fait référence à l’absence d’indépendance pour les variables
+ d’intérêt entre des unités spatiales « voisines ».
+
+ Elle est mesurée par des indices d’autocorrélation spatiale (globale ou locale) qui évaluent la
+ corrélation entre un phénomène d’intérêt et sa diffusion dans l’espace (Cliff et Ord, 1981).
+
+ Autrement, elle examine si la valeur observée d’une variable dans une unité spatiale donnée
+ est indépendante ou non des valeurs de cette même variable dans les unités spatiales
+ voisines.
+
+ Remarque : La littérature distingue l’autocorrélation spatiale de l’hétérogénéité spatiale (traité
+ par les méthodes économétriques standards), qui se traduit par une instabilité des
+ paramètres dans l’espace et/ou par l’hétéroscédasticité des erreurs (Le Gallo, 2004).
+                 Autocorrélation spatiale : Fondements et concepts
+
+ Une autocorrélation spatiale positive indique que des valeurs similaires (élevées ou faibles),
+ de la variables aléatoire d’intérêt, sont voisines donnant lieu à un phénomène de
+ concentration spatiale.
+
+ Une autocorrélation spatiale négative indique que les valeurs voisines (élevées ou faibles), de
+ la variable aléatoire d’intérêt, sont différentes donnant lieu à un phénomène de dispersion
+ spatiale.
+
+ Une autocorrélation spatiale nulle indique que le modèle spatial est aléatoire.
+
+ Dès lors, la présence d’autocorrélation spatiale (positive ou négative) pour une variable
+ d’intérêt induit une relation fonctionnelle entre une unité spatiale et ses « voisines » qu’il
+ convient de spécifier.
+               Autocorrélation spatiale globale : Indice I de Moran
+
+ Pour relever la pertinence de l’autocorrélation spatiale globale de la variable
+ d’intérêt y, un indice global de Moran (Moran, P.A.P., 1950) a été développé :
+
+
+                           𝑁      σ𝑖σ𝑗 𝑤𝑖𝑗 (𝑦𝑖 − 𝑦)
+                                                 ത (𝑦𝑗 − 𝑦ത൯
+                     I=
+                        σ𝑖 σ𝑗 𝑤𝑖𝑗       σ𝑗 (𝑦𝑗 − 𝑦ത൯ ²
+
+Où W est une matrice de voisinage W, de taille N × N.
+
+ L’indice I de Moran est ainsi le rapport entre le produit de la variable d’intérêt
+ et de son décalage spatial, avec le produit de la variable d’intérêt, ajusté des
+ pondérations spatiales.
+              Autocorrélation spatiale globale : Indice I de Moran
+
+
+                           𝑁      σ𝑖σ𝑗 𝑤𝑖𝑗 (𝑦𝑖 − 𝑦)
+                                                 ത (𝑦𝑗 − 𝑦ത൯
+                     I=
+                        σ𝑖 σ𝑗 𝑤𝑖𝑗       σ𝑗 (𝑦𝑗 − 𝑦ത൯ ²
+
+ L’indice I de Moran prend ses valeurs entre -1 (dispersion parfaite) et +1
+ (concentration parfaite) en passant par 0 (répartition spatiale aléatoire).
+
+ Une valeur proche de 1 (resp. 0 et -1) de l’indice d’autocorrélation spatiale I de
+ Moran sera ainsi synonyme de corrélation positive (resp. nulle et négative).
+              Autocorrélation spatiale globale : Indice I de Moran
+
+ Sous l’hypothèse H0 d’absence d’autocorrélation spatiale (I = 0):
+            −1
+   ► E(I) =     .
+            𝑁−1
+
+                     ∗  𝐼−𝐸 𝐼
+   ► La statistique 𝐼 =              𝑁 0,1 .
+                          𝜎𝐼    H0
+ Remarque : Une variante de Monte Carlo (Bivand & Wong, 2018) garantit la
+ robustesse si cette dernière hypothèse de normalité n’était pas satisfaite.
+              Autocorrélation spatiale globale : Indice C de Geary
+
+ L’indice C de Geary (Geary, R. C., 1954) est le rapport entre la somme des
+ différences au carré entre les paires de valeurs de la variable d’intérêt, avec le
+ produit de la variable d’intérêt, ajusté des pondérations spatiales :
+
+
+
+
+                            𝑁 − 1 σ𝑖 σ𝑗 𝑤𝑖𝑗 (𝑦𝑖 −𝑦𝑗 )2
+                       C=
+                          2 σ𝑖 σ𝑗 𝑤𝑖𝑗 σ𝑗 (𝑦𝑗 − 𝑦ത൯ ²
+                  Autocorrélation spatiale globale : Indice C de Geary
+
+
+                                     𝑁 − 1 σ𝑖 σ𝑗 𝑤𝑖𝑗 (𝑦𝑖 −𝑦𝑗 )2
+                                C=
+                                   2 σ𝑖 σ𝑗 𝑤𝑖𝑗 σ𝑗 (𝑦𝑗 − 𝑦ത൯ ²
+
+ L’indice C de Geary prend ses valeurs entre 0 (concentration parfaite) et 2 (dispersion parfaite)
+ en passant par 1 (répartition spatiale aléatoire).
+
+ Une valeur proche de 0 (resp. 1 et 2) de l’indice d’autocorrélation spatiale C de Geary sera
+ ainsi synonyme de corrélation positive (resp. nulle et négative).
+
+ Remarque :
+
+   ►   Une interprétation analogue à celle de I de Moran est possible pour la transformation 1-C.
+
+   ►   L’indice de Moran est préféré à celui de Geary étant donné sa grande stabilité générale
+       (Upton & Fingleton, 1985).
+             Autocorrélation spatiale locale : Fondements et concepts
+
+ L’indice globale donne une appréciation générale de l'autocorrélation spatiale alors qu’il est
+ calculé à partir des relations locales entre les valeurs observées, de la variable d’intérêt, dans
+ les unités spatiales et leurs voisines.
+
+ Les indices d’autocorrélation spatiale locaux ne sont autre qu’une décomposition de cet
+ indice global.
+
+ Ils permettent la détection de clusters (unités spatiales avec des voisins similaires) ou des
+ unités spatiales avec des voisins différents.
+                  Autocorrélation spatiale locale : Diagramme de Moran
+ Une approche intuitive et visuelle des autocorrélations spatiales locales est
+ possible grâce au Diagramme de Moran croisant les valeurs observées de la
+ variable d’intérêt y à leurs décalages spatiales Wy. Le coefficient I de Moran est
+ représenté par la pente de la relation linéaire entre les deux.
+     Diagramme de Moran de l’ISBE des 389 régions du Maroc et des 35 pays du benchmark en 2019
+                                                                         Régions ayant des ISBE élevés
+                                                                         et entourées de régions à ISBE
+                                                                         également élevés.
+
+
+
+
+  Régions ayant des ISBE faibles
+  et entourées de régions à ISBE
+  également faibles
+                                                                              Source : (Boumahdi, 2023)
+          Autocorrélation spatiale locale : Indice local Gi de Getis-Ord
+ Pour relever la pertinence de l’autocorrélation spatiale locale de la variable d’intérêt y
+ pour chaque unité spatiale i, un indice local Gi de Getis-Ord (Getis, A., & Ord, J. K.
+ 1992) a été développé :
+
+
+                                     σ𝑗 𝑤𝑖𝑗 𝑦𝑗 − 𝑦ത σ𝑗 𝑤𝑖𝑗
+                             𝐺𝑖 =
+                                               2
+                                      𝑁 σ𝑗 𝑤𝑖𝑗 − σ𝑗 𝑤𝑖𝑗 ²
+                                    𝑆
+                                              𝑁−1
+          Autocorrélation spatiale locale : Indice local Gi de Getis-Ord
+ Des valeurs positives élevées (hot spot) indiquent la possibilité d’un groupe local de
+ valeurs élevées de la variable analysé.
+
+ Des valeurs très faibles (cold spot) indiquent un groupe similaire de valeurs faibles.
+                    Autocorrélation spatiale locale : Indice local Ii de Moran
+ Pour relever la pertinence de l’autocorrélation spatiale locale de la variable d’intérêt y
+ pour chaque unité spatiale i, un indice local Ii de Moran (Anselin, 1995) (LISA : Local
+ Indicators of Spatial Association) a été développé :
+
+
+            𝑁      σ𝑖σ𝑗 𝑤𝑖𝑗 (𝑦𝑖 − 𝑦)
+                                  ത (𝑦𝑗 − 𝑦ത൯               ത σ𝑗 𝑤𝑖𝑗 (𝑦𝑗 − 𝑦)
+                                                     𝑁(𝑦𝑖 − 𝑦)             ത
+      I=                                      ՜ 𝐼𝑖 =
+         σ𝑖 σ𝑗 𝑤𝑖𝑗       σ𝑗 (𝑦𝑗 − 𝑦ത൯ ²       𝑖            σ𝑗 (𝑦𝑗 − 𝑦ത൯ ²
+
+            σ𝑖 𝐼𝑖
+Et I = σ σ
+        𝑖     𝑗 𝑤𝑖𝑗
+
+
+ L’interprétation et le test de l’indice local Ii de Moran se fait de même que celui de
+ l’indice global sous l’hypothèse d’une convergence asymptotique vers la loi normal
+ standard sous H0.
+                 Autocorrélation spatiale locale : Indice local Ii de Moran
+ Les indices positifs révèlent, des clusters locaux, soit le regroupement de valeurs similaires (élevées ou faibles)
+  alors que les indices négatifs révèlent le regroupement de valeurs différentes (valeurs élevées entourées de
+  valeurs faibles ou inversement).
+
+ Moran local mesure la similarité locale (clusters homogènes ou outliers) et Getis-Ord Gi met l’accent sur la
+  concentration spatiale de valeurs élevées ou faibles.
+    Statistique locale de Moran de l’ISBE des 389 régions du Maroc et des 35 pays du benchmark en 2019
+
+
+
+
+                                                                                        Source : (Boumahdi, 2023)
+                               Autocorrélation spatiale : TP
+
+
+
+ Tester l’autocorrélation spatiale de l’ISBE (Moran, Geary et leurs versions Monte
+ Carlo) Convergence UE Maroc.R. https://sites.google.com/site/ilyesboumahdi/
+
+ Visualiser le diagramme de Moran.
+
+ Faire les tests locaux et les visualiser.
+
+ Boumahdi, I., Zaoujal, N. Is there a Proven Relationship Between the Economic
+ Complexity of Moroccan Regions and their Well-being?. J Knowl Econ (2024).
+ https://doi-org /10.1007/s13132-024-02115-4
+        Econométrie des données spatiales
+
+
+                             Modèles spatiaux
+
+
+
+INSEA                                  2025-2026
+                                 Modèles spatiaux : Fondements
+ Modèle aspatial:
+   • Pour le modèle linéaire 𝑌 = 𝑋. 𝛽 + 𝑢, 𝑢 ∼ 𝑁(0, 𝜎 2 𝐼𝑁 )
+   L’estimateur des MCO est :
+                          𝛽መ = 𝐴𝑟𝑔𝑚𝑖𝑛 𝑢′ 𝑢 = (𝑋 ′ 𝑋)−1 𝑋 ′ 𝑌
+   • H1MCO∶ 𝑋 ′ 𝑋 inversible ⟹ Estimateur des MCO existe et est unique.
+   • H2MCO ∶ 𝑢 indépendante de X ⟹ Estimateur des MCO est sans biais.
+   • H1MCO , H2MCO, H3MCO et H4MCO ⟹ Estimateur des MCO est MELSB (Théorème de
+     Gauss-Markov).
+      Où
+           : Homoscédasticité 𝑉(𝑢𝑖 ) = 𝜎 2 ∀𝑖(Les erreurs sont identiquement distribuées)
+           H4MCO : Les erreurs sont indépendantes.
+              መ = 𝜎 2 (𝑋 ′ 𝑋)−1
+   • HMCO ⟹ 𝑉(𝛽)
+                          Modèles spatiaux : Fondements
+ Modèle spatial :
+                        𝑌 = 𝜌. 𝑊𝑌 + 𝑋. 𝛽 + 𝑢 , 𝑢 ∼ 𝑁(0, 𝜎 2 𝐼𝑁 )
+   𝜌 : Coefficient d’autocorrélation spatiale.
+   𝑊 : Matrice de voisinage.
+ Les valeurs observées de l’unité spatiale i dépendent de celles de l’unité spatiale
+  j, et inversement rendant le PGD spatial à effet simultané.
+ Les HMCO , notamment celle de l’indépendance, ne se sont plus vérifiées.
+⟹ Méthodes d’estimation adaptées.
+                         Modèles spatiaux : Fondements
+ Modèle spatial simplifié avec constante seulement autrement :
+                             𝑌 = 𝜌. 𝑊𝑌 + 𝐼𝑁 𝛽0 + 𝑢
+                            (𝐼𝑁 − 𝜌𝑊) 𝑌 = 𝐼𝑁 𝛽0 + 𝑢
+                   𝑌 = (𝐼𝑁 − 𝜌𝑊)−1 𝐼𝑁 𝛽0 + (𝐼𝑁 − 𝜌𝑊)−1 𝑢
+   Du moment que 𝜌 < 1, (𝐼𝑁 − 𝜌𝑊)−1 =σ+∞       𝑘=0 (𝜌𝑊) 𝑘
+
+                          +∞                +∞
+
+                     𝑌 = ෍ (𝜌𝑊)𝑘 𝐼𝑁 𝛽0 + ෍ (𝜌𝑊)𝑘 𝑢
+                         𝑘=0                𝑘=0
+                                     +∞             +∞
+
+                 𝑊 𝑘 𝐼𝑁 = 𝐼𝑁 ⇒ 𝑌 = ෍ 𝜌𝑘 𝐼𝑁 𝛽0 + ෍ (𝜌𝑊)𝑘 𝑢
+                                     𝑘=0           𝑘=0
+                                              +∞
+
+                       𝑌 = (1 − 𝜌)−1 𝐼𝑁 𝛽0 + ෍ (𝜌𝑊)𝑘 𝑢
+                                             𝑘=0
+                             Modèles spatiaux : Fondements
+                                                   +∞
+
+                             𝑌 = (1 − 𝜌)−1 𝐼𝑁 𝛽0 + ෍ (𝜌𝑊)𝑘 𝑢
+                                                    𝑘=0
+ Chaque observation d’une unité spatiale i dépend des perturbations associées aux voisins
+  de premier ordre 𝑊 et d’ordre supérieur 𝑊 𝑘 .
+ Soit une rétroaction simultanée avec une influence des voisins d’ordre supérieur qui
+  diminue lorsque 𝜌 est petit.
+ 𝜌, d’une manière analogue au taux d’actualisation pour les données temporelles, reflète la
+  décroissance de l’influence des unités spatiales éloignées.
+ Le PGD spatial est utile pour modéliser les effets de débordement spatial de et vers un lieu
+  d’origine i où l’impact initial s’est produit compte tenu de sa prise en compte de la
+  rétroaction simultanée.
+ Cette intuition du modèle spatial simplifié peut être généralisée au modèle complet avec
+  variables exogènes et rétroaction simultanée dans ces dernières ou dans les erreurs.
+                        Modèles spatiaux : Modèle spatial global
+
+ En tenant compte de l’autocorrélatrion spatiale, le modèle spatial global (Bivand,
+ 2021; Bivand et al., 2013; Bivand & Wong, 2018) est donné par :
+                  𝑌 = 𝜌. 𝑊𝑌 + 𝑋. 𝛽 + 𝑊𝑋. 𝜃 + 𝑢 et 𝑢 = 𝜆. 𝑊𝑢 + 𝜀
+
+   ►   β : vecteur des coefficients des variables explicatives exogènes ;
+   ►   ρ : coefficient relevant l’effet d’interaction endogène ie le coefficient
+       autorégressif spatial;
+   ►   θ : vecteur de dimension K (nombre de variables exogènes) lié aux effets
+       d’interaction exogène ;
+   ►   λ : coefficient de corrélation spatiale des erreurs.
+                         Modèles spatiaux : Identification
+
+ Ce modèle n’est identifiable que sous sa forme contrainte : θ = 0, λ = 0 ou ρ =
+ 0 et ce, suivant plusieurs démarches.
+
+ L’approche ascendante consiste à commencer avec le modèle non spatial.
+
+ Des tests du multiplicateur de Lagrange permettent de trancher entre les
+ modèles SAR, SEM ou OLS.
+              Modèles spatiaux : Identification entre SEM et SAR par test ML
+ On teste le SAR (Lmlag) (H0 : ρ =0) et SEM (Lmerr) (H0 : λ =0).
+
+Si on ne tranche pas entre les deux, on passe au choix avec les test robustes RLMerr (SEM) ou le RLMlag (SAR).
+
+ Si les deux sont significatifs, choisir le modèle avec la plus grande valeur pour la statistique du test sinon revoir la spécification du
+modèle.                         Approche ascendante de la détermination du modèle spatial
+
+                                                               𝑌 = 𝑋. 𝛽 + 𝜀
+
+
+
+                                             Robust LMρ Test                  Robust LMλ Test
+                                                 H0 : ρ=0                        H0 : λ =0
+
+                                                                ρ=0 et λ =0
+                            ρ≠0 et λ =0                                                            ρ=0 et λ ≠0
+                     ρ≠0 et λ ≠0 et LMρ >LMλ                                                ρ≠0 et λ ≠0 et LMρ < LMλ
+                                                               Modèle OLS
+                             Modèle SAR                                                             Modèle SEM
+                        𝑌 = 𝜌. 𝑊𝑌 + 𝑋. 𝛽 + 𝜀                                                        𝑌 = 𝑋. 𝛽 + 𝑢
+                                                                                                   𝑢 = 𝜆. 𝑊𝑢 + 𝜀
+        Econométrie des données spatiales
+
+
+                                Modèle SAR
+
+
+
+INSEA                                2025-2026
+                               Modèle SAR : Spécification
+
+ Le modèle spatial autorégressif (SAR) introduit la rétroaction spatiale
+ simultanée de la variable endogène :
+                     𝑌 = 𝜌. 𝑊𝑌 + 𝑋. 𝛽 + 𝑢 et, 𝑢 ∼ 𝑁(0, 𝜎 2 𝐼𝑁 )
+
+  ►   β : vecteur des coefficients des variables explicatives exogènes ;
+
+  ►   ρ : coefficient relevant l’effet d’interaction endogène ie le coefficient
+      autorégressif spatial;
+                           Modèle SAR : Spécification
+
+ Compte tenu de la transgression des hypothèses des MCO, le modèle SAR est
+ estimé par la méthode de maximum de vraisemblance dont les estimateurs ont
+ des   propriétés   asymptotiques       (convergence,   normalité   et   efficience
+ asymptotique) plus appropriées et plus efficaces en présence de termes
+ spatialement décalés (Anselin 1988).
+
+ Vu la présence d’une variable spatialement décalée WY, induisant un effet
+ multiplicateur global, les paramètres associés aux variables explicatives ne
+ s’interprètent pas comme dans le cadre classique du moment où :
+
+                                        ො −1 𝑋𝛽෡
+                             𝑌෠ = (𝐼𝑁 − 𝜌𝑊)
+                                Modèle SAR : Interprétation
+                                                 ො −1 𝑋𝛽෡
+                                      𝑌෠ = (𝐼𝑁 − 𝜌𝑊)
+
+ L’effet de la variation d’une variable exogène dans une unité spatiale est multidirectionnelle
+ avec un impact sur les voisins et une rétroaction en retour.
+
+ L’effet total moyen correspond à la moyenne de l’ensemble des termes de la matrice
+       ො −1 𝛽෡ , dont :
+ (𝐼𝑁 − 𝜌𝑊)
+
+   ►                                                                         ො −1 𝛽෡ .
+       Effet direct moyen : Moyenne des termes diagonaux de la matrice (𝐼𝑁 − 𝜌𝑊)
+
+   ►   Effet indirect moyen : Effet résiduel ou moyenne des termes non diagonaux de la matrice
+             ො −1 𝛽෡ .
+       (𝐼𝑁 − 𝜌𝑊)
+
+ L’effet induit par l’espace (Effet direct moyen - 𝛽෡ ) permet d’évaluer l’ampleur des effets de
+ rétroaction.
+                                    Modèle SAR : TP
+
+
+
+ Estimer le modèle SAR pour la convergence de l’ISBE entre les régions de l’UE et du
+ Maroc Convergence UE Maroc.R. https://sites.google.com/site/ilyesboumahdi/
+
+ Donner les effets spilovers directs et indirects des variables exogènes.
+
+ Evaluer sa pertinence par rapport au modèle MCO.
+
+ Boumahdi, I., Zaoujal, N. Is there a Proven Relationship Between the Economic
+ Complexity of Moroccan Regions and their Well-being?. J Knowl Econ (2024).
+ https://doi-org /10.1007/s13132-024-02115-4
+        Econométrie des données spatiales
+
+
+                                Modèle SEM
+
+
+
+INSEA                                2025-2026
+                              Modèle SEM : Spécification
+
+ Le modèle à autocorrélation spatiale des erreurs (Spatial Error Model SEM)
+ introduit le biais de l’hétérogénéité spatiale ou d’une variable latente
+ potentiellement omise (capital immatériel, notoriété locale, …) en l’imbriquant
+ dans le terme d’erreur avec ses décalages spatiaux :
+
+                  𝑌 = 𝑋. 𝛽 + 𝑢 , 𝑢 = 𝜆. 𝑊𝑢 + 𝜀 et 𝜀 ∼ 𝑁(0, 𝜎 2 𝐼𝑁 )
+
+  ►   β : vecteur des coefficients des variables explicatives exogènes ;
+  ►   λ : coefficient de corrélation spatiale des erreurs.
+                           Modèle SEM : Spécification
+
+ Même en supposant l’indépendance entre X et les erreurs, les estimations MCO
+ ne sont pas efficaces pour le SEM.
+
+ Le modèle SEM est estimé d’une manière itérative par la méthode de maximum
+ de vraisemblance.
+
+ Les estimateurs ont des propriétés asymptotiques plus efficaces (convergence,
+ normalité et efficience asymptotique) (Anselin 1988).
+                                        Modèle SEM : Estimation
+ Estimation itérative du modèle SEM par la méthode de maximum de vraisemblance :
+   ►   Estimation des résidus par une régression MCO de Y sur X : 𝜀 Ƹ = 𝑌෠ − 𝑋𝛽෡
+   ►   Estimation 𝜆 par MV en utilisant les résidus estimés par MCO et ce, en maximisant la fonction de log-
+       vraisemblance :
+                                                            𝜀 ′Ƹ 𝜀 Ƹ   𝑁
+                                 𝑁(1 + ln 2𝜋 )       𝑁 ln
+                                                            𝑁
+                        ln 𝐿 = −                  −                  + ෍ ln(1 − 𝜆𝑊𝑖 )
+                                         2                2
+                                                                  𝑖=1
+
+         • Réestimation de 𝛽 par MCG en utilisant 𝜆 estimé par MV dans la matrice de variance covariance :
+           𝜎 2 (𝐼𝑁 − 𝜆𝑊)−1 (𝐼𝑁 − 𝜆𝑊)′−1
+         • Réestimation des résidus issus de la régression MCG de Y sur X : 𝜀Ƹ = 𝑌෠ − 𝑋𝛽෡
+   ►   Refaire les itérations jusqu’à la convergence numérique (estimation inchangée de 𝛽 et 𝜀 entre les
+       itérations).
+         • Estimation de 𝜎 2 en utilisant 𝜆 estimé par MV et les résidus issus de la régression MCG finale.
+   ►   Si pas de convergence numérique, réestimation de 𝜆 par MV en utilisant les résidus estimés par la
+       dernière itération MCG et ce, en maximisant la fonction de log-vraisemblance.
+                            Modèle SEM : Interprétation
+
+ A la différence du modèle SAR, le SEM est un modèle linéaire normal généralisé
+ avec des perturbations spatiales n’impliquant pas des décalages spatiaux de la
+ variable dépendante.
+
+ Par conséquent, les paramètres β estimés peuvent être interprétés comme dans
+ le cadre classique du moment où :
+
+                                              መ −1 𝜀Ƹ
+                             𝑌෠ = 𝑋𝛽෡ + (𝐼𝑁 − 𝜆𝑊)
+
+ Ainsi, il existe un effet de diffusion spatiale lié aux autocorrélations des erreurs
+ mais sans pour autant que cet effet soit démultiplié comme dans le cas du
+ modèle SAR.
+                                 Modèle SEM : TP
+
+
+
+ Estimer le modèle SEM pour la convergence de l’ISBE entre les régions de l’UE et du
+ Maroc Convergence UE Maroc.R. https://sites.google.com/site/ilyesboumahdi/
+
+ Evaluer sa pertinence par rapport au modèle MCO et SAR.
+
+ Boumahdi, I., Zaoujal, N. Is there a Proven Relationship Between the Economic
+ Complexity of Moroccan Regions and their Well-being?. J Knowl Econ (2024).
+ https://doi-org /10.1007/s13132-024-02115-4
+        Econométrie des données spatiales
+
+
+                                Modèle SLX
+
+
+
+INSEA                                2025-2026
+                                Modèle SLX : Spécification
+
+ Le modèle à variables exogènes spatialement décalées (Spatially lagged X, SLX)
+  introduit des spillovers spatiaux à travers uniquement les variables exogènes :
+                       𝑌 = 𝑋𝛽 + 𝑊𝑋θ + 𝑢 et 𝑢 ∼ 𝑁(0, 𝜎 2 𝐼𝑁 )
+
+  ►   β : vecteur des coefficients des variables explicatives exogènes ;
+  ►   θ : vecteur de dimension K (nombre de variables exogènes) lié aux effets
+      d’interaction exogène ;
+ Les HMCO ne sont pas transgressées ⟹ Méthode MCO d’estimation adaptée au
+  SLX.
+                             Modèle SLX : Interprétation
+
+
+
+ L’effet total moyen correspond à la moyenne de l’ensemble des termes de la
+ matrice 𝐼𝑁 𝛽መ + 𝑊 𝜃෡ , dont :
+
+  ►                                                                      መ
+      Effet direct moyen : Moyenne des termes diagonaux de la matrice 𝐼𝑁 𝛽.
+
+  ►   Effet indirect moyen : Moyenne des termes non diagonaux de la matrice 𝑊 𝜃෡ .
+                                    Modèle SLX : TP
+
+
+
+ Estimer le modèle SLX pour la convergence de l’ISBE entre les régions de l’UE et du
+ Maroc Convergence UE Maroc.R. https://sites.google.com/site/ilyesboumahdi/
+
+ Donner les effets spilovers directs et indirects des variables exogènes.
+
+ Boumahdi, I., Zaoujal, N. Is there a Proven Relationship Between the Economic
+ Complexity of Moroccan Regions and their Well-being?. J Knowl Econ (2024).
+ https://doi-org /10.1007/s13132-024-02115-4
+        Econométrie des données spatiales
+
+
+                                Modèle SDM
+
+
+
+INSEA                                2025-2026
+                           Modèle SDM : Spécification
+ Au même titre que le SEM, le modèle SDM (Spatial Durbin Model) introduit le
+ biais de l’hétérogénéité spatiale ou d’une variable latente potentiellement omise
+ (capital immatériel, notoriété locale, …) à travers la corrélation des variables
+ exogènes aux résidus :
+
+         𝑌 = 𝑋. 𝛽 + 𝑢 , 𝑢 = 𝜆. 𝑊𝑢 + 𝜀 , 𝜀 = 𝑋𝜃 + 𝜐 et 𝜐 ∼ 𝑁(0, 𝜎 2 𝐼𝑁 )
+
+           𝑌 = 𝑋𝛽 + (𝐼𝑁 − 𝜆𝑊)−1 𝜀 = 𝑋𝛽 + 𝐼𝑁 − 𝜆𝑊 −1 𝑋𝜃 + 𝜐
+
+                  Y = 𝑋𝛽 + 𝐼𝑁 − 𝜆𝑊 −1 𝑋𝜃 + 𝐼𝑁 − 𝜆𝑊 −1 𝜐
+
+                     𝐼𝑁 − 𝜆𝑊 Y = 𝐼𝑁 − 𝜆𝑊 𝑋𝛽 + 𝑋𝜃 + 𝜐
+
+                    Y = 𝜆𝑊Y + 𝑋 𝛽 + 𝜃 + 𝑊𝑋 −𝜆𝛽 + 𝜐
+                           Modèle SDM : Spécification
+
+
+                       Y = 𝜆𝑊Y + 𝑋 𝛽 + 𝜃 + 𝑊𝑋 −𝜆𝛽 + 𝜐
+
+ Induisant un décalage spatial aussi bien pour la variable endogène que les
+ variables exogènes.
+                             Modèle SDM : Estimation
+
+ Le modèle SDM est estimé par la méthode de maximum de vraisemblance dont
+ les estimateurs ont des propriétés asymptotiques plus efficaces (Anselin 1988).
+
+ L’effet de la variation d’une variable exogène dans une unité spatiale est
+ multidirectionnelle avec un impact sur les voisins et une rétroaction en retour.
+                                 Modèle SDM : TP
+
+
+
+ Estimer le modèle SDM pour la convergence de l’ISBE entre les régions de l’UE et du
+ Maroc Convergence UE Maroc.R. https://sites.google.com/site/ilyesboumahdi/
+
+ Evaluer sa pertinence par rapport au modèle MCO, SEM et SAR.
+
+ Boumahdi, I., Zaoujal, N. Is there a Proven Relationship Between the Economic
+ Complexity of Moroccan Regions and their Well-being?. J Knowl Econ (2024).
+ https://doi-org /10.1007/s13132-024-02115-4
+        Econométrie des données spatiales
+
+
+                               Modèle SDEM
+
+
+
+INSEA                                2025-2026
+                           Modèle SDEM : Spécification
+ Le modèle SDEM (Spatial Durbin Error Model) introduit un décalage spatial aussi
+ bien pour les variables exogènes que les erreurs :
+
+             𝑌 = 𝑋𝛽 + 𝑊𝑋θ + 𝑢 , 𝑢 = 𝜆. 𝑊𝑢 + 𝜀 et 𝜀 ∼ 𝑁(0, 𝜎 2 𝐼𝑁 )
+
+ Remarque : les décalages spatiaux entre les variables endogènes et les erreurs
+ peuvent être différenciés en utilisant deux matrices de voisinages W différentes.
+
+ Le SDEM est estimé par la méthode de maximum de vraisemblance dont les
+ estimateurs ont des propriétés asymptotiques plus efficaces (Anselin 1988).
+                            Modèle SDEM : Interprétation
+
+
+
+ L’effet total moyen correspond à la moyenne de l’ensemble des termes de la
+ matrice 𝐼𝑁 𝛽መ + 𝑊 𝜃෡ , dont :
+
+  ►                                                                      መ
+      Effet direct moyen : Moyenne des termes diagonaux de la matrice 𝐼𝑁 𝛽.
+
+  ►   Effet indirect moyen : Moyenne des termes non diagonaux de la matrice 𝑊 𝜃෡ .
+                               Modèle SDEM : TP
+
+
+
+ Estimer le modèle SDEM pour la convergence de l’ISBE entre les régions de l’UE et
+ du Maroc Convergence UE Maroc.R. https://sites.google.com/site/ilyesboumahdi/
+
+ Evaluer sa pertinence par rapport au modèle MCO, SEM et SAR.
+
+ Boumahdi, I., Zaoujal, N. Is there a Proven Relationship Between the Economic
+ Complexity of Moroccan Regions and their Well-being?. J Knowl Econ (2024).
+ https://doi-org /10.1007/s13132-024-02115-4
+        Econométrie des données spatiales
+
+
+                              Modèle Manski
+
+
+
+INSEA                                2025-2026
+                             Modèle Manski : Spécification
+ Le modèle Manski (Modèle controversé non recommandé) inclus tous les décalages
+ spatiaux :
+
+              𝑌 = 𝜌. 𝑊𝑌 + 𝑋𝛽 + 𝑊𝑋θ + 𝑢 , 𝑢 = 𝜆. 𝑊𝑢 + 𝜀 et 𝜀 ∼ 𝑁(0, 𝜎 2 𝐼𝑁 )
+
+ Remarque : les décalages spatiaux des erreurs peuvent être différenciés en utilisant un
+ matrice de voisinages W différente de celle de X et Y.
+
+ Le modèle Manski est estimé par la méthode de maximum de vraisemblance.
+                                Modèle Manski : TP
+
+
+
+ Estimer le modèle Manski pour la convergence de l’ISBE entre les régions de l’UE et
+ du Maroc Convergence UE Maroc.R. https://sites.google.com/site/ilyesboumahdi/
+
+ Evaluer sa pertinence par rapport au modèle MCO, SEM, SDM et SAR.
+
+ Boumahdi, I., Zaoujal, N. Is there a Proven Relationship Between the Economic
+ Complexity of Moroccan Regions and their Well-being?. J Knowl Econ (2024).
+ https://doi-org /10.1007/s13132-024-02115-4
+        Econométrie des données spatiales
+
+
+                              Modèle SARAR
+
+
+
+INSEA                                2025-2026
+                             Modèle SARAR : Spécification
+ Le modèle SARAR (Spatial Autoregressive Autoregressive « Error process ») est le
+ modèle Manski sans décalage spatiale de la variable exogène.
+
+ Il introduit un décalage spatial aussi bien pour la variable endogène que les erreurs :
+
+                𝑌 = 𝜌. 𝑊𝑌 + 𝑋𝛽 + 𝑢 , 𝑢 = 𝜆. 𝑊𝑢 + 𝜀 et 𝜀 ∼ 𝑁(0, 𝜎 2 𝐼𝑁 )
+
+ Remarque : les décalages spatiaux entre la variable endogène et les erreurs peuvent
+ être différenciés en utilisant deux matrices de voisinages W différentes.
+
+ Le SARAR est estimé        par la méthode de maximum de vraisemblance dont les
+ estimateurs ont des propriétés asymptotiques plus efficaces (Anselin 1988).
+                               Modèle SARAR : TP
+
+
+
+ Estimer le modèle SARAR pour la convergence de l’ISBE entre les régions de l’UE et
+ du Maroc Convergence UE Maroc.R. https://sites.google.com/site/ilyesboumahdi/
+
+ Evaluer sa pertinence par rapport au modèle MCO, SEM, SDM et SAR.
+                                         𝛽
+ Boumahdi, I., Zaoujal, N. Is there a Proven Relationship Between the Economic
+ Complexity of Moroccan Regions and their Well-being?. J Knowl Econ (2024).
+ https://doi-org /10.1007/s13132-024-02115-4
+        Econométrie des données spatiales
+
+
+                              Modèle SARMA
+
+
+
+INSEA                                2025-2026
+                            Modèle SARMA : Spécification
+ Le modèle SARMA (Spatial Autoregressive Moving Average) et analogue au
+ SARAR. Il introduit également un décalage spatial aussi bien pour la variable
+ endogène que les erreurs :
+
+             𝑌 = 𝜌. 𝑊𝑌 + 𝑋𝛽 + 𝑢 , 𝑢 = 𝜆. 𝑊𝜀 + 𝜀 et 𝜀 ∼ 𝑁(0, 𝜎 2 𝐼𝑁 )
+
+ La différence réside dans la structure de l’erreur qui est plus local.
+
+ Remarque : les décalages spatiaux entre la variable endogène et les erreurs
+ peuvent être différenciés en utilisant deux matrices de voisinages W différentes.
+
+ Le SARMA est estimé par la méthode de maximum de vraisemblance dont les
+ estimateurs ont des propriétés asymptotiques plus efficaces (Anselin 1988).
+                               Modèle SARMA : TP
+
+
+
+ Estimer le modèle SARMA pour la convergence de l’ISBE entre les régions de l’UE et
+ du Maroc Convergence UE Maroc.R. https://sites.google.com/site/ilyesboumahdi/
+
+ Evaluer sa pertinence par rapport au modèle MCO, SEM, SDM et SAR.
+
+ Boumahdi, I., Zaoujal, N. Is there a Proven Relationship Between the Economic
+ Complexity of Moroccan Regions and their Well-being?. J Knowl Econ (2024).
+ https://doi-org /10.1007/s13132-024-02115-4
+        Econométrie spatiale
+
+                     Références
+
+
+
+INSEA                    2025-2026
+                                                      Références
+ Bibliographie :
+1.   Bivand, R. S., Pebesma, E. J., & Gomez-Rubio,V. (2013).Applied spatial data analysis with R. 2nd Edition. Springer.
+2.   Gaetan, C., & Guyon, X. (2010). Spatial statistics and modeling (Vol. 90). New York: Springer.
+
+
+ Webographie :
+1.   https://cran.r-project.org/web/packages/spdep/spdep.pdf
+2.   https://cran.r-project.org/web/packages/spatialreg/spatialreg.pdf
+
+
+
+
+ INSEA
+        Econométrie spatiale
+
+                   Boumahdi Ilyes
+
+
+
+
+INSEA                      2025-2026
+

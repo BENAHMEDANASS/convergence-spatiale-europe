@@ -1,0 +1,245 @@
+region,country,country_code,nuts2_code,gdp_nominal_meur_2024,gdp_pps_meur_2024,gdp_pps_pc_eur_2024,gdp_pps_pc_pct_eu_2024,population_millions_2025,population_2025,match_method,in_panel
+Burgenland,Austria,AT,AT11,11762,10384,34400,86,0.301,301000,ordre intra-pays + liste codes page pays,TRUE
+Lower Austria,Austria,AT,AT12,76878,67871,39300,98,1.727,1727000,ordre intra-pays + liste codes page pays,TRUE
+Vienna,Austria,AT,AT13,124868,110239,54600,137,2.028,2028000,ordre intra-pays + liste codes page pays,TRUE
+Carinthia,Austria,AT,AT21,28270,24958,43800,110,0.57,570000,ordre intra-pays + liste codes page pays,TRUE
+Styria,Austria,AT,AT22,63924,56435,44400,111,1.271,1271000,ordre intra-pays + liste codes page pays,TRUE
+Upper Austria,Austria,AT,AT31,82538,72868,47500,119,1.535,1535000,ordre intra-pays + liste codes page pays,TRUE
+Salzburg,Austria,AT,AT32,37663,33250,58100,146,0.572,572000,ordre intra-pays + liste codes page pays,TRUE
+Tyrol,Austria,AT,AT33,44805,39556,50900,128,0.777,777000,ordre intra-pays + liste codes page pays,TRUE
+Vorarlberg,Austria,AT,AT34,23214,20494,49900,125,0.411,411000,ordre intra-pays + liste codes page pays,TRUE
+Brussels,Belgium,BE,BE10,108153,96318,76000,190,1.271,1271000,ordre intra-pays + liste codes page pays,TRUE
+Antwerp,Belgium,BE,BE21,117767,104880,54100,135,1.947,1947000,ordre intra-pays + liste codes page pays,TRUE
+Limburg (Belgium),Belgium,BE,BE22,38231,34047,37500,94,0.909,909000,ordre intra-pays + liste codes page pays,TRUE
+East Flanders,Belgium,BE,BE23,78272,69707,44100,110,1.586,1586000,ordre intra-pays + liste codes page pays,TRUE
+Flemish Brabant,Belgium,BE,BE24,68662,61149,50900,127,1.205,1205000,ordre intra-pays + liste codes page pays,TRUE
+West Flanders,Belgium,BE,BE25,64564,57499,46700,117,1.234,1234000,ordre intra-pays + liste codes page pays,TRUE
+Walloon Brabant,Belgium,BE,BE31,28893,25732,61900,155,0.416,416000,ordre intra-pays + liste codes page pays,TRUE
+Hainaut,Belgium,BE,BE32,44184,39349,28800,72,1.369,1369000,ordre intra-pays + liste codes page pays,TRUE
+Liège,Belgium,BE,BE33,43415,38664,34200,86,1.131,1131000,ordre intra-pays + liste codes page pays,TRUE
+Luxembourg (Belgium),Belgium,BE,BE34,9719,8656,28900,72,0.299,299000,ordre intra-pays + liste codes page pays,TRUE
+Namur,Belgium,BE,BE35,18216,16222,31900,80,0.509,509000,ordre intra-pays + liste codes page pays,TRUE
+North West,Bulgaria,BG,BG31,6795,10997,16700,42,0.655,655000,ordre intra-pays + liste codes page pays,TRUE
+North Central,Bulgaria,BG,BG32,7226,11695,17300,43,0.673,673000,ordre intra-pays + liste codes page pays,TRUE
+North East,Bulgaria,BG,BG33,10324,16709,20200,51,0.826,826000,ordre intra-pays + liste codes page pays,TRUE
+South East,Bulgaria,BG,BG34,13272,21481,22600,57,0.953,953000,ordre intra-pays + liste codes page pays,TRUE
+South West,Bulgaria,BG,BG41,53168,86051,42600,107,2.022,2021999.9999999998,ordre intra-pays + liste codes page pays,TRUE
+South Central,Bulgaria,BG,BG42,13983,22632,17300,43,1.306,1306000,ordre intra-pays + liste codes page pays,TRUE
+Cyprus,Cyprus,CY,CY00,34770,38457,39500,99,0.982,982000,ordre intra-pays + codes panel,TRUE
+Prague,Czech Republic,CZ,CZ01,86596,106400,76600,192,1.397,1397000,ordre intra-pays + liste codes page pays,TRUE
+Central Bohemia,Czech Republic,CZ,CZ02,39719,48803,33400,84,1.466,1466000,ordre intra-pays + liste codes page pays,TRUE
+Southwest,Czech Republic,CZ,CZ03,31039,38137,30100,75,1.267,1267000,ordre intra-pays + liste codes page pays,TRUE
+Northwest,Czech Republic,CZ,CZ04,21909,26920,24400,61,1.101,1101000,ordre intra-pays + liste codes page pays,TRUE
+Northeast,Czech Republic,CZ,CZ05,37391,45942,29900,75,1.535,1535000,ordre intra-pays + liste codes page pays,TRUE
+Southeast,Czech Republic,CZ,CZ06,47587,58470,33500,84,1.746,1746000,ordre intra-pays + liste codes page pays,TRUE
+Central Moravia,Czech Republic,CZ,CZ07,29147,35813,29600,74,1.21,1210000,ordre intra-pays + liste codes page pays,TRUE
+Moravian-Silesian,Czech Republic,CZ,CZ08,27398,33664,28400,71,1.182,1182000,ordre intra-pays + liste codes page pays,TRUE
+Stuttgart (district),Germany,DE,DE11,285396,255408,61300,153,4.167,4167000,ordre intra-pays + liste codes page pays,TRUE
+Karlsruhe (district),Germany,DE,DE12,157762,141185,49600,124,2.848,2848000,ordre intra-pays + liste codes page pays,TRUE
+Freiburg (district),Germany,DE,DE13,108785,97354,41900,105,2.325,2325000,ordre intra-pays + liste codes page pays,TRUE
+Tubingen (district),Germany,DE,DE14,103529,92651,48700,122,1.904,1904000,ordre intra-pays + liste codes page pays,TRUE
+Upper Bavaria,Germany,DE,DE21,359141,321405,67700,170,4.764,4764000,ordre intra-pays + liste codes page pays,TRUE
+Lower Bavaria,Germany,DE,DE22,63132,56499,45000,113,1.259,1259000,ordre intra-pays + liste codes page pays,TRUE
+Upper Palatinate,Germany,DE,DE23,61170,54742,48900,122,1.121,1121000,ordre intra-pays + liste codes page pays,TRUE
+Upper Franconia,Germany,DE,DE24,51407,46005,43600,109,1.055,1055000,ordre intra-pays + liste codes page pays,TRUE
+Middle Franconia,Germany,DE,DE25,101079,90458,50400,126,1.795,1795000,ordre intra-pays + liste codes page pays,TRUE
+Lower Franconia,Germany,DE,DE26,67892,60759,46100,115,1.318,1318000,ordre intra-pays + liste codes page pays,TRUE
+Swabia,Germany,DE,DE27,93507,83682,43400,109,1.933,1933000,ordre intra-pays + liste codes page pays,TRUE
+Berlin,Germany,DE,DE30,207852,186012,50600,127,3.685,3685000,ordre intra-pays + liste codes page pays,TRUE
+Brandenburg,Germany,DE,DE40,97830,87550,34300,86,2.556,2556000,ordre intra-pays + liste codes page pays,TRUE
+Bremen,Germany,DE,DE50,41424,37071,52700,132,0.704,704000,ordre intra-pays + liste codes page pays,TRUE
+Hamburg,Germany,DE,DE60,162581,145498,78300,196,1.862,1862000,ordre intra-pays + liste codes page pays,TRUE
+Darmstadt (district),Germany,DE,DE71,266733,238707,59200,148,4.039,4038999.9999999995,ordre intra-pays + liste codes page pays,TRUE
+Gießen (district),Germany,DE,DE72,46317,41450,39800,100,1.04,1040000,ordre intra-pays + liste codes page pays,TRUE
+Kassel (district),Germany,DE,DE73,57802,51729,43100,108,1.2,1200000,ordre intra-pays + liste codes page pays,TRUE
+Mecklenburg-Vorpommern,Germany,DE,DE80,61593,55121,35000,88,1.573,1573000,ordre intra-pays + liste codes page pays,TRUE
+Braunschweig (district),Germany,DE,DE91,91587,81964,51500,129,1.589,1589000,ordre intra-pays + liste codes page pays,TRUE
+Hanover (district),Germany,DE,DE92,106077,94931,44700,112,2.123,2123000,ordre intra-pays + liste codes page pays,TRUE
+Lüneburg (district),Germany,DE,DE93,64918,58097,33700,84,1.721,1721000,ordre intra-pays + liste codes page pays,TRUE
+Weser-Ems,Germany,DE,DE94,120883,108181,42100,105,2.569,2569000,ordre intra-pays + liste codes page pays,TRUE
+Düsseldorf (district),Germany,DE,DEA1,271328,242818,46300,116,5.244,5244000,ordre intra-pays + liste codes page pays,TRUE
+Cologne (district),Germany,DE,DEA2,236726,211853,47300,118,4.486,4486000,ordre intra-pays + liste codes page pays,TRUE
+Münster (district),Germany,DE,DEA3,112830,100974,38000,95,2.659,2659000,ordre intra-pays + liste codes page pays,TRUE
+Detmold (district),Germany,DE,DEA4,98053,87750,42300,106,2.072,2072000,ordre intra-pays + liste codes page pays,TRUE
+Arnsberg (district),Germany,DE,DEA5,156494,140051,39200,98,3.571,3571000,ordre intra-pays + liste codes page pays,TRUE
+Koblenz (district),Germany,DE,DEB1,65059,58223,38100,95,1.53,1530000,ordre intra-pays + liste codes page pays,TRUE
+Trier (district),Germany,DE,DEB2,20653,18483,35100,88,0.525,525000,ordre intra-pays + liste codes page pays,TRUE
+Rheinhessen-Pfalz,Germany,DE,DEB3,99170,88750,42800,107,2.073,2073000,ordre intra-pays + liste codes page pays,TRUE
+Saarland,Germany,DE,DEC0,42757,38264,37800,95,1.012,1012000,ordre intra-pays + liste codes page pays,TRUE
+Dresden,Germany,DE,DED2,64937,58114,36600,92,1.584,1584000,ordre intra-pays + liste codes page pays,TRUE
+Chemnitz,Germany,DE,DED4,50776,45441,32700,82,1.386,1386000,ordre intra-pays + liste codes page pays,TRUE
+Leipzig,Germany,DE,DED5,46501,41615,38900,97,1.071,1071000,ordre intra-pays + liste codes page pays,TRUE
+Saxony-Anhalt,Germany,DE,DEE0,79577,71216,33300,83,2.135,2135000,ordre intra-pays + liste codes page pays,TRUE
+Schleswig-Holstein,Germany,DE,DEF0,127512,114114,38600,97,2.959,2959000,ordre intra-pays + liste codes page pays,TRUE
+Thuringia,Germany,DE,DEG0,78201,69984,33200,83,2.1,2100000,ordre intra-pays + liste codes page pays,TRUE
+Capital Region of Denmark,Denmark,DK,DK01,174136,134652,70100,175,1.93,1930000,ordre intra-pays + liste codes page pays,TRUE
+Zealand,Denmark,DK,DK02,39701,30699,36000,90,0.854,854000,ordre intra-pays + liste codes page pays,TRUE
+Southern Denmark,Denmark,DK,DK03,68822,53217,42900,107,1.24,1240000,ordre intra-pays + liste codes page pays,TRUE
+Central Jutland,Denmark,DK,DK04,76569,59208,43200,108,1.373,1373000,ordre intra-pays + liste codes page pays,TRUE
+North Jutland,Denmark,DK,DK05,30552,23625,39800,100,0.592,592000,ordre intra-pays + liste codes page pays,TRUE
+Estonia,Estonia,EE,EE00,39848,43379,31600,79,1.369,1369000,ordre intra-pays + liste codes page pays,TRUE
+Attica,Greece,EL,EL30,115495,140639,38200,96,3.764,3764000,ordre intra-pays + liste codes page pays,TRUE
+North Aegean,Greece,EL,EL41,3121,3801,16800,42,0.207,207000,ordre intra-pays + liste codes page pays,TRUE
+South Aegean,Greece,EL,EL42,7857,9567,27900,70,0.327,327000,ordre intra-pays + liste codes page pays,TRUE
+Crete,Greece,EL,EL43,12276,14949,23800,60,0.621,621000,ordre intra-pays + liste codes page pays,TRUE
+Eastern Macedonia and Thrace,Greece,EL,EL51,8588,10457,17800,45,0.565,565000,ordre intra-pays + liste codes page pays,TRUE
+Central Macedonia,Greece,EL,EL52,32902,40065,21900,55,1.772,1772000,ordre intra-pays + liste codes page pays,TRUE
+Western Macedonia,Greece,EL,EL53,4073,4959,19200,48,0.243,243000,ordre intra-pays + liste codes page pays,TRUE
+Epirus,Greece,EL,EL54,4770,5808,17800,45,0.324,324000,ordre intra-pays + liste codes page pays,TRUE
+Thessaly,Greece,EL,EL61,12079,14709,21000,53,0.676,676000,ordre intra-pays + liste codes page pays,TRUE
+Ionian Islands,Greece,EL,EL62,4151,5054,25300,63,0.198,198000,ordre intra-pays + liste codes page pays,TRUE
+Western Greece,Greece,EL,EL63,10223,12448,19500,49,0.635,635000,ordre intra-pays + liste codes page pays,TRUE
+Central Greece,Greece,EL,EL64,10718,13052,23900,60,0.507,507000,ordre intra-pays + liste codes page pays,TRUE
+Peloponnese,Greece,EL,EL65,10483,12765,22700,57,0.529,529000,ordre intra-pays + liste codes page pays,TRUE
+Galicia,Spain,ES,ES11,81840,91320,33700,84,2.714,2714000,ordre intra-pays + liste codes page pays,TRUE
+Asturias,Spain,ES,ES12,30012,33489,33100,83,1.015,1014999.9999999999,ordre intra-pays + liste codes page pays,TRUE
+Cantabria,Spain,ES,ES13,17700,19750,33400,84,0.593,593000,ordre intra-pays + liste codes page pays,TRUE
+Basque Country,Spain,ES,ES21,91613,102225,45800,115,2.242,2242000,ordre intra-pays + liste codes page pays,TRUE
+Navarre,Spain,ES,ES22,26619,29703,43600,109,0.683,683000,ordre intra-pays + liste codes page pays,TRUE
+La Rioja (Spain),Spain,ES,ES23,11112,12399,38100,95,0.326,326000,ordre intra-pays + liste codes page pays,TRUE
+Aragon,Spain,ES,ES24,49635,55385,40900,103,1.364,1364000,ordre intra-pays + liste codes page pays,TRUE
+Community of Madrid,Spain,ES,ES30,316193,352821,49900,125,7.113,7113000,ordre intra-pays + liste codes page pays,TRUE
+Castile and León,Spain,ES,ES41,73993,82564,34500,86,2.401,2401000,ordre intra-pays + liste codes page pays,TRUE
+Castile-La Mancha,Spain,ES,ES42,55560,61996,29300,73,2.126,2126000,ordre intra-pays + liste codes page pays,TRUE
+Extremadura,Spain,ES,ES43,26584,29663,28100,70,1.053,1053000,ordre intra-pays + liste codes page pays,TRUE
+Catalonia,Spain,ES,ES51,302304,337323,41800,105,8.124,8124000.000000001,ordre intra-pays + liste codes page pays,TRUE
+Valencian Community,Spain,ES,ES52,148284,165461,30800,77,5.425,5425000,ordre intra-pays + liste codes page pays,TRUE
+Balearic Islands,Spain,ES,ES53,44693,49870,40300,101,1.249,1249000,ordre intra-pays + liste codes page pays,TRUE
+Andalusia,Spain,ES,ES61,212359,236959,27400,69,8.676,8676000,ordre intra-pays + liste codes page pays,TRUE
+Region of Murcia,Spain,ES,ES62,42488,47410,30100,75,1.586,1586000,ordre intra-pays + liste codes page pays,TRUE
+Ceuta,Spain,ES,ES63,1923,2146,25700,64,0.083,83000,ordre intra-pays + liste codes page pays,TRUE
+Melilla,Spain,ES,ES64,1826,2037,23600,59,0.087,87000,ordre intra-pays + liste codes page pays,TRUE
+Canary Islands,Spain,ES,ES70,58145,64880,28900,72,2.258,2258000,ordre intra-pays + liste codes page pays,FALSE
+West Finland,Finland,FI,FI19,62179,51728,37000,93,1.399,1399000,ordre intra-pays + liste codes page pays,TRUE
+Helsinki-Uusimaa,Finland,FI,FI1B,108496,90260,51000,128,1.782,1782000,ordre intra-pays + liste codes page pays,TRUE
+South Finland,Finland,FI,FI1C,49395,41093,35700,89,1.151,1151000,ordre intra-pays + liste codes page pays,TRUE
+North & East Finland,Finland,FI,FI1D,54142,45042,35400,89,1.272,1272000,ordre intra-pays + liste codes page pays,TRUE
+Åland,Finland,FI,FI20,1633,1359,44400,111,0.03,30000,ordre intra-pays + liste codes page pays,TRUE
+Île-de-France,France,FR,FR10,865652,797013,64000,160,12.549,12549000,ordre intra-pays + liste codes page pays,TRUE
+Centre-Val de Loire,France,FR,FRB0,91467,84215,32600,82,2.588,2588000,ordre intra-pays + liste codes page pays,TRUE
+Burgundy,France,FR,FRC1,58023,53422,33000,83,1.621,1621000,ordre intra-pays + liste codes page pays,TRUE
+Franche-Comté,France,FR,FRC2,37752,34758,29400,74,1.175,1175000,ordre intra-pays + liste codes page pays,TRUE
+Lower Normandy,France,FR,FRD1,51149,47093,31900,80,1.486,1486000,ordre intra-pays + liste codes page pays,TRUE
+Upper Normandy,France,FR,FRD2,66564,61286,33000,83,1.864,1864000,ordre intra-pays + liste codes page pays,TRUE
+Nord-Pas-de-Calais,France,FR,FRE1,136523,125698,30800,77,4.065,4065000.0000000005,ordre intra-pays + liste codes page pays,TRUE
+Picardy,France,FR,FRE2,60808,55987,29200,73,1.908,1908000,ordre intra-pays + liste codes page pays,TRUE
+Alsace,France,FR,FRF1,75304,69333,35700,89,1.941,1941000,ordre intra-pays + liste codes page pays,TRUE
+Champagne-Ardenne,France,FR,FRF2,49671,45732,34800,87,1.296,1296000,ordre intra-pays + liste codes page pays,TRUE
+Lorraine,France,FR,FRF3,72857,67080,28800,72,2.312,2312000,ordre intra-pays + liste codes page pays,TRUE
+Pays de la Loire,France,FR,FRG0,147791,136072,34600,87,3.945,3945000,ordre intra-pays + liste codes page pays,TRUE
+Brittany,France,FR,FRH0,126549,116515,33700,84,3.489,3489000,ordre intra-pays + liste codes page pays,TRUE
+Aquitaine,France,FR,FRI1,135735,124972,34700,87,3.635,3635000,ordre intra-pays + liste codes page pays,TRUE
+Limousin,France,FR,FRI2,23258,21414,29500,74,0.729,729000,ordre intra-pays + liste codes page pays,TRUE
+Poitou-Charentes,France,FR,FRI3,64440,59331,32200,81,1.846,1846000,ordre intra-pays + liste codes page pays,TRUE
+Languedoc-Roussillon,France,FR,FRJ1,98094,90316,30400,76,2.997,2997000,ordre intra-pays + liste codes page pays,TRUE
+Midi-Pyrénées,France,FR,FRJ2,123658,113853,35600,89,3.208,3208000,ordre intra-pays + liste codes page pays,TRUE
+Auvergne,France,FR,FRK1,47249,43502,31700,79,1.368,1368000,ordre intra-pays + liste codes page pays,TRUE
+Rhône-Alpes,France,FR,FRK2,299156,275436,40000,100,6.901,6901000,ordre intra-pays + liste codes page pays,TRUE
+Provence-Alpes-Côte d'Azur,France,FR,FRL0,217942,200661,38500,96,5.285,5285000,ordre intra-pays + liste codes page pays,TRUE
+Corsica,France,FR,FRM0,13358,12299,34500,86,0.362,362000,ordre intra-pays + liste codes page pays,TRUE
+Guadeloupe,France,FR,FRY1,11878,10936,26800,67,0.413,413000,ordre intra-pays + liste codes page pays,FALSE
+Martinique,France,FR,FRY2,10480,9649,27500,69,0.359,359000,ordre intra-pays + liste codes page pays,FALSE
+French Guiana,France,FR,FRY3,5244,4828,16300,41,0.297,297000,ordre intra-pays + liste codes page pays,FALSE
+Réunion,France,FR,FRY4,24457,22518,25400,63,0.904,904000,ordre intra-pays + liste codes page pays,FALSE
+Mayotte,France,FR,FRY5,3786,3486,12000,30,0.329,329000,ordre intra-pays + liste codes page pays,FALSE
+Pannonian Croatia,Croatia,HR,HR02,14810,20715,21100,53,0.982,982000,ordre intra-pays + liste codes page pays,TRUE
+Adriatic Croatia,Croatia,HR,HR03,27579,38576,29200,73,1.322,1322000,ordre intra-pays + liste codes page pays,TRUE
+Zagreb,Croatia,HR,HR05,29117,40727,52500,131,0.777,777000,ordre intra-pays + liste codes page pays,TRUE
+Northern Croatia,Croatia,HR,HR06,14400,20142,25500,64,0.792,792000,ordre intra-pays + liste codes page pays,TRUE
+Budapest,Hungary,HU,HU11,80201,113254,67200,168,1.685,1685000,ordre intra-pays + liste codes page pays,TRUE
+Pest,Hungary,HU,HU12,24190,34160,25600,64,1.336,1336000,ordre intra-pays + liste codes page pays,TRUE
+Central Transdanubia,Hungary,HU,HU21,19575,27643,26200,66,1.051,1051000,ordre intra-pays + liste codes page pays,TRUE
+Western Transdanubia,Hungary,HU,HU22,18317,25866,26400,66,0.974,974000,ordre intra-pays + liste codes page pays,TRUE
+Southern Transdanubia,Hungary,HU,HU23,12024,16980,20000,50,0.845,845000,ordre intra-pays + liste codes page pays,TRUE
+Northern Hungary,Hungary,HU,HU31,14412,20351,18900,47,1.072,1072000,ordre intra-pays + liste codes page pays,TRUE
+Northern Great Plain,Hungary,HU,HU32,19685,27798,19900,50,1.39,1390000,ordre intra-pays + liste codes page pays,TRUE
+Southern Great Plain,Hungary,HU,HU33,17636,24904,21000,52,1.183,1183000,ordre intra-pays + liste codes page pays,TRUE
+Northern and Western,Ireland,IE,IE04,44933,38039,40000,100,0.958,958000,ordre intra-pays + liste codes page pays,TRUE
+Southern,Ireland,IE,IE05,182323,154350,86500,217,1.805,1805000,ordre intra-pays + liste codes page pays,TRUE
+Eastern and Midland,Ireland,IE,IE06,335539,284059,107200,268,2.675,2675000,ordre intra-pays + liste codes page pays,TRUE
+Piemonte,Italy,IT,ITC1,164165,171720,40400,101,4.251,4251000,ordre intra-pays + liste codes page pays,TRUE
+Aosta Valley,Italy,IT,ITC2,5852,6121,49900,125,0.122,122000,ordre intra-pays + liste codes page pays,TRUE
+Liguria,Italy,IT,ITC3,58959,61672,40900,102,1.51,1510000,ordre intra-pays + liste codes page pays,TRUE
+Lombardy,Italy,IT,ITC4,504730,527957,52700,132,10.033,10033000,ordre intra-pays + liste codes page pays,TRUE
+Abruzzo,Italy,IT,ITF1,40761,42636,33600,84,1.269,1269000,ordre intra-pays + liste codes page pays,TRUE
+Molise,Italy,IT,ITF2,7987,8354,29000,72,0.287,287000,ordre intra-pays + liste codes page pays,TRUE
+Campania,Italy,IT,ITF3,137511,143839,25700,64,5.582,5582000,ordre intra-pays + liste codes page pays,TRUE
+Puglia,Italy,IT,ITF4,94508,98857,25500,64,3.877,3877000,ordre intra-pays + liste codes page pays,TRUE
+Basilicata,Italy,IT,ITF5,15083,15778,29700,74,0.53,530000,ordre intra-pays + liste codes page pays,TRUE
+Calabria,Italy,IT,ITF6,40003,41844,22800,57,1.834,1834000,ordre intra-pays + liste codes page pays,TRUE
+Sicily,Italy,IT,ITG1,112030,117185,24500,61,4.787,4787000,ordre intra-pays + liste codes page pays,TRUE
+Sardinia,Italy,IT,ITG2,43468,45468,29000,73,1.562,1562000,ordre intra-pays + liste codes page pays,TRUE
+Autonomous Province of Bolzano - South Tyrol,Italy,IT,ITH1,33080,34602,64200,161,0.539,539000,ordre intra-pays + liste codes page pays,TRUE
+Autonomous Province of Trento,Italy,IT,ITH2,26056,27255,49900,125,0.546,546000,ordre intra-pays + liste codes page pays,TRUE
+Veneto,Italy,IT,ITH3,201246,210507,43400,109,4.853,4853000,ordre intra-pays + liste codes page pays,TRUE
+Friuli-Venezia Giulia,Italy,IT,ITH4,46602,48746,40800,102,1.193,1193000,ordre intra-pays + liste codes page pays,TRUE
+Emilia-Romagna,Italy,IT,ITH5,198395,207525,46600,117,4.461,4461000,ordre intra-pays + liste codes page pays,TRUE
+Toscana,Italy,IT,ITI1,143563,150170,41000,103,3.657,3657000,ordre intra-pays + liste codes page pays,TRUE
+Umbria,Italy,IT,ITI2,27674,28947,34000,85,0.851,851000,ordre intra-pays + liste codes page pays,TRUE
+Marche,Italy,IT,ITI3,50510,52834,35700,89,1.48,1480000,ordre intra-pays + liste codes page pays,TRUE
+Lazio,Italy,IT,ITI4,246487,257830,45100,113,5.709,5709000,ordre intra-pays + liste codes page pays,TRUE
+Sostinės regionas,Lithuania,LT,LT01,36174,46206,53000,133,0.876,876000,ordre intra-pays + codes panel,TRUE
+Central and Western Lithuania Region,Lithuania,LT,LT02,42822,54699,27100,68,2.013,2013000,ordre intra-pays + codes panel,TRUE
+Luxembourg,Luxembourg,LU,LU00,86180,66277,97700,245,0.681,681000,ordre intra-pays + codes panel,TRUE
+Latvia,Latvia,LV,LV00,40297,50983,27300,68,1.86,1860000,ordre intra-pays + codes panel,TRUE
+Malta,Malta,MT,MT00,23095,24985,43900,110,0.574,574000,ordre intra-pays + codes panel,TRUE
+Groningen,Netherlands,NL,NL11,32846,28166,46800,117,0.602,602000,ordre intra-pays + liste codes page pays,TRUE
+Friesland,Netherlands,NL,NL12,30149,25854,39100,98,0.664,664000,ordre intra-pays + liste codes page pays,TRUE
+Drenthe,Netherlands,NL,NL13,22581,19364,38300,96,0.506,506000,ordre intra-pays + liste codes page pays,TRUE
+Overijssel,Netherlands,NL,NL21,64470,55286,46400,116,1.195,1195000,ordre intra-pays + liste codes page pays,TRUE
+Gelderland,Netherlands,NL,NL22,114887,98520,45700,114,2.161,2161000,ordre intra-pays + liste codes page pays,TRUE
+Flevoland,Netherlands,NL,NL23,21879,18762,41300,103,0.456,456000,ordre intra-pays + liste codes page pays,TRUE
+North Holland,Netherlands,NL,NL32,243327,208662,69900,175,2.992,2992000,ordre intra-pays + liste codes page pays,TRUE
+Zeeland,Netherlands,NL,NL34,20626,17688,45100,113,0.392,392000,ordre intra-pays + liste codes page pays,TRUE
+Utrecht,Netherlands,NL,NL35,106260,91122,64900,162,1.409,1409000,ordre intra-pays + liste codes page pays,TRUE
+South Holland,Netherlands,NL,NL36,231245,198301,51500,129,3.863,3863000,ordre intra-pays + liste codes page pays,TRUE
+North Brabant,Netherlands,NL,NL41,171621,147171,55400,139,2.664,2664000,ordre intra-pays + liste codes page pays,TRUE
+Limburg (Netherlands),Netherlands,NL,NL42,58267,49966,44100,110,1.135,1135000,ordre intra-pays + liste codes page pays,TRUE
+Lesser Poland,Poland,PL,PL21,69015,95612,28100,70,3.319,3319000,ordre intra-pays + liste codes page pays,TRUE
+Silesian,Poland,PL,PL22,97391,134924,31400,79,4.19,4190000.0000000005,ordre intra-pays + liste codes page pays,TRUE
+Greater Poland,Poland,PL,PL41,83567,115773,32900,82,3.433,3433000,ordre intra-pays + liste codes page pays,TRUE
+West Pomeranian,Poland,PL,PL42,30031,41604,25700,64,1.571,1571000,ordre intra-pays + liste codes page pays,TRUE
+Lubusz,Poland,PL,PL43,17660,24466,25000,63,0.943,943000,ordre intra-pays + liste codes page pays,TRUE
+Lower Silesian,Poland,PL,PL51,70200,97254,33300,83,2.798,2798000,ordre intra-pays + liste codes page pays,TRUE
+Opole,Poland,PL,PL52,16562,22945,25300,63,0.884,884000,ordre intra-pays + liste codes page pays,TRUE
+Kuyavian-Pomeranian,Poland,PL,PL61,35719,49484,25300,63,1.92,1920000,ordre intra-pays + liste codes page pays,TRUE
+Warmian-Masurian,Poland,PL,PL62,20994,29085,22200,56,1.286,1286000,ordre intra-pays + liste codes page pays,TRUE
+Pomeranian,Poland,PL,PL63,50993,70644,29900,75,2.297,2297000,ordre intra-pays + liste codes page pays,TRUE
+Łódź,Poland,PL,PL71,50902,70518,29600,74,2.312,2312000,ordre intra-pays + liste codes page pays,TRUE
+Holy Cross,Poland,PL,PL72,19642,27212,24000,60,1.112,1112000,ordre intra-pays + liste codes page pays,TRUE
+Lublin,Poland,PL,PL81,31361,43447,22100,55,1.92,1920000,ordre intra-pays + liste codes page pays,TRUE
+Subcarpathian,Poland,PL,PL82,32683,45279,22900,57,1.947,1947000,ordre intra-pays + liste codes page pays,TRUE
+Podlaskie,Poland,PL,PL84,19131,26503,24300,61,1.073,1073000,ordre intra-pays + liste codes page pays,TRUE
+Warsaw,Poland,PL,PL91,156556,216890,62800,157,3.298,3298000,ordre intra-pays + liste codes page pays,TRUE
+Masovian Regional,Poland,PL,PL92,46085,63845,28500,71,2.185,2185000,ordre intra-pays + liste codes page pays,TRUE
+Northern Portugal,Portugal,PT,PT11,85749,104234,28300,71,3.692,3692000,ordre intra-pays + liste codes page pays,TRUE
+Algarve,Portugal,PT,PT15,14312,17397,35600,89,0.492,492000,ordre intra-pays + liste codes page pays,TRUE
+Central Portugal,Portugal,PT,PT19,39654,48202,28200,71,1.717,1717000,ordre intra-pays + liste codes page pays,TRUE
+Greater Lisbon,Portugal,PT,PT1A,90686,110234,51500,129,2.156,2156000,ordre intra-pays + liste codes page pays,TRUE
+Setúbal Peninsula,Portugal,PT,PT1B,15320,18623,22100,55,0.848,848000,ordre intra-pays + liste codes page pays,TRUE
+Alentejo,Portugal,PT,PT1C,12035,14630,30800,77,0.474,474000,ordre intra-pays + liste codes page pays,TRUE
+West and Tagus Valley,Portugal,PT,PT1D,18227,22156,25800,65,0.865,865000,ordre intra-pays + liste codes page pays,TRUE
+Autonomous Region of the Azores,Portugal,PT,PT20,5753,6993,29000,73,0.241,241000,ordre intra-pays + liste codes page pays,FALSE
+Autonomous Region of Madeira,Portugal,PT,PT30,7486,9100,35300,88,0.259,259000,ordre intra-pays + liste codes page pays,FALSE
+North West,Romania,RO,RO11,43372,71927,28300,71,2.544,2544000,ordre intra-pays + codes panel,TRUE
+Centre,Romania,RO,RO12,39265,65116,28400,71,2.291,2291000,ordre intra-pays + codes panel,TRUE
+North East,Romania,RO,RO21,37486,62166,19300,48,3.218,3218000,ordre intra-pays + codes panel,TRUE
+South East,Romania,RO,RO22,33308,55237,23600,59,2.331,2331000,ordre intra-pays + codes panel,TRUE
+South - Muntenia,Romania,RO,RO31,37228,61738,21800,55,2.825,2825000,ordre intra-pays + codes panel,TRUE
+Bucharest - Ilfov,Romania,RO,RO32,104409,173148,75000,188,2.313,2313000,ordre intra-pays + codes panel,TRUE
+South West - Oltenia,Romania,RO,RO41,26769,44393,24000,60,1.848,1848000,ordre intra-pays + codes panel,TRUE
+West,Romania,RO,RO42,31585,52379,31300,78,1.671,1671000,ordre intra-pays + codes panel,TRUE
+Stockholm,Sweden,SE,SE11,179240,151378,61100,153,2.473,2473000,ordre intra-pays + codes panel,TRUE
+East Middle Sweden,Sweden,SE,SE12,81293,68656,38600,97,1.771,1771000,ordre intra-pays + codes panel,TRUE
+Småland and the islands,Sweden,SE,SE21,39024,32958,37200,93,0.88,880000,ordre intra-pays + codes panel,TRUE
+South Sweden,Sweden,SE,SE22,72117,60907,38300,96,1.585,1585000,ordre intra-pays + codes panel,TRUE
+West Sweden,Sweden,SE,SE23,107555,90836,42700,107,2.117,2117000,ordre intra-pays + codes panel,TRUE
+North Middle Sweden,Sweden,SE,SE31,34528,29161,33900,85,0.854,854000,ordre intra-pays + codes panel,TRUE
+Middle Norrland,Sweden,SE,SE32,17686,14937,39700,99,0.374,374000,ordre intra-pays + codes panel,TRUE
+Upper Norrland,Sweden,SE,SE33,27126,22909,43100,108,0.529,529000,ordre intra-pays + codes panel,TRUE
+Eastern Slovenia,Slovenia,SI,SI03,28173,32102,28800,72,1.113,1113000,ordre intra-pays + codes panel,TRUE
+Western Slovenia,Slovenia,SI,SI04,39245,44717,44100,110,1.017,1016999.9999999999,ordre intra-pays + codes panel,TRUE
+Bratislava Region,Slovakia,SK,SK01,36497,45609,61000,153,0.736,736000,ordre intra-pays + codes panel,TRUE
+Western Slovakia,Slovakia,SK,SK02,40573,50704,28000,70,1.797,1797000,ordre intra-pays + codes panel,TRUE
+Central Slovakia,Slovakia,SK,SK03,25828,32277,24700,62,1.297,1297000,ordre intra-pays + codes panel,TRUE
+Eastern Slovakia,Slovakia,SK,SK04,27310,34129,21400,54,1.588,1588000,ordre intra-pays + codes panel,TRUE

@@ -1,0 +1,35 @@
+% Tableau genere par 02_models_and_tables.R -- necessite \usepackage{booktabs}
+\begin{table}[!htbp]
+\centering
+\caption{Modeles spatiaux de panel : coefficients estimes (ecarts-types entre parentheses).}
+\label{tab:modeles_spatiaux}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Param\`etre & SLX & SAR & SEM & SDM & SDEM & SARAR & GNS \\
+\midrule
+$\rho$ ($Wy$) &  & \shortstack{0.502***\\(0.016)} &  & \shortstack{0.511***\\(0.016)} &  & \shortstack{-0.172***\\(0.059)} & \shortstack{0.555***\\(0.048)} \\
+$\lambda$ ($Wu$) &  &  & \shortstack{0.524***\\(0.016)} &  & \shortstack{0.513***\\(0.016)} & \shortstack{0.620***\\(0.033)} & \shortstack{-0.073\\(0.077)} \\
+$\ln y_0$ & \shortstack{-0.0559***\\(0.0105)} & \shortstack{-0.0238***\\(0.0025)} & \shortstack{-0.0448***\\(0.0037)} & \shortstack{-0.0579***\\(0.0048)} & \shortstack{-0.0568***\\(0.0045)} & \shortstack{-0.0491***\\(0.0042)} & \shortstack{-0.0577***\\(0.0050)} \\
+Invest. (\% PIB) & \shortstack{0.00020\\(0.00014)} & \shortstack{0.00014***\\(0.00005)} & \shortstack{0.00006\\(0.00005)} & \shortstack{0.00011**\\(0.00005)} & \shortstack{0.00015***\\(0.00005)} & \shortstack{0.00005\\(0.00005)} & \shortstack{0.00011**\\(0.00005)} \\
+Pop. (log) & \shortstack{-0.0178***\\(0.0063)} & \shortstack{-0.0174***\\(0.0028)} & \shortstack{-0.0187***\\(0.0034)} & \shortstack{-0.0172***\\(0.0035)} & \shortstack{-0.0186***\\(0.0034)} & \shortstack{-0.0179***\\(0.0036)} & \shortstack{-0.0170***\\(0.0037)} \\
+Educ. (\%) & \shortstack{-0.00001\\(0.00020)} & \shortstack{-0.00014\\(0.00013)} & \shortstack{-0.00006\\(0.00014)} & \shortstack{-0.00002\\(0.00014)} & \shortstack{-0.00002\\(0.00014)} & \shortstack{-0.00004\\(0.00014)} & \shortstack{-0.00003\\(0.00015)} \\
+R\&D (\% PIB) & \shortstack{-0.00026\\(0.00099)} & \shortstack{-0.00031\\(0.00082)} & \shortstack{-0.00023\\(0.00080)} & \shortstack{-0.00038\\(0.00081)} & \shortstack{-0.00049\\(0.00087)} & \shortstack{-0.00023\\(0.00081)} & \shortstack{-0.00037\\(0.00085)} \\
+$W\ln y_0$ & \shortstack{0.0257**\\(0.0127)} &  &  & \shortstack{0.0429***\\(0.0055)} & \shortstack{0.0275***\\(0.0063)} &  & \shortstack{0.0440***\\(0.0060)} \\
+$W$ invest. & \shortstack{0.00091***\\(0.00026)} &  &  & \shortstack{0.00050***\\(0.00011)} & \shortstack{0.00053***\\(0.00013)} &  & \shortstack{0.00049***\\(0.00011)} \\
+$W$ pop. & \shortstack{-0.0205**\\(0.0081)} &  &  & \shortstack{-0.0018\\(0.0051)} & \shortstack{-0.0106\\(0.0068)} &  & \shortstack{-0.0008\\(0.0054)} \\
+$W$ educ. & \shortstack{-0.00000\\(0.00042)} &  &  & \shortstack{0.00002\\(0.00024)} & \shortstack{-0.00010\\(0.00033)} &  & \shortstack{0.00003\\(0.00024)} \\
+$W$ R\&D & \shortstack{-0.00094\\(0.00175)} &  &  & \shortstack{-0.00113\\(0.00161)} & \shortstack{-0.00134\\(0.00213)} &  & \shortstack{-0.00110\\(0.00163)} \\
+\midrule
+$\sigma^2$ & 0.00068 & 0.00056 & 0.00055 & 0.00055 & 0.00055 & 0.00054 & 0.00054 \\
+\midrule
+LogL & 11 044.7 & 11 393.8 & 11 415.9 & 11 437.6 & 11 434.0 & 11 419.8 & 11 438.0 \\
+AIC & -22 067.3 & -22 773.6 & -22 817.8 & -22 851.2 & -22 844.0 & -22 823.7 & -22 850.0 \\
+BIC & -21 995.7 & -22 728.1 & -22 772.3 & -22 773.1 & -22 765.9 & -22 771.6 & -22 765.4 \\
+$R^2$ & 0.064 & 0.240 & 0.047 & 0.255 & 0.062 & 0.001 & 0.258 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.95\linewidth}\footnotesize Effets fixes regionaux et temporels inclus (transformation within a deux dimensions) ; panel 2001-2021, $N = 236$, $T = 21$. Erreurs standard entre parentheses ; *** p<0,01, ** p<0,05, * p<0,1. Notation du sujet : $\rho$ = coefficient de $Wy$ (splm : \texttt{lambda}), $\lambda$ = coefficient de $Wu$ (splm : \texttt{rho}) ; $\theta$ = coefficients de $WX$. SARAR = SARMA (SAC) ; GNS = Manski. Estimation par \texttt{spml} (within twoways, \texttt{LeeYu = TRUE} pour la variance) ; $\sigma^2$ = variance residuelle ML non corrigee. LogL = quasi-log-vraisemblance concentree recalculee aux estimes pour tous les modeles (jacobien compris) ; $k$ (dans le tableau 12) inclut $\sigma^2$. SLX est estime par \texttt{plm} (memes effets fixes) avec ecarts-types robustes (cluster par region).\end{minipage}
+\end{table}

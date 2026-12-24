@@ -1,0 +1,580 @@
+                Note de cadrage du sujet de recherche
+
+
+
+
+Croissance régionale et effets de débordement
+               dans l’Union européenne
+
+        Une comparaison des modèles spatiaux en panel
+                        (2001–2021)
+
+
+
+
+Modèles estimés : SAR, SEM, SDM, SDEM, SARAR (SAC) et Manski (GNS)
+
+
+
+
+                        Nom de l’étudiant(e)
+
+                         Encadrant(e) : . . .
+
+                         19 décembre 2026
+Convergence régionale et économétrie spatiale                                            Note de cadrage
+
+
+
+Table des matières
+
+1 Présentation du sujet                                                                                  2
+   1.1 Titre et idée générale . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        2
+   1.2   La notion de convergence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          2
+   1.3   Pourquoi tenir compte de l’espace ? . . . . . . . . . . . . . . . . . . . . . . . . . .         2
+
+2 Cadre théorique : les trois canaux d’interaction                                                      3
+
+3 Les modèles spatiaux en panel                                                                          3
+   3.1   Le modèle général (Manski / GNS) . . . . . . . . . . . . . . . . . . . . . . . . . .            3
+   3.2   Six modèles emboîtés . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        3
+   3.3   Interprétation économique de chaque modèle . . . . . . . . . . . . . . . . . . . .              4
+   3.4   Effets directs, indirects et totaux . . . . . . . . . . . . . . . . . . . . . . . . . . .       4
+
+4 Problématique, objectifs et hypothèses                                                                 4
+   4.1   Objectifs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     4
+   4.2   Hypothèses . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        5
+
+5 Données                                                                                                5
+   5.1   Spécification empirique . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       5
+   5.2 Variables et sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        5
+   5.3   Points de vigilance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       6
+   5.4   Échantillon retenu . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        6
+
+6 Données géographiques et matrice de poids W                                                            7
+   6.1   Les cartes NUTS-2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         7
+   6.2   Construction de W . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         7
+
+7 Démarche empirique                                                                                    7
+
+8 Articles de référence                                                                                  8
+
+9 Intérêt du sujet                                                                                       8
+
+A Annexe : exemples de code                                                                              9
+   A.1 Stata (version 15 ou plus) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          9
+   A.2 R : carte NUTS-2 et matrice W            . . . . . . . . . . . . . . . . . . . . . . . . . . .    9
+   A.3 R : estimation avec splm . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          9
+
+Références                                                                                              10
+
+
+                                                    1
+Convergence régionale et économétrie spatiale                                               Note de cadrage
+
+
+
+1 Présentation du sujet
+
+1.1 Titre et idée générale
+
+   Titre proposé
+   Croissance régionale et effets de débordement dans l’Union européenne : une comparaison
+   des modèles spatiaux en panel (2001–2021)
+
+Le sujet étudie la convergence économique des régions européennes (niveau NUTS-2) en
+tenant compte du fait que les régions ne sont pas isolées : elles échangent des biens, des travailleurs,
+des capitaux et des idées. La croissance d’une région peut donc dépendre de celle de ses voisines.
+L’originalité du travail est de comparer systématiquement six modèles d’économétrie
+spatiale, chacun correspondant à une forme différente d’interaction entre régions.
+
+
+1.2 La notion de convergence
+
+L’idée vient du modèle de croissance néoclassique de Solow. Les régions pauvres disposent de peu
+de capital : chaque unité investie y est plus productive que dans une région riche. Elles devraient
+donc croître plus vite et rattraper progressivement les régions riches.
+En pratique, on régresse le taux de croissance du PIB par habitant sur son niveau initial :
+
+              git = α + β ln yi,t−1 + x′it γ + µi + αt + εit ,      git = ln yit − ln yi,t−1 .          (1)
+
+  — β < 0 : il y a convergence, puisque les régions parties de plus bas croissent plus vite.
+  — Convergence absolue : sans variables de contrôle xit ; toutes les régions tendent vers le
+    même niveau de revenu.
+  — Convergence conditionnelle : avec des variables de contrôle (investissement, éducation,
+    R&D, démographie) ; chaque région tend vers son propre niveau d’équilibre. C’est la version
+    retenue ici, dans l’esprit de Barro et Sala-i-Martin (1992) et Mankiw et al. (1992).
+
+À partir de β (données annuelles), on calcule la vitesse de convergence et la demi-vie,
+c’est-à-dire le nombre d’années nécessaires pour réduire de moitié l’écart avec l’équilibre :
+                                                                   ln 2
+                                  b = − ln(1 + β),        τ1/2 =        .                               (2)
+                                                                    b
+Dans les modèles spatiaux avec W y, on remplace β par l’effet direct du revenu initial (voir
+section 3.4).
+
+
+1.3 Pourquoi tenir compte de l’espace ?
+
+Le modèle classique traite chaque région comme une île. Ignorer les liens entre régions pose deux
+problèmes :
+
+   1. Des estimations biaisées : la vitesse de convergence peut être surestimée ou sous-estimée
+      si la dépendance spatiale est omise.
+   2. Une partie de l’histoire manquante : une politique qui améliore l’éducation dans
+      une région peut aussi profiter à ses voisines. Ces effets de débordement (spillovers) sont
+      précisément ce que l’économétrie spatiale permet de mesurer.
+
+                                                    2
+Convergence régionale et économétrie spatiale                                        Note de cadrage
+
+
+
+2 Cadre théorique : les trois canaux d’interaction
+
+Manski (1993) distingue trois raisons pour lesquelles une unité peut ressembler à ses voisines.
+Transposées aux régions, elles définissent les trois termes spatiaux possibles d’un modèle.
+
+ Canal                 Terme     Exemple régional
+
+ Effet endogène         Wy       La croissance de mes voisines entraîne la mienne (demande, sous-
+                                 traitance, navetteurs).
+ Effet contextuel       WX      L’investissement, l’éducation ou la R&D de mes voisines m’aident
+                                (diffusion des connaissances).
+ Effet corrélé          Wu      Mes voisines et moi subissons les mêmes chocs non observés
+                                (crise, climat, politique nationale).
+
+          Table 1 – Les trois canaux d’interaction de Manski appliqués aux régions
+
+Le problème de réflexion de Manski souligne qu’il est difficile de séparer statistiquement ces
+trois canaux lorsqu’ils sont tous présents dans un même modèle.
+
+
+3 Les modèles spatiaux en panel
+
+3.1 Le modèle général (Manski / GNS)
+
+Pour N régions observées sur T années, le modèle le plus général s’écrit :
+
+                          yt = ρW yt + Xt β + W Xt θ + µ + αt ιN + ut ,
+                                                                                                 (3)
+                          ut = λW ut + εt ,       εt ∼ (0, σ 2 IN ),
+
+où W est la matrice de poids spatiaux (N × N , normalisée en ligne), µ les effets fixes régionaux
+et αt les effets fixes temporels.
+
+
+3.2 Six modèles emboîtés
+
+Chaque modèle s’obtient en fixant à zéro un ou plusieurs paramètres du modèle général. Le SLX
+est ajouté car il complète la comparaison.
+
+      Modèle                       ρ (W y)      θ (W X)     λ (W u)    Débordements
+
+      Manski (GNS)                   libre       libre        libre    globaux et locaux
+      SARAR / SAC                    libre         0          libre    globaux
+      SDM (Durbin spatial)           libre       libre          0      globaux et locaux
+      SDEM (Durbin d’erreur)           0         libre        libre    locaux
+      SAR (autorégressif)            libre         0            0      globaux
+      SEM (erreur spatiale)            0           0          libre    aucun (chocs communs)
+      SLX (complément)                 0         libre          0      locaux
+
+         Table 2 – Restrictions définissant chaque modèle à partir du modèle général
+
+
+
+                                                  3
+Convergence régionale et économétrie spatiale                                     Note de cadrage
+
+
+3.3 Interprétation économique de chaque modèle
+
+SAR (W y)
+  La croissance se transmet de proche en proche à toute l’Europe, comme un effet multiplicateur :
+  un choc dans une région finit par toucher toutes les autres.
+SEM (W u)
+  Il n’y a pas de véritable débordement, seulement des chocs communs non observés. L’espace
+  est une nuisance statistique à corriger.
+SDM (W y + W X)
+  La croissance des voisines et leurs caractéristiques comptent toutes les deux. LeSage et Fischer
+  (2008) en donnent une justification théorique pour les régressions de croissance.
+SDEM (W X + W u)
+  Les caractéristiques des voisines comptent, mais leur effet reste limité aux voisines directes,
+  avec en plus des chocs communs.
+SARAR (W y + W u)
+  Diffusion globale de la croissance et chocs communs (Kelejian et Prucha, 1998).
+Manski / GNS (les trois)
+  Modèle de référence, très général mais souvent mal identifié : ρ et λ sont fréquemment non
+  significatifs ensemble (Elhorst, 2014).
+
+
+3.4 Effets directs, indirects et totaux
+
+Dans les modèles contenant W y (SAR, SDM, SARAR, GNS), les coefficients bruts ne s’inter-
+prètent pas directement (LeSage et Pace, 2009). Pour une variable xk , l’effet marginal est donné
+par la matrice :
+                           Sk (W ) = (IN − ρW )−1 (IN βk + W θk ) .                            (4)
+
+  — Effet direct : moyenne des éléments diagonaux, N1 tr Sk (W ) ; impact d’une variation de
+    xk dans une région sur sa propre croissance (rétroactions comprises).
+  — Effet total : moyenne des sommes en ligne, N1 ι′N Sk (W )ιN .
+  — Effet indirect (débordement) : effet total − effet direct.
+
+Pour le SEM, le SLX et le SDEM (sans W y), l’effet direct vaut βk et l’effet indirect θk .
+
+
+4 Problématique, objectifs et hypothèses
+
+   Problématique
+   Les régions européennes convergent-elles, et par quels mécanismes spatiaux leur croissance
+   est-elle liée à celle de leurs voisines ?
+
+
+4.1 Objectifs
+
+Objectif général : analyser la convergence des régions européennes en tenant compte des
+interactions spatiales, et identifier la forme de dépendance spatiale la plus adaptée.
+Objectifs spécifiques :
+
+                                                4
+Convergence régionale et économétrie spatiale                                                 Note de cadrage
+
+
+  1. Vérifier l’existence d’une convergence conditionnelle entre 2001 et 2021.
+  2. Mettre en évidence la dépendance spatiale de la croissance régionale (indice de Moran).
+  3. Estimer et comparer les six modèles à l’aide de tests statistiques (LR, Wald, AIC/BIC).
+  4. Mesurer les effets directs et indirects de l’investissement, de l’éducation et de la R&D.
+  5. Comparer la vitesse de convergence obtenue avec et sans prise en compte de l’espace.
+
+
+4.2 Hypothèses
+
+H1     Les régions européennes connaissent une convergence conditionnelle (β < 0).
+H2     La croissance régionale présente une autocorrélation spatiale positive.
+H3     Les débordements passent à la fois par la croissance des voisines et par leurs caractéris-
+       tiques : le SDM est le modèle le plus adapté.
+H4     Ne pas tenir compte de l’espace fausse l’estimation de la vitesse de convergence.
+
+
+5 Données
+
+5.1 Spécification empirique
+
+
+      git = ρ           wij gjt + β ln yi,t−1 + γ1 inv it + γ2 popit + γ3 edu it + γ4 rd it
+                X
+
+                j
+                                                                                        
+            +            wij θ0 ln yj,t−1 + θ1 inv jt + θ2 popjt + θ3 edu jt + θ4 rd jt + µi + αt + uit ,
+                X
+                                                                                                            (5)
+                    j
+
+      uit = λ           wij ujt + εit .
+                X
+
+                j
+
+Dans l’esprit de Mankiw et al. (1992), la variable démographique peut être introduite sous la
+forme ln(nit + 0,05), où nit est le taux de croissance de la population et 0,05 représente g + δ.
+
+
+5.2 Variables et sources
+
+Toutes les données sont gratuites et téléchargeables sur le site d’Eurostat, ou directement dans R
+avec le package eurostat.
+Source complémentaire : la base ARDECO de la Commission européenne (package R ARDECO)
+fournit des séries régionales longues et harmonisées, y compris la formation de capital et le stock
+de capital.
+
+
+
+
+                                                           5
+Convergence régionale et économétrie spatiale                                          Note de cadrage
+
+
+
+ Variable               Construction            Table Eurostat    Disponibilité
+
+ Croissance du PIB      croissance du PIB en    nama_10r_2gvagr   Complète, annuelle
+ réel par habitant      volume − croissance
+ (git )                 de la population
+ PIB par habitant       log du PIB par          nama_10r_2gdp     Complète, 2000–2024
+ initial (ln yi,t−1 )   habitant de l’année
+                        précédente
+ Taux                   FBCF / PIB              nama_10r_2gfcf    Complète, 2000–2024 ; dernières an-
+ d’investissement                                                 nées parfois manquantes
+ (inv)
+ Croissance de la       taux brut de            demo_r_gind3      Complète, annuelle
+ population (pop)       variation de la
+                        population
+ Capital humain         part des 25–64 ans      edat_lfse_04      Rupture en 2014 (CITE 1997 →
+ (edu)                  diplômés du                               CITE 2011)
+                        supérieur
+ Innovation (rd)        dépenses de R&D /       rd_e_gerdreg      Incomplète : souvent bisannuelle ;
+                        PIB                                       NUTS-1 pour les Pays-Bas, national
+                                                                  pour le Danemark
+
+                              Table 3 – Variables du modèle et sources
+
+5.3 Points de vigilance
+
+   Problèmes à traiter lors de la constitution du panel
+      — R&D incomplète : trois solutions possibles.
+             1. Travailler sur des moyennes par sous-périodes de 3 ans (2001–2003, 2004–2006,
+                . . .), ce qui comble les années manquantes et atténue les effets conjoncturels.
+             2. Remplacer la R&D par un indicateur annuel : la part des ressources humaines
+                en science et technologie (hrst_st_rcat).
+             3. Interpoler linéairement les années manquantes, en le signalant clairement.
+          Éviter de supprimer les régions néerlandaises et danoises, ce qui créerait des trous
+          dans la matrice W .
+      — Rupture de série pour l’éducation : ajouter une indicatrice post-2014 ou s’appuyer
+        sur les effets fixes temporels.
+      — Versions du découpage NUTS (2016, 2021, 2024) : harmoniser toutes les variables
+        et la carte sur une seule version.
+      — Panel cylindré : les estimateurs spatiaux en panel l’exigent ; supprimer les régions
+        incomplètes et les régions isolées (outre-mer).
+
+
+
+5.4 Échantillon retenu
+
+  — Période : 2001–2021 (la première année est perdue par le calcul de la croissance ; 2021 est
+    la dernière année régionale disponible pour la R&D).
+  — Unités : environ 220 à 235 régions NUTS-2 de l’UE, hors régions ultrapériphériques.
+  — Dimension : environ 230 régions × 21 années, soit près de 4 800 observations.
+
+
+                                                    6
+Convergence régionale et économétrie spatiale                                     Note de cadrage
+
+
+
+6 Données géographiques et matrice de poids W
+
+6.1 Les cartes NUTS-2
+
+Les contours des régions sont fournis gratuitement par Eurostat via son service géographique
+GISCO (versions NUTS 2024, 2021, 2016, . . . ; échelles 1 :1M, 1 :3M, 1 :10M, 1 :20M et 1 :60M ;
+formats shapefile, GeoJSON, TopoJSON, GeoPackage). Dans R, le package giscoR les télécharge
+directement.
+Trois choix à faire :
+
+   1. La version NUTS doit être identique à celle des données Eurostat (vérifier que tous les
+      codes geo correspondent).
+   2. La projection : EPSG 3035 (projection européenne en mètres), pour que les distances
+      aient un sens.
+   3. L’échelle : 1 :20M suffit pour une matrice des k plus proches voisins ; 1 :1M ou 1 :3M pour
+      une matrice de contiguïté.
+
+Attribution obligatoire sous les cartes : « © EuroGeographics pour les limites administratives ».
+
+
+6.2 Construction de W
+
+  — Spécification principale : k plus proches voisins (k = 5), calculés sur les centroïdes des
+    régions. Elle évite les régions sans voisin (îles).
+  — Normalisation en ligne :             j wij = 1, de sorte que W y représente la moyenne de la
+                                     P
+
+    croissance des voisines.
+  — Robustesse : k = 4, 6, 10 ; inverse de la distance avec seuil ; contiguïté.
+  — Ordre des régions : il doit être exactement le même dans W et dans le panel.
+
+
+7 Démarche empirique
+
+Étape 1. Constitution du panel : téléchargement, fusion, harmonisation NUTS, construction
+         de W .
+Étape 2. Analyse exploratoire : statistiques descriptives, évolution de la dispersion du revenu
+         (σ-convergence), indice de Moran global et indicateurs locaux (LISA), cartes.
+Étape 3. Modèle non spatial : panel à effets fixes, puis tests du multiplicateur de Lagrange
+         robustes pour détecter un retard spatial ou une erreur spatiale (Debarsy et Ertur,
+         2010).
+Étape 4. Estimation des six modèles (plus le SLX), avec effets fixes individuels et temporels,
+         par quasi-maximum de vraisemblance avec correction du biais (Lee et Yu, 2010).
+Étape 5. Comparaison des modèles :
+
+            — modèles emboîtés, par tests LR ou Wald : GNS contre SDM (λ = 0), contre
+              SDEM (ρ = 0), contre SARAR (θ = 0) ; SDM contre SAR (θ = 0), contre SEM
+              (θ + ρβ = 0), contre SLX (ρ = 0) ; SDEM contre SEM (θ = 0) et contre SLX
+              (λ = 0) ; SARAR contre SAR (λ = 0) et contre SEM (ρ = 0) ;
+
+
+                                                  7
+Convergence régionale et économétrie spatiale                                     Note de cadrage
+
+
+            — modèles non emboîtés (SDM contre SDEM, par exemple), par la log-vraisemblance,
+              l’AIC et le BIC.
+
+Étape 6. Interprétation : effets directs, indirects et totaux ; vitesse de convergence et demi-vie
+         pour chaque modèle.
+Étape 7. Robustesse : autres matrices W , moyennes sur 3 ans, sous-périodes (avant et après
+         la crise de 2008), exclusion des régions capitales.
+
+Logiciels : Stata (spxtregress, ou xsmle de Belotti et al., 2017) ou R (splm de Millo et Piras,
+2012, spdep, giscoR, eurostat).
+
+
+8 Articles de référence
+
+Article de base : Halleck Vega et Elhorst (2015)
+  Compare tous les modèles spatiaux (SAR, SEM, SLX, SAC, SDM, SDEM, GNS) et distingue
+  débordements globaux et locaux. L’application porte sur la demande de cigarettes de Baltagi
+  et Li (2004), avec un panel de 46 États américains de 1963 à 1992, disponible dans R (jeu de
+  données Cigar du package plm). Conseil : répliquer d’abord cet article pour valider le code,
+  puis appliquer la même démarche aux régions européennes.
+Convergence européenne en panel spatial
+  Piras et Arbia (2007) (régions NUTS-2, effets fixes et retard spatial) ; Elhorst et al. (2010)
+  (modèle de Solow étendu à l’espace et au temps).
+Justification du SDM pour la croissance
+   LeSage et Fischer (2008).
+Manuels
+  Elhorst (2014) pour les panels spatiaux ; LeSage et Pace (2009) pour l’interprétation des
+  effets.
+
+
+9 Intérêt du sujet
+
+  — Pour la politique économique : la politique de cohésion de l’UE vise à réduire les écarts
+    entre régions. Si les débordements sont importants, aider une région en retard profite aussi
+    à ses voisines.
+  — Pour la méthode : comparer systématiquement les six modèles est plus rigoureux que
+    d’en choisir un seul a priori, conformément à la démarche recommandée par Elhorst (2010,
+    2014).
+  — Pour la faisabilité : données (Eurostat) et cartes (GISCO) gratuites, logiciels disponibles,
+    et un article méthodologique de référence reproductible.
+
+
+
+
+                                                8
+Convergence régionale et économétrie spatiale                              Note de cadrage
+
+
+
+A Annexe : exemples de code
+
+A.1 Stata (version 15 ou plus)
+
+ * Apres spset / xtset et creation de la matrice W (spmatrix)
+ local X lny0 inv pop edu rd
+
+ spxtregress g `X', fe dvarlag(W)                                   // SAR
+ spxtregress g `X', fe errorlag(W)                                  // SEM
+ spxtregress g `X', fe dvarlag(W) ivarlag(W: `X')                   // SDM
+ spxtregress g `X', fe errorlag(W) ivarlag(W: `X')                  // SDEM
+ spxtregress g `X', fe dvarlag(W) errorlag(W)                       // SARAR
+ spxtregress g `X', fe dvarlag(W) errorlag(W) ivarlag(W: `X')       // GNS
+
+ estat impact         // effets directs, indirects et totaux
+
+
+
+A.2 R : carte NUTS-2 et matrice W
+
+ library(giscoR); library(sf); library(spdep); library(dplyr)
+
+ nuts2 <- gisco_get_nuts(year = "2021", nuts_level = "2",
+                         epsg = "3035", resolution = "10")
+
+ # Retirer les regions isolees (outre-mer, Canaries, Acores, Madere)
+ nuts2 <- nuts2 |> filter(!grepl("^FRY|^ES70|^PT20|^PT30", NUTS_ID))
+
+ # Garder les regions du panel cylindre, dans le meme ordre
+ nuts2 <- nuts2 |> filter(NUTS_ID %in% unique(panel$geo)) |> arrange(NUTS_ID)
+
+ # W : 5 plus proches voisins, normalisee en ligne
+ coords <- st_coordinates(st_centroid(st_geometry(nuts2)))
+ W <- nb2listw(knn2nb(knearneigh(coords, k = 5)), style = "W")
+
+
+
+A.3 R : estimation avec splm
+
+ library(splm); library(plm)
+ panel <- panel |> arrange(year, geo)
+ X <- c("lny0", "inv", "pop", "edu", "rd")
+
+ # Variables WX, calculees annee par annee
+ for (v in X) panel[[paste0("W_", v)]] <-
+   ave(panel[[v]], panel$year, FUN = function(z) lag.listw(W, z))
+
+ f   <- g ~ lny0 + inv + pop + edu + rd
+ fWX <- update(f, ~ . + W_lny0 + W_inv + W_pop + W_edu + W_rd)
+ arg <- list(data = panel, index = c("geo", "year"), listw = W,
+             model = "within", effect = "twoways")
+
+ sar   <- do.call(spml, c(list(f,   lag = TRUE, spatial.error = "none"), arg))
+ sem   <- do.call(spml, c(list(f,   lag = FALSE, spatial.error = "b"),   arg))
+ sdm   <- do.call(spml, c(list(fWX, lag = TRUE, spatial.error = "none"), arg))
+ sdem <- do.call(spml, c(list(fWX, lag = FALSE, spatial.error = "b"),    arg))
+ sarar <- do.call(spml, c(list(f,   lag = TRUE, spatial.error = "b"),    arg))
+ gns   <- do.call(spml, c(list(fWX, lag = TRUE, spatial.error = "b"),    arg))
+
+
+                                                9
+Convergence régionale et économétrie spatiale                                       Note de cadrage
+
+
+
+Références
+
+Baltagi, B. H. et Li, D. (2004). Prediction in the panel data model with spatial correlation. In
+ Anselin, L., Florax, R. J. G. M. et Rey, S. J. (dir.), Advances in Spatial Econometrics, Springer,
+  p. 283–295.
+
+Barro, R. J. et Sala-i-Martin, X. (1992). Convergence. Journal of Political Economy, 100(2),
+ 223–251.
+
+Belotti, F., Hughes, G. et Piano Mortari, A. (2017). Spatial panel-data models using Stata. The
+  Stata Journal, 17(1), 139–180.
+
+Debarsy, N. et Ertur, C. (2010). Testing for spatial autocorrelation in a fixed effects panel data
+  model. Regional Science and Urban Economics, 40(6), 453–470.
+
+Elhorst, J. P. (2010). Applied spatial econometrics : raising the bar. Spatial Economic Analysis,
+  5(1), 9–28.
+
+Elhorst, J. P. (2014). Spatial Econometrics : From Cross-Sectional Data to Spatial Panels.
+  SpringerBriefs in Regional Science, Springer.
+
+Elhorst, J. P., Piras, G. et Arbia, G. (2010). Growth and convergence in a multiregional model
+  with space-time dynamics. Geographical Analysis, 42(3), 338–355.
+
+Halleck Vega, S. et Elhorst, J. P. (2015). The SLX model. Journal of Regional Science, 55(3),
+ 339–363. doi :10.1111/jors.12188.
+
+Kelejian, H. H. et Prucha, I. R. (1998). A generalized spatial two-stage least squares procedure
+ for estimating a spatial autoregressive model with autoregressive disturbances. Journal of Real
+ Estate Finance and Economics, 17(1), 99–121.
+
+Lee, L.-F. et Yu, J. (2010). Estimation of spatial autoregressive panel data models with fixed
+  effects. Journal of Econometrics, 154(2), 165–185.
+
+LeSage, J. P. et Fischer, M. M. (2008). Spatial growth regressions : model specification, estimation
+  and interpretation. Spatial Economic Analysis, 3(3), 275–304.
+
+LeSage, J. P. et Pace, R. K. (2009). Introduction to Spatial Econometrics. CRC Press / Chapman
+  & Hall.
+
+Mankiw, N. G., Romer, D. et Weil, D. N. (1992). A contribution to the empirics of economic
+ growth. Quarterly Journal of Economics, 107(2), 407–437.
+
+Manski, C. F. (1993). Identification of endogenous social effects : the reflection problem. Review
+ of Economic Studies, 60(3), 531–542.
+
+Millo, G. et Piras, G. (2012). splm : Spatial panel data models in R. Journal of Statistical
+ Software, 47(1), 1–38.
+
+Piras, G. et Arbia, G. (2007). Convergence in per-capita GDP across EU-NUTS2 regions using
+  panel data models extended to spatial autocorrelation effects. Statistica, 67(2).
+
+
+
+
+                                                10
+

@@ -1,0 +1,330 @@
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.3cm,top=2.2cm,bottom=2.2cm,footskip=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx,graphicx,float,caption,enumitem,microtype,xcolor}
+\graphicspath{{../outputs/figures/}}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\linespread{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.05}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt minus 1pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\captionsetup[table]{position=top}
+\titleformat{\section}{\normalfont\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.2ex plus 0.6ex minus 0.3ex}{0.8ex}
+\setlist[itemize]{leftmargin=1.6em,itemsep=3pt,topsep=4pt,parsep=0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\thepage/\pageref{LastPage}}
+\emergencystretch=2em
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Convergence régionale et effets de débordement dans l'Union européenne : une analyse spatiale en panel (NUTS-2, 2001--2021)}\\[6pt]
+{\normalsize Travaux pratiques d'économétrie spatiale -- INSEA, année universitaire 2025--2026 -- Pr. Ilyes Boumahdi}\\[6pt]
+\fbox{\parbox{0.96\linewidth}{\centering\normalsize\textbf{Groupe (à compléter) : }\textbf{[Nom Prénom 1]} \textbullet\ \textbf{[Nom Prénom 2]} \textbullet\ \textbf{[Nom Prénom 3]}\\[2pt]\textbf{[Nom Prénom 4]} \textbullet\ \textbf{[Nom Prénom 5]}}}
+\end{center}
+
+\section*{Résumé}
+{\normalsize
+Ce travail étudie la convergence conditionnelle des régions européennes et ses effets de débordement spatial sur 2001--2021. Le panel cylindré couvre 236 régions NUTS-2 de l'UE-27 (4\,956 observations) ; les filtres Eurostat sont vérifiés et la matrice de voisinage retenue est celle des 5 plus proches voisins. Après les tests LM robustes de Debarsy et Ertur (2010), huit modèles -- FE, SLX, SAR, SEM, SDM, SDEM, SARAR (SARMA) et GNS (Manski) -- sont estimés avec effets fixes régionaux et temporels ; la quasi-log-vraisemblance est recalculée pour chacun et les effets directs, indirects et totaux sont simulés ($B$ = 2\,000). Le SDM est privilégié par l'AIC ($-$22\,851,2) et le BIC ($-$22\,773,1), le test GNS vs SDM ne rejetant pas $\lambda=0$ (LR = 0,81 ; $p$ = 0,369). Avec $\rho$ = 0,511*** et $\beta_{\ln y_0}$ = $-$0,0579***, l'effet direct de $\ln y_0$ est $-$0,0564*** (0,0045), l'effet indirect 0,0256*** (0,0070) et l'effet total $-$0,0308*** (0,0058) ; la vitesse de convergence atteint 5,81\,\% par an (demi-vie 12,0 ans). L'investissement présente les retombées positives les plus nettes (direct 0,018, indirect 0,108, total 0,126 point de pourcentage), tandis que l'éducation et la R\&D ne sont pas significatives. Ces résultats résistent aux variantes de $W$, de période, d'échantillon et de mesure, ainsi qu'à la rupture CITE 2014.
+\par\smallskip
+\textbf{Mots-clés :} convergence régionale ; économétrie spatiale ; panel ; effets de débordement ; investissement ; NUTS-2 ; Union européenne.
+}
+
+\section*{Problématique}
+\textbf{Convergence conditionnelle.} La question centrale est double : les régions européennes convergent-elles conditionnellement, et les performances et caractéristiques des régions voisines modifient-elles cette convergence et les effets des politiques régionales ? L'intuition du rattrapage vient du modèle néoclassique de croissance : sous ses hypothèses, notamment des rendements décroissants du capital, une économie initialement moins dotée en capital par travailleur croît plus vite et rattrape les économies mieux dotées. Cette intuition ne suppose pas qu'une région moins riche soit nécessairement moins capitalisée ; elle motive l'examen empirique de la convergence. Celle-ci est dite \emph{conditionnelle} parce que la comparaison s'effectue à niveaux donnés d'investissement, de population, d'éducation et de R\&D, en tenant compte des caractéristiques inobservées propres à chaque région et constantes dans le temps (effets fixes régionaux) ainsi que des effets temporels communs (effets fixes annuels).
+
+Le coefficient estimé sur le revenu initial, $\beta_{\ln y_0}$, s'interprète comme une association entre un revenu initial plus faible et une croissance ultérieure plus forte, à contrôles et effets fixes donnés. Un signe négatif est compatible avec un rattrapage dans la spécification retenue ; sa significativité et son incertitude doivent être examinées, et ce résultat ne démontre pas à lui seul une convergence, car son interprétation dépend aussi de la qualité des mesures.
+
+\textbf{Liens spatiaux et canaux de dépendance.} Chaque région n'est pas une île : les régions européennes échangent des biens et des travailleurs, partagent des infrastructures et diffusent des connaissances. L'activité d'une région peut ainsi être liée à celle de ses voisines, notamment par sa croissance ou par son investissement public : c'est ce que l'on appelle les \emph{effets de débordement} (ou \emph{spillovers}). Si la croissance d'une région est liée à celle de ses voisines, omettre ce lien peut modifier l'estimation des coefficients et de la vitesse. Si les erreurs sont spatialement corrélées, c'est-à-dire si les parts de croissance non expliquées sont liées entre voisines, la précision des estimations et les tests peuvent aussi être affectés. Ces conséquences dépendent du canal omis et ne sont pas automatiques ; le TP s'inscrit dans la littérature sur la convergence régionale en panel spatial (Piras et Arbia, 2007 ; Elhorst, 2014).
+
+Trois canaux doivent être distingués. Le coefficient $\rho$, associé à la croissance des voisines (retard spatial de la variable dépendante), représente la dépendance de la croissance d'une région à celle de ses voisines. Les coefficients $\theta$, associés aux caractéristiques observées des voisines, représentent leur lien avec la croissance de la région. Le coefficient $\lambda$, associé à l'erreur spatiale, décrit une dépendance entre les termes d'erreur de régions voisines, c'est-à-dire entre les parts de croissance non expliquées. Des coefficients $\theta$ non nuls signaleraient un lien avec les caractéristiques des voisines, sans constituer une preuve d'autocorrélation positive de la croissance ; de même, les signes et la significativité de $\rho$ et $\lambda$ sont estimés et non présumés.
+
+\textbf{Modèles comparés et questions examinées.} Pour examiner ces questions, le TP estime huit modèles : une spécification non spatiale à effets fixes (FE) et sept spécifications spatiales : SLX, SAR, SEM, SDM, SDEM, SARAR et le modèle général de Manski (GNS). Les sept autres s'obtiennent à partir du GNS en fixant à zéro un ou plusieurs de ces coefficients : retard spatial, caractéristiques des voisines ou erreur spatiale. Toutes les paires ne sont pas pour autant emboîtées : selon la comparaison, on teste une restriction appropriée ou l'on compare des critères d'information comme l'AIC et le BIC, qui pénalisent la complexité du modèle. Le modèle spatial de Durbin (SDM), qui combine croissance et caractéristiques des voisines, est examiné comme une simplification possible du GNS, sans être supposé meilleur d'avance.
+
+Les trois premières questions ci-dessous sont des hypothèses directionnelles ; $H_4$ est un objectif de comparaison sur la spécification et la robustesse.
+\begin{itemize}
+\item[$\mathbf{H_1}$] \textbf{Convergence conditionnelle} : $\beta_{\ln y_0}<0$ ; à caractéristiques observées et effets fixes donnés, une association négative est attendue entre revenu initial et croissance, compatible avec un rattrapage plus rapide des régions initialement plus pauvres.
+\item[$\mathbf{H_2}$] \textbf{Autocorrélation spatiale positive} : la croissance régionale présente une dépendance spatiale positive entre voisines.
+\item[$\mathbf{H_3}$] \textbf{Débordements par les voisines} : les effets indirects sont significatifs, en particulier pour l'investissement et le revenu initial.
+\item[$\mathbf{H_4}$] \textbf{Objectif de comparaison} : la vitesse de convergence est comparée entre FE et SDM ; la simplification du GNS en SDM est évaluée par les restrictions et les critères d'information ; la stabilité des conclusions est examinée sous différentes variantes.
+\end{itemize}
+
+Pour interpréter $H_3$, il faut distinguer les effets directs et indirects. Un effet indirect (ou retombée) est l'effet associé à une variable d'une région sur les autres. Dans les modèles avec retard spatial, une variation locale peut d'abord modifier la croissance de la région, puis celle de ses voisines ; cette transmission en retour peut à nouveau influencer la région. Ces rétroactions expliquent pourquoi le coefficient brut, c'est-à-dire le coefficient estimé dans l'équation, diffère des effets directs, indirects et totaux. Un effet indirect significatif serait compatible avec l'existence de débordements, par exemple par les échanges, les infrastructures ou la diffusion des connaissances, sans identifier à lui seul un mécanisme causal ni distinguer ces canaux.
+
+Quant à $H_4$, elle ne suppose pas de direction a priori : comparer la vitesse de convergence des modèles FE et SDM ne prouve pas qu'un modèle est biaisé, mais une différence montre que le résultat dépend de la spécification retenue, notamment de la prise en compte des liens spatiaux. Dans la comparaison GNS vs SDM, la restriction testée est $\lambda=0$, c'est-à-dire l'absence d'erreur spatiale. Ne pas rejeter cette restriction signifie que les données ne fournissent pas de preuve suffisante pour l'écarter ; cela n'établit ni l'équivalence GNS/SDM, ni la supériorité du SDM.
+
+Enfin, la robustesse n'est pas un résultat acquis d'avance : il s'agit de voir si les conclusions restent comparables lorsque l'on fait varier le voisinage, la période, l'échantillon ou la mesure de certaines variables.
+
+\section*{Méthode}
+On considère le modèle général de Manski (GNS) en panel à doubles effets fixes :
+\begin{equation*}
+g_{it}=\rho (Wg_t)_i + x_{it}'\beta + (Wx_t)_i'\theta + \mu_i+\tau_t+u_{it},\qquad
+u_{it}=\lambda (Wu_t)_i+\varepsilon_{it},
+\end{equation*}
+où $i=1,\ldots,N$ et $t=2001,\ldots,2021$ ; $W$ est la matrice de voisinage (lignes normalisées, diagonale nulle), $x_{it}=(\ln y_{0,it},inv_{it},pop_{it},edu_{it},rd_{it})'$, $\mu_i$ et $\tau_t$ les effets fixes régionaux et temporels, et $\varepsilon_{it}$ un bruit blanc de variance $\sigma^2$. Les restrictions donnent FE ($\rho=\lambda=\theta=0$), SLX ($\rho=\lambda=0$), SAR ($\lambda=\theta=0$), SEM ($\rho=\theta=0$), SDM ($\lambda=0$), SDEM ($\rho=0$), SARAR/SARMA ($\theta=0$ ; section V.8 du cours) et GNS (aucune restriction).
+\emph{Notation :} dans \texttt{splm}, \texttt{lambda} désigne $\rho$ (coefficient de $Wy$) et \texttt{rho} désigne $\lambda$ (coefficient de $Wu$) ; le rapport suit la notation du cours.
+Après la transformation within à deux dimensions ($\tilde y=y-\bar y_i-\bar y_t+\bar y$), la quasi-log-vraisemblance concentrée s'écrit
+\begin{equation*}
+\ell(\delta,\sigma^2)=-\frac{NT}{2}\left[\ln(2\pi)+1+\ln\sigma^2\right]
++T\ln|I_N-\rho W|+T\ln|I_N-\lambda W|,
+\end{equation*}
+avec $\sigma^2=\frac{1}{NT}\sum_{i,t}\left[(I_N-\lambda W)(\tilde y-\rho W\tilde y-\tilde X\beta-W\tilde X\theta)\right]_{it}^2$.
+Cette QLL est calculée aux estimés pour tous les modèles ; pour SAR et SDM, elle coïncide avec le \texttt{logLik} de \texttt{splm}, alors que pour SEM, SDEM, SARAR et GNS la valeur stockée est erronée (son $\hat\sigma^2$ interne diffère du nôtre du facteur $22/21$, ou $20/21$ pour SARAR et GNS, sans effet sur la QLL recalculée).
+Les effets marginaux sont obtenus à partir de
+\begin{gather*}
+S_k(W)=(I_N-\rho W)^{-1}(\beta_k I_N+\theta_k W),\qquad
+\text{Direct}_k=\frac{1}{N}\operatorname{tr}(S_k),\\
+\text{Total}_k=\frac{1}{N}\mathbf{1}'S_k\mathbf{1}=\frac{\beta_k+\theta_k}{1-\rho},\qquad
+\text{Indirect}_k=\text{Total}_k-\text{Direct}_k.
+\end{gather*}
+Pour FE, $\rho=\lambda=0$ et $(I_N-\rho W)^{-1}=I_N$ ; pour SLX, $\rho=\lambda=0$ et $S_k(W)=\beta_k I_N+\theta_k W$ ; pour SEM et SDEM, $\rho=0$. On simule $B$ = 2\,000 tirages multinormaux $\delta^{(b)}\sim\mathcal{N}(\hat\delta,\hat V)$ ; on retient moyenne, écart-type et quantiles à 2,5\,\% et 97,5\,\%. Avec $d_{\ln y_0}$ l'effet direct de $\ln y_0$ et $h$ l'horizon ($h=1$ pour le panel annuel, $h=3$ pour les moyennes triennales),
+\begin{equation*}
+b=-\frac{\ln(1+h\,d_{\ln y_0})}{h},\qquad t_{1/2}=\frac{\ln 2}{b},
+\end{equation*}
+les écarts-types de $b$ et $t_{1/2}$ sont déduits des tirages simulés. La demi-vie est calculée point par point sur chaque tirage ($t_{1/2}^{(b)}=\ln 2/b^{(b)}$) puis moyennée, d'où un léger écart avec $\ln 2/\bar b$ (inégalité de Jensen).
+
+\section*{Données}
+Les huit extractions Eurostat, filtres vérifiés, sont décrites au tableau 1 (détail dans \texttt{00\_eurostat\_\allowbreak filtres\_\allowbreak verifies.csv}) ; l'univers NUTS 2024 (\texttt{01\_nuts\_univers\_check.csv}) ne signale aucun code manquant et les codes hors univers sont écartés. Le panel cylindré 2001--2021 compte $N=236$ régions, $T=21$ années, soit $NT=4\,956$ observations sans valeur manquante. Variables : $g_{it}=(\text{PCH\_PRE}(B1GQ)-\text{GROWRT}/10)/100$, $\ln y_{0,it}=\ln(\text{PIB/hab.}_{i,t-1})$, $inv_{it}=100\times\text{FBCF}_{it}/\text{PIB}_{it}$, $pop_{it}=\ln(0,05+\text{GROWRT}_{it}/1000)$, $edu_{it}$, $rd_{it}$ et $hrst_{it}$ en pourcentage. Les 11 cellules de croissance démographique inférieures à $-40$ pour mille sont plafonnées à $-0,04$ dans $pop$ uniquement ($g$ et $popg$ restent bruts). Valeurs extrêmes : $g$ = 71,87\,\% (IE05, 2015) ; $inv$ jusqu'à 229,74\,\% (NL34, 2001 ; 10 observations $>$100\,\% et 21 $>$50\,\%) ; $rd$ = 12,21\,\% (NL23, 2002) ; la winsorisation à 1--99\,\% ne porte que sur $g$. La CITE 2011 (2014) motive un test de rupture de l'éducation. Matrice $W$ de référence : $k=5$ plus proches voisins (centroïdes, lignes normalisées) ; $k=4$, $6$ et $10$ en robustesse.
+
+\begin{table}[htbp]
+\centering
+\caption{Données, filtres Eurostat vérifiés et statistiques descriptives du panel cylindré ($N=236$, $T=21$, $NT=4\,956$ observations).}
+\label{tab:donnees}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{4.1cm}@{}}
+\toprule
+Variable & Source et filtres Eurostat & Moy. (é.-t.) & Min ; Max & Imputation ($n$) \\
+\midrule
+$g_{it}$ : croissance PIB réel/hab. (\%) & \texttt{nama\_10r\_2gvagr} : na\_item=B1GQ, unit=PCH\_PRE & 1,36 (3,92) & $-$23,26 ; 71,87 & brut 100\,\% \\
+PIB/hab. (EUR courants) & \texttt{nama\_10r\_2gdp} : unit=EUR\_HAB+MIO\_EUR & 24\,807 (13\,759) & 1\,400 ; 113\,900 & brut 97,82\,\% ; MIO/JAN 80 ; report 33 \\
+$\ln y_0$ : $\ln$ PIB/hab. en $t-1$ & \texttt{nama\_10r\_2gdp} : unit=EUR\_HAB+MIO\_EUR & 9,896 (0,697) & 7,170 ; 11,535 & brut 97,82\,\% ; MIO/JAN 80 ; report 33 \\
+$inv_{it}$ : FBCF/PIB (\%) & \texttt{nama\_10r\_2gfcf} : sector=S1, currency=MIO\_EUR, nace\_r2=TOTAL & 22,31 (9,65) & 1,82 ; 229,74 & brut 99,36\,\% ; report 33 \\
+$pop_{it}$ : $\ln(0,05+n_{it})$ & \texttt{demo\_r\_gind3} : GROWRT, JAN & $-$2,975 (0,172) & $-$4,605 ; $-$2,148 & brut 92,66\,\% ; crois. 122 ; interp. 39 ; parent 203 \\
+$edu_{it}$ : 25--64 ans, sup. (\%) & \texttt{edat\_lfse\_04} : sex=T, age=Y25-64, isced11=ED5-8, unit=PC & 25,26 (9,51) & 5,20 ; 60,60 & brut 92,51\,\% ; crois. 252 ; parent 119 \\
+$rd_{it}$ : R\&D/PIB (\%) & \texttt{rd\_e\_gerdreg} : sectperf=TOTAL, unit=PC\_GDP & 1,51 (1,18) & 0,00 ; 12,21 & brut 59,08\,\% ; crois. 594 ; interp. 895 ; parent 539 \\
+$hrst_{it}$ : HRST (\% pop.) & \texttt{hrst\_st\_rcat} : category=HRST, unit=PC\_POP & 28,06 (8,95) & 7,50 ; 59,60 & brut 92,47\,\% ; crois. 252 ; interp. 2 ; parent 119 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Moyenne (é.-t.), min et max sur le panel (04\_descriptive\_stats.csv). Imputation (03\_imputation\_summary.csv) : \emph{brut} = NUTS 2024 natif ; \emph{crois.} = crosswalk ; \emph{parent} = agrégat NUTS 1/0 ; \emph{interp.} = interpolation ; \emph{report} = dernière valeur ; \emph{MIO/JAN} = PIB (MIO) / population ; $n$ = cellules (pourcentage pour brut). Fenêtre 2000--2021 (5\,192 cellules pour PIB/hab. et $inv$) ; $\ln y_0$ : 2000--2020. Reports : régions belges 2000--2002 ; MIO/JAN : régions roumaines 2002--2011.
+\end{minipage}
+\end{table}
+
+\section*{Résultats}
+\textbf{Convergence $\sigma$ et autocorrélation spatiale.} Entre 2000 et 2021, l'écart-type non pondéré de $\ln$ PIB/hab. recule de 0,852 à 0,557, l'écart-type pondéré par la population de 0,884 à 0,530 et le coefficient de variation de 0,592 à 0,533 (fig. 1a) : la dispersion non pondérée se réduit, la pondérée restant quasi stable. Sur 2001--2021, l'autocorrélation spatiale globale (fig. 1b) est positive et hautement significative pour la croissance ($I$ de Moran compris entre 0,087 en 2015 et 0,609 en 2011 ; $p \le$ $0,0002$) comme pour le $\ln$ PIB/hab. ($I$ entre 0,717 en 2021 et 0,831 en 2001 ; $p \le$ $3,1\times 10^{-78}$). Les clusters LISA le confirment : sur 2001--2021, 38 régions sont High-High et 23 Low-Low pour la croissance moyenne, contre 1 High-Low et 4 Low-High ; en 2021, le $\ln$ PIB/hab. compte 37 High-High, 48 Low-Low, 5 High-Low et 2 Low-High.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.47\linewidth}\centering
+\includegraphics[width=\linewidth]{fig03_sigma_convergence.png}\\
+{\small (a) Convergence $\sigma$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\centering
+\includegraphics[width=\linewidth]{fig04_moran_I_annuel.png}\\
+{\small (b) $I$ de Moran annuel}
+\end{minipage}
+\caption{Convergence $\sigma$ (a) et autocorrélation spatiale globale annuelle (b) sur 2001--2021.}
+\end{figure}
+
+\textbf{Modèle non spatial et tests LM.} La spécification FE à doubles effets fixes donne une convergence conditionnelle significative : $\hat\beta_{\ln y_0}$ = $-$0,0340 (é.-t. cluster 0,0035), soit $b$ = 3,46\,\% par an et une demi-vie de 20,2 ans, pour un $R^2$ within de 0,049 ($F$ = 48,56 ; ddl = 5 ; 4695). Seule la population est significative parmi les autres régresseurs ($-$0,0236 ; $p$ = $1,2\times 10^{-6}$). Les tests LM rejettent massivement l'absence de dépendance spatiale : en conditionnel, les versions robustes désignent l'erreur spatiale (LM-err robuste = 39,99 ; $p$ = $2,6\times 10^{-10}$) plutôt que le retard spatial (LM-lag robuste = 0,44 ; $p$ = 0,505), tandis qu'en absolu les deux composantes sont significatives. Ces tests supposent $\theta=0$ ; or GNS contre SDEM rejette $\rho=0$ (LR = 7,99 ; $p$ = 0,005), alors que GNS contre SDM ne rejette pas $\lambda=0$ (LR = 0,81 ; $p$ = 0,369) et le SDM minimise AIC et BIC : le retard spatial et les $WX$ priment sur la seule erreur spatiale.
+
+\begin{table}[htbp]
+\centering
+\caption{Tests LM de dépendance spatiale sur les résidus FE (09\_lm\_tests.csv).}
+\label{tab:lm}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Test & FE absolue & FE conditionnelle \\
+\midrule
+LM-lag ($H_0:\rho=0$) & 1\,077,21 ($<$0,001) & 1\,042,12 ($<$0,001) \\
+LM-err ($H_0:\lambda=0$) & 1\,144,83 ($<$0,001) & 1\,081,66 ($<$0,001) \\
+LM-lag robuste ($H_0:\rho=0\mid\lambda$) & 22,24 ($<$0,001) & 0,44 (0,505) \\
+LM-err robuste ($H_0:\lambda=0\mid\rho$) & 89,86 ($<$0,001) & 39,99 ($<$0,001) \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Statistiques $\chi^2(1)$ avec $p$-value entre parenthèses. FE absolue : sans variable explicative ; FE conditionnelle : avec $\ln y_0$, $inv$, $pop$, $edu$ et $rd$. \end{minipage}
+\end{table}
+
+\textbf{Comparaison des huit modèles.} Le tableau 3 rassemble les huit spécifications estimées sur le même échantillon ($N$ = 236, $T$ = 21, $NT$ = 4\,956). Le SDM est le meilleur compromis : AIC ($-$22\,851,2) et BIC ($-$22\,773,1) minimaux, pour une QLL (11\,437,6) quasi identique à celle du GNS (11\,438,0) ; le GNS ($\hat\lambda$ = $-$0,073, é.-t. 0,077, $p$ = 0,343 ; $\Delta$AIC = 1,19, $\Delta$BIC = 7,70) ne l'améliore pas. Le SDEM (AIC = $-$22\,844,0, $\Delta$AIC = 7,19) et le SARAR (AIC = $-$22\,823,7, $\Delta$AIC = 27,52) suivent, le SEM à 33,36 points d'AIC du SDM et la FE à 852,7 points. Le retard spatial est élevé et précis (SDM : $\hat\rho$ = 0,511***, é.-t. 0,016 ; SAR : 0,502*** ; GNS : 0,555***) ; le SARAR combine $\hat\rho$ = $-$0,172*** (négatif) et $\hat\lambda$ = 0,620***, et l'erreur spatiale est forte dans le SEM ($\hat\lambda$ = 0,524***) et le SDEM ($\hat\lambda$ = 0,513***). Les vitesses de convergence vont de 2,55\,\% (SAR) à 5,85\,\% (SDEM), le SDM se situant à 5,81\,\%.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparaison des huit modèles (12\_model\_comparison.csv ; QLL propre, $B$ = 2\,000 tirages).}
+\label{tab:comp}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrrrcccc@{}}
+\toprule
+Modèle & $k$ & LogL & AIC & BIC & $R^2$ & $\rho$ ($Wy$) & $\lambda$ ($Wu$) & $b$ (\%/an) & $t_{1/2}$ (ans) \\
+\midrule
+FE (M1) & 6 & 11\,005,2 & $-$21\,998,5 & $-$21\,959,4 & 0,049 & --- & --- & 3,46 & 20,2 \\
+SLX & 11 & 11\,044,7 & $-$22\,067,3 & $-$21\,995,7 & 0,064 & --- & --- & 5,74 & 12,6 \\
+SAR & 7 & 11\,393,8 & $-$22\,773,6 & $-$22\,728,1 & 0,240 & 0,502*** & --- & 2,55 & 27,5 \\
+SEM & 7 & 11\,415,9 & $-$22\,817,8 & $-$22\,772,3 & 0,047 & --- & 0,524*** & 4,60 & 15,2 \\
+SDM & 12 & 11\,437,6 & $-$22\,851,2 & $-$22\,773,1 & 0,255 & 0,511*** & --- & 5,81 & 12,0 \\
+SDEM & 12 & 11\,434,0 & $-$22\,844,0 & $-$22\,765,9 & 0,062 & --- & 0,513*** & 5,85 & 11,9 \\
+SARAR & 8 & 11\,419,8 & $-$22\,823,7 & $-$22\,771,6 & 0,001 & $-$0,172*** & 0,620*** & 5,05 & 13,8 \\
+GNS & 13 & 11\,438,0 & $-$22\,850,0 & $-$22\,765,4 & 0,258 & 0,555*** & $-$0,073 & 5,79 & 12,1 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize $k$ : paramètres hors $N+T-1$ effets fixes ; $b$ : vitesse annuelle ; $t_{1/2}$ : demi-vie. $^{***}p<0{,}01$, $^{**}p<0{,}05$, $^{*}p<0{,}10$. \texttt{splm} inverse $\rho$ ($Wy$) et $\lambda$ ($Wu$). Le $R^2$ du SARAR (0,001) reflète $\hat\rho<0$ dans $\hat g=\hat\rho W\tilde y+\tilde X\hat\beta$ et n'est pas comparable aux modèles sans $Wy$. FE : non spatial ; SLX : $WX$ ; SAR : $Wy$ ; SEM : $Wu$ ; SDM : $Wy+WX$ ; SDEM : $Wu+WX$ ; SARAR : $Wy+Wu$ ; GNS : Manski.\end{minipage}
+\end{table}
+
+\textbf{Tests de restrictions emboîtées.} Le tableau 4 donne les tests LR et de Wald. GNS contre SDM ne rejette pas $H_0:\lambda=0$ (LR = 0,81 ; $p$ = 0,369 ; Wald = 0,90 ; $p$ = 0,343) : le SDM est une représentation parcimonieuse suffisante. Les restrictions vers le SDEM ($\rho=0$ : LR = 7,99 ; $p$ = 0,005), le SARAR ($\theta=0$ : LR = 36,33 ; $p$ = $8,2\times 10^{-7}$) et le SAR (LR = 88,37 ; $p$ = $6,6\times 10^{-17}$) sont rejetées. Le facteur commun SDM contre SEM ($H_0:\theta+\rho\beta=0$) l'est aussi (LR = 43,36 ; $p$ = $3,1\times 10^{-8}$ ; Wald = 45,18 ; $p$ = $1,3\times 10^{-8}$). Wald et LR ne se classent pas univoquement : le Wald local surévalue GNS contre SDEM (136,43 contre 7,99) et SARAR contre SAR (363,88 contre 52,04), mais sous-estime GNS contre SLX (137,33 contre 786,67), à cause de la colinéarité $\rho$/$\lambda$ sur la crête plate de la vraisemblance de Manski ; le LR est privilégié. Le SDM surclasse le SAR (LR = 87,57) et le SLX (LR = 785,86), le SDEM le SEM (LR = 36,17), le SARAR le SAR (52,04) et le SEM (7,84) ; tous rejettent la FE, y compris SLX (Wald = 18,36 contre LR = 78,87, vcov classique pour la FE contre robuste cluster pour le SLX).
+
+\begin{table}[htbp]
+\centering
+\caption{Tests LR et de Wald des restrictions emboîtées (extrait de 13\_nested\_tests.csv).}
+\label{tab:nested}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}l@{\hspace{10pt}}llrrrrrl@{}}
+\toprule
+Non restreint & Restreint & $H_0$ & ddl & LR & $p_{\mathrm{LR}}$ & Wald & $p_{\mathrm{Wald}}$ & Décision \\
+\midrule
+GNS & SDM & $\lambda = 0$ & 1 & 0,81 & 0,369 & 0,90 & 0,343 & Non rejet \\
+GNS & SDEM & $\rho = 0$ & 1 & 7,99 & 0,005 & 136,43 & $1,6\times 10^{-31}$ & Rejet \\
+GNS & SARAR & $\theta = 0$ & 5 & 36,33 & $8,2\times 10^{-7}$ & 86,71 & $3,3\times 10^{-17}$ & Rejet \\
+GNS & SAR & $\lambda = 0$ et $\theta = 0$ & 6 & 88,37 & $6,6\times 10^{-17}$ & 87,61 & $9,5\times 10^{-17}$ & Rejet \\
+SDM & SAR & $\theta = 0$ & 5 & 87,57 & $2,2\times 10^{-17}$ & 92,52 & $2,0\times 10^{-18}$ & Rejet \\
+SDM & SLX & $\rho = 0$ & 1 & 785,86 & $6,4\times 10^{-173}$ & 963,18 & $1,8\times 10^{-211}$ & Rejet \\
+SDM & SEM & $\theta + \rho\beta = 0$ & 5 & 43,36 & $3,1\times 10^{-8}$ & 45,18 & $1,3\times 10^{-8}$ & Rejet \\
+SDM & FE & $\rho = 0$ et $\theta = 0$ & 6 & 864,73 & $1,6\times 10^{-183}$ & 1\,055,70 & $8,0\times 10^{-225}$ & Rejet \\
+SDEM & SEM & $\theta = 0$ & 5 & 36,17 & $8,8\times 10^{-7}$ & 38,51 & $3,0\times 10^{-7}$ & Rejet \\
+SARAR & SEM & $\rho = 0$ & 1 & 7,84 & 0,005 & 8,57 & 0,003 & Rejet \\
+SAR & FE & $\rho = 0$ & 1 & 777,16 & $5,0\times 10^{-171}$ & 934,28 & $3,5\times 10^{-205}$ & Rejet \\
+SEM & FE & $\lambda = 0$ & 1 & 821,37 & $1,2\times 10^{-180}$ & 1\,039,98 & $3,7\times 10^{-228}$ & Rejet \\
+SLX & FE & $\theta = 0$ & 5 & 78,87 & $1,4\times 10^{-15}$ & 18,36 & 0,003 & Rejet \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize LR $=2(\ell_{NR}-\ell_R)$ sur les QLL propres ; Wald sur le modèle non restreint (colonne séparée) ; $\chi^2$ à ddl degrés de liberté sous $H_0$. Cas emboîté non linéaire SDM vs SEM : facteur commun $\theta+\rho\beta=0$ (Wald par matrice delta).\end{minipage}
+\end{table}
+
+\textbf{Effets spatiaux du SDM.} Pour $\ln y_0$, l'effet direct vaut $-$0,0564*** (0,0045), l'effet indirect 0,0256*** (0,0070) et l'effet total $-$0,0308*** (0,0058) (é.-t. entre parenthèses ; tableau 5) : une région initialement plus riche croît moins vite, mais la richesse initiale de ses voisines joue positivement, ce qui atténue la convergence sans l'annuler (total = 0,55 fois le direct). L'investissement affiche un effet direct de 0,018 point de pourcentage par point de PIB investi, un effet indirect de 0,108 point et un total de 0,126 point, l'indirect étant 6,0 fois le direct (multiplicateur spatial $1/(1-\hat\rho)$ = 2,04). La population agit négativement (direct $-$0,0185*** (0,0034) ; indirect $-$0,0201** (0,0083) ; total $-$0,0386*** (0,0086)). L'éducation ($p$ de l'effet direct = 0,897 ; $p$ indirect = 0,930) et la R\&D ($p$ direct = 0,540 ; $p$ indirect = 0,406) n'ont aucun effet significatif, direct, indirect ou total. La vitesse de convergence du SDM atteint 5,81\,\% par an (é.-t. 0,47), soit une demi-vie de 12,0 ans (é.-t. 1,0).
+
+\begin{table}[htbp]
+\centering
+\caption{Effets spatiaux du SDM (11\_effects.csv ; simulation de 2\,000 tirages).}
+\label{tab:eff}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Variable & Direct & Indirect & Total \\
+\midrule
+$\ln y_0$ & $-$0,0564*** (0,0045) & 0,0256*** (0,0070) & $-$0,0308*** (0,0058) \\
+Investissement (\% PIB) & 0,00018*** (0,00005) & 0,00108*** (0,00022) & 0,00126*** (0,00025) \\
+Population (log) & $-$0,0185*** (0,0034) & $-$0,0201** (0,0083) & $-$0,0386*** (0,0086) \\
+Éducation (\%) & $-$0,00002 (0,00013) & 0,00004 (0,00041) & 0,00002 (0,00044) \\
+R\&D (\% PIB) & $-$0,00054 (0,00088) & $-$0,00262 (0,00315) & $-$0,00315 (0,00359) \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Effets marginaux moyens de $S_k(W)=(I-\rho W)^{-1}(\beta_k I+\theta_k W)$ ; é.-t. simulés entre parenthèses. $^{***}p<0{,}01$, $^{**}p<0{,}05$, $^{*}p<0{,}10$.\end{minipage}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\linewidth]{fig07_vitesse_et_effets.png}
+\caption{Vitesse de convergence et effets propres/voisins ; le SDM (meilleur AIC/BIC) combine un effet direct négatif de $\ln y_0$ et des retombées positives.}
+\end{figure}
+
+\section*{Discussions et perspectives}
+\textbf{Validation des hypothèses.} \emph{H1 (convergence conditionnelle)} est confirmée : $\beta_{\ln y_0}<0$ dans tous les modèles, de $-$0,0340 (FE) à $-$0,0579*** (SDM), avec un effet total du SDM de $-$0,0308*** (0,0058). \emph{H2 (autocorrélation spatiale positive)} est confirmée : $I$ de Moran et LM-err robuste significatifs, $\rho$ = 0,511*** et $\lambda$ = 0,524*** positifs et significatifs (SDM et SEM), $\theta_{\ln y_0}$ et $\theta_{inv}$ significatifs dans le SDM. \emph{H3 (débordements par les voisines et SDM)} est confirmée pour le revenu initial et l'investissement (effets indirects significatifs), mais rejetée pour l'éducation et la R\&D ; le SDM est le modèle le plus adapté (AIC/BIC minimaux, GNS vs SDM non rejeté). \emph{H4 (spécification et vitesse)} est confirmée : ignorer l'espace fausse la vitesse estimée (3,46\,\% pour la FE contre 5,81\,\% pour le SDM), GNS contre SDM n'est pas rejeté et le SDM domine AIC et BIC sur l'échantillon complet ; les conclusions résistent aux variantes de $W$, de période, d'échantillon, de mesure et à la rupture CITE 2014.
+
+\textbf{Interprétation des retombées de l'investissement.} Le résultat marquant est la prééminence de l'investissement : un point de pourcentage de FBCF/PIB supplémentaire accroît la croissance de la région de 0,018 point de pourcentage et celle de ses voisines de 0,108 point, pour un total de 0,126 point. Ce dépassement de l'effet propre évoque des chaînes de valeur et marchés du travail intégrés, des externalités de connaissance et des complémentarités d'infrastructures. L'absence d'effet significatif de l'éducation et de la R\&D peut refléter une mesure imparfaite du capital humain et de l'effort de R\&D (dépenses intramuros), un horizon trop court ou une diffusion technologique par d'autres canaux (HRST, investissement) ; la R\&D est en outre imputée à 40,92\,\% (dont 10,88\,\% via l'agrégat parent), ce qui peut atténuer son coefficient.
+
+\textbf{Robustesse.} Le tableau 6 résume dix variantes du SDM. Le retard spatial reste compris entre 0,353 et 0,641 et la convergence est stable sur toutes les variantes : $\beta_{\ln y_0}$ entre $-$0,1200 et $-$0,0505, $b$ entre 5,04 et 7,14\,\% par an hors sous-périodes. Changer $W$, passer aux moyennes triennales, exclure les 27 capitales, remplacer la R\&D par les HRST ou winsoriser la croissance à 1--99\,\% (100 observations) ne modifie pas le diagnostic. Seule la coupure temporelle nuance le résultat : en 2001--2008 (T = 8), $\rho$ = 0,353, $\beta_{\ln y_0}$ = $-$0,0690, l'effet indirect (0,0749) compense presque l'effet direct ($-$0,0660), d'où un total proche de zéro (0,0089) et $b$ = 6,83\,\% (demi-vie 10,4 ans) ; en 2009--2021 (T = 13), $\rho$ = 0,530, $\beta_{\ln y_0}$ = $-$0,1200, l'indirect 0,0781 laisse un total de $-$0,0374 et $b$ = 12,28\,\% (demi-vie 5,7 ans). La convergence s'accentue sur la période récente, sans que l'on puisse exclure un effet de fenêtre.
+
+\begin{table}[htbp]
+\centering
+\caption{Robustesse du SDM : dix variantes (14\_robustesse\_synthese.csv ; $B$ = 2\,000 réf. $k=5$ ; 1\,000 autres variantes).}
+\label{tab:rob}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccccrr@{}}
+\toprule
+Variante & $\rho$ & $\beta_{\ln y_0}$ & Direct & Indirect & $b$ (\%/an) & $t_{1/2}$ (ans) \\
+\midrule
+W, k = 4 & 0,482*** & $-$0,0584*** & $-$0,0563 & 0,0283 & 5,79 & 12,0 \\
+W, k = 5 (réf.) & 0,511*** & $-$0,0579*** & $-$0,0564 & 0,0256 & 5,81 & 12,0 \\
+W, k = 6 & 0,534*** & $-$0,0602*** & $-$0,0587 & 0,0295 & 6,05 & 11,5 \\
+W, k = 10 & 0,618*** & $-$0,0571*** & $-$0,0560 & 0,0305 & 5,77 & 12,1 \\
+2001--2008 ($T=8$) & 0,353*** & $-$0,0690*** & $-$0,0660 & 0,0749 & 6,83 & 10,4 \\
+2009--2021 ($T=13$) & 0,530*** & $-$0,1200*** & $-$0,1155 & 0,0781 & 12,28 & 5,7 \\
+Moy. 3 ans ($T=7$) & 0,641*** & $-$0,0534*** & $-$0,0521 & 0,0188 & 5,67 & 12,3 \\
+Hors capitales ($N=209$) & 0,481*** & $-$0,0721*** & $-$0,0689 & 0,0486 & 7,14 & 9,8 \\
+R\&D $\to$ HRST & 0,511*** & $-$0,0579*** & $-$0,0562 & 0,0263 & 5,79 & 12,1 \\
+Winsor. $g$ 1--99 \% & 0,551*** & $-$0,0505*** & $-$0,0492 & 0,0183 & 5,04 & 13,8 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Effets du $\ln y_0$ ; $^{***}p<0{,}01$, $^{**}p<0{,}05$, $^{*}p<0{,}10$.\end{minipage}
+\end{table}
+
+\textbf{Limites et rupture CITE 2014.} Trois limites encadrent ces conclusions. D'abord, la stabilité des modèles riches en paramètres spatiaux est en cause : en 2001--2008, le GNS donne $\rho$ = $-$0,362*** et $\lambda$ = 0,591***, le SARAR $\rho$ = $-$0,409*** et $\lambda$ = 0,627*** (contre $\rho$ = $-$0,172*** et $\lambda$ = 0,620*** sur l'échantillon complet). Sur ce dernier, le GNS n'améliore pas le SDM ($\lambda$ = $-$0,073 ; $p$ = 0,343) ; il abaisse toutefois l'AIC de 3,50 points ($k=4$), 1,89 ($k=10$), 10,64 (2001--2008), 5,52 (2009--2021) et 13,76 (winsorisation), avec un $\hat\lambda$ significatif sauf pour $k=10$ (0,245 ; $-$0,161*** pour $k=4$, $-$0,254*** sous winsorisation), et il bat le SDM en BIC en 2001--2008 (5,10 points) et sous winsorisation (7,25) : la dominance du SDM n'est donc pas universelle, même si le GNS reste sensible à la matrice $W$ et aux sous-périodes. Ensuite la divergence de magnitude entre LR et Wald pour GNS contre SDEM (LR = 7,99 ; Wald = 136,43 ; $p_{\mathrm{LR}}$ = 0,005) invite à privilégier le LR et à ne pas surinterpréter le rejet du SDEM. Enfin la rupture de série de l'éducation (CITE 2011 en 2014) est testée au tableau 7 : en FE 2D, l'interaction éducation $\times$ post-2014 vaut $-$0,00010 (é.-t. 0,00010 ; $p$ = 0,335) et n'est pas significative ; en FE 1D, le niveau post-2014 est significatif mais l'interaction reste non significative ($p$ = 0,106) ; dans le SDM avec interaction, le terme vaut 0,00023** (é.-t. 0,00011 ; $p$ = 0,040), seulement marginalement significatif, et le SARAR le laisse non significatif ($p$ = 0,140). Il n'y a donc pas de preuve solide de rupture de pente éducative en 2014.
+
+\begin{table}[htbp]
+\centering
+\caption{Test de rupture de la série d'éducation (CITE 2014) : FE et modèles spatiaux (15\_rupture\_education.csv).}
+\label{tab:cite}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Spécification & $\beta_{edu}$ & $\beta_{edu \times post}$ & $\beta_{post}$ & $\rho$ & $\lambda$ \\
+\midrule
+A. FE 2D (réf.) & $-$0,00005 (0,00015) & --- & --- & --- & --- \\
+B. FE 2D (+ interaction) & 0,00004 (0,00017) & $-$0,00010 (0,00010) & --- & --- & --- \\
+C. FE 1D (+ post2014) & 0,00002 (0,00017) & --- & 0,02245*** (0,00156) & --- & --- \\
+D. FE 1D (niveau + interaction) & 0,00018 (0,00019) & $-$0,00020 (0,00013) & 0,02778*** (0,00365) & --- & --- \\
+E. SDM (+ interaction) & $-$0,00024 (0,00018) & 0,00023** (0,00011) & --- & 0,510*** & --- \\
+F. SARAR (+ interaction) & $-$0,00019 (0,00018) & 0,00017 (0,00011) & --- & $-$0,181*** & 0,626*** \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize É.-t. entre parenthèses ; $^{***}p<0{,}01$, $^{**}p<0{,}05$, $^{*}p<0{,}10$. $post$ = indicatrice post-2014. A--B : FE 2D ; C--D : FE 1D ; E : SDM 2D ; F : SARAR 2D.\end{minipage}
+\end{table}
+
+\textbf{Perspectives.} Plusieurs prolongements sont envisageables : (i) un panel spatial dynamique avec retard temporel de la croissance (moments généralisés spatiaux de type Blundell--Bond/Kelejian--Prucha) pour traiter l'endogénéité du revenu initial et de l'investissement ; (ii) des matrices de pondération économiques ou de réseau (commerce, migrations, co-invention) en complément de la proximité géographique ; (iii) des interactions fixes ou facteurs communs pour absorber les chocs macroéconomiques ; (iv) une hétérogénéité par groupes de régions et une évaluation des fonds structurels pour cerner les mécanismes des retombées.
+
+\section*{Références}
+{\small
+\begin{list}{}{\leftmargin=1.5em\itemindent=-1.5em\itemsep=2pt\parsep=1pt\topsep=2pt}
+\item Boumahdi, I. et Zaoujal, N. (2024). Is there a proven relationship between the economic complexity of Moroccan regions and their well-being? \emph{Journal of the Knowledge Economy}. doi : 10.1007/s13132-024-02115-4.
+\item Debarsy, N. et Ertur, C. (2010). Testing for spatial autocorrelation in a fixed effects panel data model. \emph{Regional Science and Urban Economics}, 40(6), 453--470.
+\item Elhorst, J. P. (2014). \emph{Spatial Econometrics: From Cross-Sectional Data to Spatial Panels}. SpringerBriefs in Regional Science, Springer.
+\item Halleck Vega, S. et Elhorst, J. P. (2015). The SLX model. \emph{Journal of Regional Science}, 55(3), 339--363.
+\item LeSage, J. P. et Pace, R. K. (2009). \emph{Introduction to Spatial Econometrics}. CRC Press / Chapman \& Hall.
+\item Manski, C. F. (1993). Identification of endogenous social effects : the reflection problem. \emph{The Review of Economic Studies}, 60(3), 531--542.
+\item Millo, G. et Piras, G. (2012). splm : Spatial panel data models in R. \emph{Journal of Statistical Software}, 47(1), 1--38.
+\item Piras, G. et Arbia, G. (2007). Convergence in per-capita GDP across EU-NUTS2 regions using panel data models extended to spatial autocorrelation effects. \emph{Statistica}, 67(2).
+\end{list}
+}
+
+\end{document}

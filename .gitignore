@@ -1,0 +1,25 @@
+# Dépendances et sorties régénérables
+presentation_remotion/node_modules/
+presentation_remotion/out/
+presentation_remotion/.agents/
+
+# Fichiers locaux et caches
+.Rhistory
+.Rproj.user/
+*.Rproj.user/
+Rplots.pdf
+
+# Sauvegardes et fichiers temporaires
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.out
+*.toc
+*.nav
+*.snm
+*.vrb
+*~
+~$*
+Thumbs.db
+desktop.ini

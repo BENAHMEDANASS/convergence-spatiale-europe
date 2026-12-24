@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Encodage et langue ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- Mise en page aérée ---
+\usepackage[top=1.7cm,bottom=1.7cm,left=1.7cm,right=1.7cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.14}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+
+% --- Mathématiques, tableaux et graphiques ---
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+
+% Chemins de recherche des figures (local + arborescence + Overleaf plat)
+\graphicspath{{../outputs/figures/}{outputs/figures/}{figures/}{./}}
+
+% --- Palette de couleurs moderne ---
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{20,52,96}        % Couleur principale (titres)
+\definecolor{tealaccent}{RGB}{15,118,110} % Résultats clés / positif
+\definecolor{amberwarm}{RGB}{180,83,9}    % Points d'attention / pièges
+\definecolor{coralsoft}{RGB}{185,28,28}   % Rejeté / non retenu
+\definecolor{slatebg}{RGB}{244,247,251}   % Fond doux bleu-gris
+\definecolor{tealbg}{RGB}{236,253,245}    % Fond vert très doux
+\definecolor{amberbg}{RGB}{255,251,235}   % Fond ambre très doux
+\definecolor{coralbg}{RGB}{254,242,242}   % Fond rouge très doux
+\definecolor{muted}{RGB}{100,116,139}     % Gris secondaire
+
+% --- Encadrés colorés ---
+\usepackage[most]{tcolorbox}
+\tcbset{
+  colback=slatebg,
+  colframe=navy,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  fonttitle=\bfseries\small
+}
+\newtcolorbox{ideecle}[1][Idée clé]{colback=tealbg,colframe=tealaccent,title=#1}
+\newtcolorbox{attention}[1][Attention / Piège à éviter]{colback=amberbg,colframe=amberwarm,title=#1}
+\newtcolorbox{questionoral}[1][Question probable du jury]{colback=slatebg,colframe=navy,title=#1}
+\newtcolorbox{aretenir}[1][À retenir en 1 phrase]{colback=coralbg,colframe=coralsoft,title=#1}
+
+% --- Titres stylisés ---
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\colorbox{navy}{\color{white}\thesection}}{0.6em}{}[\vspace{2pt}\textcolor{tealaccent}{\hrule height 1.2pt}]
+\titlespacing*{\section}{0pt}{13pt}{6pt}
+\titleformat{\subsection}{\large\bfseries\color{tealaccent}}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+
+% --- Liens ---
+\usepackage[colorlinks=true,linkcolor=navy,urlcolor=tealaccent]{hyperref}
+
+% --- En-tête et pied de page ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted}Guide de compréhension -- Projet d'économétrie spatiale (INSEA)}
+\fancyhead[R]{\footnotesize\color{tealaccent}\textbf{UE-27 NUTS-2 (2001--2021)}}
+\fancyfoot[C]{\footnotesize\color{muted}Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{navy}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Inclusion sécurisée des figures (préfère PDF vectoriel, repli PNG, local & Overleaf) ---
+\newcommand{\includefig}[3]{%
+  \IfFileExists{../outputs/figures/#1.pdf}{%
+    \includegraphics[width=#2]{../outputs/figures/#1.pdf}%
+  }{%
+  \IfFileExists{../outputs/figures/#1.png}{%
+    \includegraphics[width=#2]{../outputs/figures/#1.png}%
+  }{%
+  \IfFileExists{outputs/figures/#1.pdf}{%
+    \includegraphics[width=#2]{outputs/figures/#1.pdf}%
+  }{%
+  \IfFileExists{outputs/figures/#1.png}{%
+    \includegraphics[width=#2]{outputs/figures/#1.png}%
+  }{%
+  \IfFileExists{figures/#1.pdf}{%
+    \includegraphics[width=#2]{figures/#1.pdf}%
+  }{%
+  \IfFileExists{figures/#1.png}{%
+    \includegraphics[width=#2]{figures/#1.png}%
+  }{%
+  \IfFileExists{#1.pdf}{%
+    \includegraphics[width=#2]{#1.pdf}%
+  }{%
+  \IfFileExists{#1.png}{%
+    \includegraphics[width=#2]{#1.png}%
+  }{%
+    \fbox{\parbox[c][2.8cm][c]{#2}{\centering\footnotesize\color{muted}\textbf{Figure :} \texttt{#1.png}\\[3pt]#3}}%
+  }}}}}}}}%
+}
+
+\begin{document}
+
+% ============================================================
+% PAGE DE GARDE COMPACTE & COLORÉE
+% ============================================================
+\begin{tcolorbox}[colback=navy,colframe=navy,arc=5pt,left=14pt,right=14pt,top=14pt,bottom=14pt]
+  \begin{center}
+    {\color{white!85!tealbg}\small\bfseries GUIDE PÉDAGOGIQUE COMPLET -- AVEC LES 7 FIGURES DU PROJET}\\[6pt]
+    {\color{white}\LARGE\bfseries Croissance régionale et effets de débordement\\dans l'Union européenne (2001--2021)}\\[6pt]
+    {\color{tealbg}\normalsize Tout comprendre simplement — sans jargon inutile}\\[8pt]
+    {\color{white!80!black}\small Module : Économétrie spatiale \quad|\quad Pr.\ Ilyes Boumahdi \quad|\quad INSEA 2025--2026}
+  \end{center}
+\end{tcolorbox}
+
+\begin{ideecle}[Le projet entier résumé en 30 secondes]
+Nous avons étudié \textbf{236 régions européennes} sur \textbf{21 ans (2001--2021)} pour répondre à deux questions simples :
+\begin{enumerate}[itemsep=2pt,topsep=3pt]
+  \item \textbf{Les régions pauvres rattrapent-elles les régions riches ?} $\longrightarrow$ \textbf{\color{tealaccent}OUI} (convergence conditionnelle confirmée).
+  \item \textbf{Les régions voisines s'influencent-elles entre elles ?} $\longrightarrow$ \textbf{\color{tealaccent}OUI, fortement} (surtout via l'investissement : $+1$ point investi profite \textbf{6 fois plus} aux voisins qu'à la région elle-même).
+\end{enumerate}
+Parmi \textbf{8 modèles économétriques} testés, le \textbf{modèle de Durbin spatial (SDM)} est le grand gagnant : il est à la fois le plus précis (AIC/BIC minimaux) et le plus simple qui suffise.
+\end{ideecle}
+
+\tableofcontents
+
+% ============================================================
+% SECTION 1 : L'IDÉE ÉCONOMIQUE
+% ============================================================
+\section{Comprendre le problème économique}
+
+Dans la théorie classique (modèle de Solow), une région qui part avec moins de capital devrait croître plus vite qu'une région déjà très riche. C'est la \textbf{convergence $\beta$-conditionnelle} :
+\begin{itemize}[itemsep=2pt]
+  \item Si le coefficient sur le revenu initial ($\ln y_{i,t-1}$) est \textbf{négatif} ($\beta < 0$), alors les régions pauvres rattrapent les régions riches.
+  \item \textbf{Conditionnelle} signifie qu'on tient compte des différences de départ (investissement, population, éducation, R\&D) et des caractéristiques fixes de chaque région.
+\end{itemize}
+
+\begin{attention}[Pourquoi l'économétrie classique ne suffit pas]
+Les modèles classiques (MCO / panel FE) traitent chaque région comme une \textbf{île isolée}. Or en Europe, les régions échangent des marchandises, partagent des infrastructures et des travailleurs. Ignorer les voisins entraîne deux erreurs :
+\begin{enumerate}[itemsep=1pt]
+  \item On se trompe sur la \textbf{vitesse de convergence} ($3{,}46\,\%$/an en FE contre $5{,}81\,\%$/an en SDM).
+  \item On est \textbf{aveugle aux effets de débordement (\textit{spillovers})} : l'impact d'une région sur ses voisines.
+\end{enumerate}
+\end{attention}
+
+\subsection{Nos 4 hypothèses — verdict final}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}l p{8.8cm} c@{}}
+\toprule
+\rowcolor{navy} \color{white}\textbf{Code} & \color{white}\textbf{Ce qu'on teste (en clair)} & \color{white}\textbf{Verdict} \\
+\midrule
+\textbf{H1} & Les régions initialement plus pauvres croissent plus vite ($\beta < 0$). & \cellcolor{tealbg}\textbf{\color{tealaccent}Validée} \\
+\textbf{H2} & La croissance d'une région est liée à celle de ses voisines. & \cellcolor{tealbg}\textbf{\color{tealaccent}Validée} \\
+\textbf{H3} & Il existe des effets indirects (\textit{spillovers}) significatifs et le SDM est adapté. & \cellcolor{amberbg}\textbf{\color{amberwarm}Partielle*} \\
+\textbf{H4} & Ignorer l'espace fausse la vitesse de convergence ; les résultats sont robustes. & \cellcolor{tealbg}\textbf{\color{tealaccent}Validée} \\
+\bottomrule
+\end{tabular}
+\caption*{{\footnotesize *H3 est validée pour le revenu initial et l'investissement, mais pas pour l'éducation et la R\&D (non significatives).}}
+\end{table}
+
+% ============================================================
+% SECTION 2 : LES DONNÉES
+% ============================================================
+\section{Les données en clair (Eurostat 2001--2021)}
+
+Nous avons construit un \textbf{panel parfaitement équilibré (cylindré)} de \textbf{236 régions NUTS-2} sur \textbf{21 années}, soit \textbf{4\,956 observations} sans aucune valeur manquante. Les régions ultrapériphériques (DOM-TOM, Canaries, Açores, Madère) sont exclues car elles sont géographiquement isolées.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}l l r p{5.5cm}@{}}
+\toprule
+\rowcolor{navy} \color{white}\textbf{Variable} & \color{white}\textbf{Rôle simple} & \color{white}\textbf{\% brut} & \color{white}\textbf{À savoir} \\
+\midrule
+$g_{it}$ & Croissance du PIB réel / hab. & $100{,}0\,\%$ & Variable expliquée (ce qu'on prédit). \\
+\rowcolor{slatebg} $\ln y_{i,t-1}$ & Richesse de l'année d'avant & $97{,}8\,\%$ & Sert à mesurer la convergence. \\
+$inv_{it}$ & Investissement (FBCF / PIB) & $99{,}4\,\%$ & Très fort effet positif chez les voisins. \\
+\rowcolor{slatebg} $pop_{it}$ & Croissance démographique & $92{,}7\,\%$ & Transformée en $\ln(0{,}05 + n_{it})$. \\
+$edu_{it}$ & \% diplômés du supérieur (25--64) & $92{,}5\,\%$ & Rupture Eurostat CITE en 2014 (testée). \\
+\rowcolor{slatebg} $rd_{it}$ & Dépenses R\&D / PIB & $59{,}1\,\%$ & \textbf{\color{amberwarm}40,9\,\% imputée} (attention biais). \\
+\textit{hrst}$_{it}$ & Emplois scientifiques/tech. & $92{,}5\,\%$ & Remplace la R\&D en test de robustesse. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{C'est quoi la matrice $W$ ?} C'est la « carte des voisins ». Pour chaque région, nous prenons ses \textbf{$k=5$ voisins les plus proches} (distance entre centres géographiques, projection EPSG:3035). Chaque voisin reçoit un poids de $1/5 = 0{,}20$ (somme des lignes $= 1$).
+
+\begin{attention}[Valeurs extrêmes à connaître si le prof pose la question]
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+  \item \textbf{Irlande (IE05, 2015)} : croissance brute de $+71{,}87\,\%$ (effet des multinationales / actifs incorporels).
+  \item \textbf{Pays-Bas (NL34)} : investissement jusqu'à $229{,}74\,\%$ du PIB en 2001 (10 observations $>100\,\%$).
+  \item \textbf{R\&D ($rd$)} : $40{,}92\,\%$ des cellules sont imputées (interpolation ou agrégat parent), ce qui peut atténuer son effet.
+\end{itemize}
+\end{attention}
+
+% ============================================================
+% SECTION 3 : VOIR L'EUROPE EN CARTES
+% ============================================================
+\section{Ce que montrent les cartes européennes}
+
+Avant même de lancer une régression, les cartes racontent déjà toute l'histoire :
+
+\begin{figure}[H]
+  \centering
+  \includefig{fig01_carte_pib_par_habitant}{0.96\linewidth}{Carte PIB/hab. 2001 et 2021}
+  \caption{\textbf{PIB par habitant en 2001 (gauche) et 2021 (droite).} Tout l'Ouest et le Nord s'enrichissent nettement (Irlande, Nord de l'Italie, Scandinavie, Luxembourg), tandis que l'Europe de l'Est reste plus basse en niveau absolu — même si elle progresse vite.}
+  \label{fig:pib}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includefig{fig02_carte_croissance_moyenne}{0.78\linewidth}{Carte croissance moyenne 2001--2021}
+  \caption{\textbf{Croissance annuelle moyenne (2001--2021).} C'est la preuve visuelle du rattrapage : les régions les plus \textbf{vertes/jaunes} (croissance la plus forte) sont en \textbf{Europe de l'Est} (Pologne, Pays baltes, Roumanie, Bulgarie) et en Irlande, alors que l'Italie, la Grèce et une partie de la France/Espagne croissent lentement.}
+  \label{fig:croissance}
+\end{figure}
+
+\begin{ideecle}[Le contraste qui résume la convergence (Figure~\ref{fig:lisa} ci-dessous)]
+Regardez la carte LISA des \textbf{clusters locaux} (les groupes de régions voisines qui se ressemblent significativement) :
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+  \item \textbf{En richesse (2021, gauche)} : le bloc \textbf{\color{coralsoft}rouge (High-High)} est à l'Ouest/Nord (pays riches entourés de riches) et le bloc \textbf{\color{navy}bleu (Low-Low)} est à l'Est et dans les Balkans.
+  \item \textbf{En croissance (2001--2021, droite)} : \textbf{tout s'inverse !} Le bloc \textbf{\color{coralsoft}rouge (High-High)} passe à \textbf{l'Est} (Pologne, Pays baltes, Roumanie, Bulgarie = rattrapage collectif), tandis que l'Italie et le Sud passent en \textbf{\color{navy}bleu (Low-Low)}.
+\end{itemize}
+\end{ideecle}
+
+\begin{figure}[H]
+  \centering
+  \includefig{fig06_lisa_carte}{0.96\linewidth}{Cartes LISA (clusters locaux)}
+  \caption{\textbf{Cartes LISA (clusters spatiaux locaux).} Rouge = \textit{High-High} (fort entouré de forts) ; Bleu = \textit{Low-Low} (faible entouré de faibles) ; Orange/Vert = cas atypiques (\textit{High-Low} / \textit{Low-High}). Note : l'analyse avec correction BH identifie 37 HH / 48 LL en 2021 sur le PIB/hab., et 38 HH / 23 LL sur la croissance moyenne.}
+  \label{fig:lisa}
+\end{figure}
+
+% ============================================================
+% SECTION 4 : CONVERGENCE SIGMA & MORAN
+% ============================================================
+\section{Mesurer la convergence et le lien entre voisins}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includefig{fig03_sigma_convergence}{\linewidth}{Convergence sigma 2000--2021}
+    \caption{\textbf{Convergence $\sigma$.} L'écart-type du $\ln(\text{PIB/hab.})$ baisse nettement de \textbf{0,852} (2000) à \textbf{0,557} (2021). Les écarts se réduisent surtout avant la crise de 2008, puis continuent de baisser doucement.}
+    \label{fig:sigma}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includefig{fig04_moran_I_annuel}{\linewidth}{Indice de Moran global annuel}
+    \caption{\textbf{$I$ de Moran annuel.} La courbe bleue est \textbf{toujours très au-dessus} de la bande grise (le hasard) : l'autocorrélation spatiale est fortement positive chaque année ($0{,}717$--$0{,}831$ pour le niveau ; $0{,}087$--$0{,}609$ pour la croissance).}
+    \label{fig:moran_annuel}
+  \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includefig{fig05_moran_scatter}{0.94\linewidth}{Nuages de Moran}
+  \caption{\textbf{Nuages de Moran (diagrammes de dispersion).} La pente de la droite noire est exactement l'indice de Moran $I$ ($0{,}717$ pour $\ln\text{PIB/hab.}$ en 2021 ; $0{,}584$ pour la croissance moyenne). La grande majorité des régions se trouvent en haut à droite (HH, rouge) ou en bas à gauche (LL, bleu), confirmant que \textbf{les voisins se ressemblent}. On repère aussi les cas extrêmes : \texttt{LU00}, \texttt{IE06}, \texttt{RO32}, \texttt{IE05}.}
+  \label{fig:moran_scatter}
+\end{figure}
+
+% ============================================================
+% SECTION 5 : LES 8 MODÈLES EXPLIQUÉS SIMPLEMENT
+% ============================================================
+\section{Les 8 modèles spatiaux expliqués sans douleur}
+
+On part du modèle le plus général possible (Manski / GNS) :
+\[
+  g_t = \underbrace{\rho W g_t}_{\text{croissance des voisins}} + X_t \beta + \underbrace{W X_t \theta}_{\text{caractéristiques des voisins}} + \mu + \alpha_t + u_t, \qquad u_t = \underbrace{\lambda W u_t}_{\text{chocs communs}} + \varepsilon_t.
+\]
+Chaque modèle est une version simplifiée où l'on met certains paramètres ($\rho$, $\theta$, $\lambda$) à zéro :
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}l c c c p{6.2cm}@{}}
+\toprule
+\rowcolor{navy} \color{white}\textbf{Modèle} & \color{white}$\rho$ ($Wg$) & \color{white}$\theta$ ($WX$) & \color{white}$\lambda$ ($Wu$) & \color{white}\textbf{Ce qu'il raconte en français simple} \\
+\midrule
+FE (classique) & 0 & 0 & 0 & Chaque région est une île isolée. \\
+\rowcolor{slatebg} SLX & 0 & libre & 0 & Seules les caractéristiques des voisins comptent. \\
+SAR & libre & 0 & 0 & La croissance des voisins influence la mienne. \\
+\rowcolor{slatebg} SEM & 0 & 0 & libre & Les voisins partagent les mêmes chocs cachés. \\
+\rowcolor{tealbg} \textbf{SDM (gagnant)} & \textbf{libre} & \textbf{libre} & \textbf{0} & \textbf{Croissance + caractéristiques des voisins.} \\
+SDEM & 0 & libre & libre & Caractéristiques des voisins + chocs communs. \\
+\rowcolor{slatebg} SARAR (SAC) & libre & 0 & libre & Croissance des voisins + chocs communs. \\
+GNS (Manski) & libre & libre & libre & Tout en même temps (trop complexe). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{attention}[Le piège de notation de R (\texttt{splm})]
+Dans le package R \texttt{splm}, les noms sont \textbf{inversés} par rapport au cours :
+\texttt{lambda} dans \texttt{splm} = \textbf{$\rho$ du cours} ($Wy$), et \texttt{rho} dans \texttt{splm} = \textbf{$\lambda$ du cours} ($Wu$). Nos scripts corrigent systématiquement cette inversion.
+\end{attention}
+
+% ============================================================
+% SECTION 6 : COMPARAISON DES MODÈLES & EFFETS
+% ============================================================
+\section{Pourquoi le SDM gagne — et l'effet star de l'investissement}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+\rowcolor{navy} \color{white}\textbf{Modèle} & \color{white}\textbf{AIC} & \color{white}\textbf{BIC} & \color{white}$\hat{\rho}$ / $\hat{\lambda}$ & \color{white}\textbf{Vitesse $b$} & \color{white}\textbf{Demi-vie} \\
+\midrule
+FE (classique) & $-21\,998{,}5$ & $-21\,959{,}4$ & — & $3{,}46\,\%$ & $20{,}2$ ans \\
+\rowcolor{slatebg} SLX & $-22\,067{,}3$ & $-21\,995{,}7$ & — & $5{,}74\,\%$ & $12{,}6$ ans \\
+SAR & $-22\,773{,}6$ & $-22\,728{,}1$ & $\rho = 0{,}502^{***}$ & $2{,}55\,\%$ & $27{,}5$ ans \\
+\rowcolor{slatebg} SEM & $-22\,817{,}8$ & $-22\,772{,}3$ & $\lambda = 0{,}524^{***}$ & $4{,}60\,\%$ & $15{,}2$ ans \\
+\rowcolor{tealbg} \textbf{SDM (retenu)} & \textbf{$-$22\,851,2} & \textbf{$-$22\,773,1} & \textbf{$\rho = 0{,}511^{***}$} & \textbf{5,81\,\%} & \textbf{12,0 ans} \\
+\rowcolor{slatebg} SDEM & $-22\,844{,}0$ & $-22\,765{,}9$ & $\lambda = 0{,}513^{***}$ & $5{,}85\,\%$ & $11{,}9$ ans \\
+SARAR & $-22\,823{,}7$ & $-22\,771{,}6$ & $\rho=-0{,}172 / \lambda=0{,}620$ & $5{,}05\,\%$ & $13{,}8$ ans \\
+\rowcolor{slatebg} GNS (Manski) & $-22\,850{,}0$ & $-22\,765{,}4$ & $\rho=0{,}555 / \lambda=-0{,}073$ (NS) & $5{,}79\,\%$ & $12{,}1$ ans \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Effets directs vs indirects (\textit{spillovers}) du modèle SDM ($B = 2\,000$ tirages) :}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}l r r r p{5.2cm}@{}}
+\toprule
+\rowcolor{navy} \color{white}\textbf{Variable} & \color{white}\textbf{Direct} & \color{white}\textbf{Indirect (voisins)} & \color{white}\textbf{Total} & \color{white}\textbf{Traduction simple} \\
+\midrule
+$\ln y_{i,t-1}$ & \color{coralsoft}\textbf{$-$0,0564$^{***}$} & \color{tealaccent}\textbf{+0,0256$^{***}$} & $-0{,}0308^{***}$ & Être riche ralentit sa propre croissance, mais un voisin riche \textbf{aide}. \\
+\rowcolor{tealbg} \textbf{Invest. (\% PIB)} & \textbf{+0,018 pp} & \textbf{+0,108 pp} & \textbf{+0,126 pp} & \textbf{L'effet chez les voisins est 6$\times$ plus grand !} \\
+Population (log) & $-0{,}0185^{***}$ & $-0{,}0201^{**}$ & $-0{,}0386^{***}$ & Dilue le PIB/hab. chez soi et chez les voisins. \\
+\rowcolor{slatebg} Éducation (\%) & $-0{,}00002$ (NS) & $+0{,}00004$ (NS) & $+0{,}00002$ (NS) & Pas d'effet détecté ($p_{\text{direct}}=0{,}897$). \\
+R\&D (\% PIB) & $-0{,}00054$ (NS) & $-0{,}00262$ (NS) & $-0{,}00315$ (NS) & Pas d'effet détecté ($p_{\text{direct}}=0{,}540$). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includefig{fig07_vitesse_et_effets}{0.96\linewidth}{Vitesses et effets directs/indirects}
+  \caption{\textbf{Comparaison finale des 8 modèles.} À gauche (a) : la vitesse de convergence $b$ passe de $3{,}5\,\%$ (FE) et $2{,}5\,\%$ (SAR) à \textbf{$5{,}8\,\%$ (SDM)}. À droite (b) : le SAR force un effet indirect négatif (point rouge à gauche de 0), alors que le SDM montre la réalité : un effet indirect \textbf{positif} (point rouge à droite de 0).}
+  \label{fig:vitesse_effets}
+\end{figure}
+
+\begin{aretenir}[La phrase à retenir pour l'oral]
+Un point de PIB investi en plus augmente la croissance de la région de \textbf{0,018 point}, mais celle de ses voisines de \textbf{0,108 point} (total \textbf{0,126 point}). Cela justifie pleinement les investissements coordonnés de la politique de cohésion européenne.
+\end{aretenir}
+
+% ============================================================
+% SECTION 7 : ROBUSTESSE & QUESTIONS D'ORAL
+% ============================================================
+\section{Robustesse \& questions probables du Pr.\ Boumahdi (30/12)}
+
+\textbf{En résumé, tout tient bon} (60 estimations, \textbf{0 échec}) :
+\begin{itemize}[itemsep=1.5pt]
+  \item \textbf{Voisins $k=4, 6, 10$} : $b \in [5{,}77\,\% ; 6{,}05\,\%$/an$]$ (quasi identique à $5{,}81\,\%$).
+  \item \textbf{Moyennes 3 ans} : $b = 5{,}67\,\%$ ; \textbf{Hors 27 capitales} : $b = 7{,}14\,\%$ ; \textbf{Proxy HRST} : $b = 5{,}79\,\%$ ; \textbf{Winsorisation 1--99\,\%} : $b = 5{,}04\,\%$.
+  \item \textbf{Sous-périodes} : 2001--2008 ($b = 6{,}83\,\%$, $\rho = 0{,}353$) ; 2009--2021 ($b = 12{,}28\,\%$, $\rho = 0{,}530$, effet possible de fenêtre courte $T=13$).
+  \item \textbf{Rupture éducation 2014 (CITE)} : non significative en FE 2D ($p = 0{,}335$) et SARAR ($p = 0{,}140$) ; marginale en SDM ($p = 0{,}040$).
+\end{itemize}
+
+\begin{questionoral}[Q1 : Vos tests LM robustes pointaient vers SEM. Pourquoi avoir choisi le SDM ?]
+Les tests LM robustes supposent $\theta = 0$ (pas d'effet contextuel). Dès qu'on ajoute $WX$, le GNS rejette le SDEM ($\mathrm{LR}=7{,}99$, $p=0{,}005$), ne rejette pas le SDM ($\mathrm{LR}=0{,}81$, $p=0{,}369$), et le test du facteur commun rejette le SEM face au SDM ($\mathrm{LR}=43{,}36$, $p=3{,}1\times10^{-8}$). De plus, le SDM minimise l'AIC et le BIC.
+\end{questionoral}
+
+\begin{questionoral}[Q2 : Pourquoi ne pas garder Manski (GNS) ?]
+Son paramètre $\lambda = -0{,}073$ n'est pas significatif ($p=0{,}343$) sur l'échantillon complet, et il devient instable selon $W$ ou la période (ex.\ $\rho=-0{,}362$ sur 2001--2008). Le SDM fait aussi bien avec un paramètre en moins (parcimonie).
+\end{questionoral}
+
+\begin{questionoral}[Q3 : Pourquoi l'éducation et la R\&D ne sont-elles pas significatives ?]
+Elles bougent lentement dans le temps (donc les effets fixes régionaux absorbent leur signal), la R\&D est imputée à \textbf{40,9\,\%} (biais d'atténuation), et leurs effets jouent surtout à très long terme (en plus de la rupture CITE 2014 sur l'éducation).
+\end{questionoral}
+
+\begin{questionoral}[Q4 : Pourquoi SAR donne un effet indirect négatif alors que SDM le trouve positif ?]
+Dans le SAR, les effets directs et indirects dépendent du même coefficient $\beta$ : ils sont donc \textbf{forcés d'avoir le même signe}. Le SDM enlève cette contrainte grâce à $\theta WX$ et révèle que la richesse des voisins est un atout ($+0{,}026$).
+\end{questionoral}
+
+\end{document}

@@ -1,0 +1,35 @@
+{
+  "name": "presentation-convergence-spatiale",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Présentation motion design - Convergence spatiale des régions NUTS-2 (2001-2021)",
+  "scripts": {
+    "start": "remotion studio src/index.ts",
+    "build": "remotion render src/index.ts Presentation out/presentation_convergence_spatiale.mp4",
+    "still": "remotion still src/index.ts Presentation out/stills/preview.png",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@remotion/cli": "4.0.551",
+    "@remotion/transitions": "4.0.551",
+    "d3-geo": "^3.1.2",
+    "d3-interpolate": "^3.0.2",
+    "d3-scale": "^4.0.3",
+    "katex": "0.19.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
+    "@types/d3-interpolate": "^3.0.4",
+    "@types/d3-scale": "^4.0.9",
+    "@types/katex": "0.16.7",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.1",
+    "typescript": "5.9.3"
+  }
+}

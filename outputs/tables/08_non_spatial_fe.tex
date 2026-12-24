@@ -1,0 +1,28 @@
+% Tableau genere par 02_models_and_tables.R -- necessite \usepackage{booktabs}
+\begin{table}[!htbp]
+\centering
+\caption{Modeles non spatiaux a effets fixes (panel within a deux dimensions, 2001-2021).}
+\label{tab:fe_nonspatial}
+\small
+\begin{tabular}{lrr}
+\toprule
+Parametre & FE absolue & FE conditionnelle (M1) \\
+\midrule
+$\ln y_0$ & \shortstack{-0.0374***\\(0.0035)} & \shortstack{-0.0340***\\(0.0035)} \\
+Invest. (\% PIB) &  & \shortstack{0.00021\\(0.00016)} \\
+Pop. (log) &  & \shortstack{-0.0236***\\(0.0048)} \\
+Educ. (\%) &  & \shortstack{-0.00005\\(0.00017)} \\
+R\&D (\% PIB) &  & \shortstack{-0.00027\\(0.00097)} \\
+\midrule
+$N$ & 236 & 236 \\
+$T$ & 21 & 21 \\
+$R^2$ (within) & 0.037 & 0.049 \\
+$F$ & 180.89 (1; 4699) & 48.56 (5; 4695) \\
+$\sigma^2$ & 0.00070 & 0.00069 \\
+$b$ (\%/an) & 3.82 & 3.46 \\
+Demi-vie (ans) & 18.3 & 20.2 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.95\linewidth}\footnotesize Ecart-type robuste a l'heteroscedasticite et a l'autocorrelation intra-regionale (Arellano, HC1, cluster par region) entre parentheses ; *** p<0,01, ** p<0,05, * p<0,1. Les ecarts-types classiques figurent dans le CSV. $F$ : test de significativite jointe des coefficients within (ddl entre parentheses). $b = -\ln(1 + \beta_{\ln y_0})$ : vitesse de convergence annuelle (\%/an) ; demi-vie $= \ln 2 / b$. FE absolue : sans variables de controle.\end{minipage}
+\end{table}

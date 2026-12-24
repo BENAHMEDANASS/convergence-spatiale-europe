@@ -1,0 +1,206 @@
+================================================================================
+00_web_scraping_nuts2.R - RESUME DE VALIDATION (BONUS WEB SCRAPING HTML, SANS API)
+================================================================================
+Execute le        : 2026-12-20 15:37:38
+Duree             : 1.6 s
+R version         : R version 4.6.1 (2026-06-24 ucrt)
+Racine projet     : C:/Users/MSI/Documents/project boumahdi
+Mode              : REFRESH_WEB = FALSE (cache local privilegie)
+
+1. SOURCES SCRAPEES (HTML public Wikipedia, aucune API)
+   URL de base : https://en.wikipedia.org/wiki/
+   User-Agent  : ProjectBoumahdiAcademicBot/1.0 (https://github.com/opencode; academic research; contact: student@univ.example) R/4.6.1 rvest/httr2
+   Timeout     : 30 s | pause min entre requetes : 5 s | tentatives max : 3
+   Pages disponibles : 28/28 (cache : 28, telechargees : 0)
+
+   Page PIB :
+     https://en.wikipedia.org/wiki/List_of_European_Union_regions_by_GDP -> HTTP 200 (cache)
+   Pages pays (NUTS 2) :
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Austria HTTP 200 (cache) | table code: ok
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Belgium HTTP 200 (cache) | table code: ok
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Bulgaria HTTP 200 (cache) | table code: ok
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Croatia HTTP 200 (cache) | table code: ok
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Cyprus HTTP 200 (cache) | table code: pas de table code NUTS 2
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Czechia HTTP 200 (cache) | table code: ok
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Denmark HTTP 200 (cache) | table code: ok
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Estonia HTTP 200 (cache) | table code: ok
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Finland HTTP 200 (cache) | table code: ok
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_France HTTP 200 (cache) | table code: ok
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Germany HTTP 200 (cache) | table code: ok
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Greece HTTP 200 (cache) | table code: ok
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Hungary HTTP 200 (cache) | table code: ok
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Ireland HTTP 200 (cache) | table code: ok
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Italy HTTP 200 (cache) | table code: ok
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Latvia HTTP 200 (cache) | table code: pas de table code NUTS 2
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Lithuania HTTP 200 (cache) | table code: pas de table code NUTS 2
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Luxembourg HTTP 200 (cache) | table code: pas de table code NUTS 2
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Malta HTTP 200 (cache) | table code: pas de table code NUTS 2
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_the_Netherlands HTTP 200 (cache) | table code: ok
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Poland HTTP 200 (cache) | table code: ok
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Portugal HTTP 200 (cache) | table code: ok
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Romania HTTP 200 (cache) | table code: pas de table code NUTS 2
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Slovakia HTTP 200 (cache) | table code: pas de table code NUTS 2
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Slovenia HTTP 200 (cache) | table code: pas de table code NUTS 2
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Spain HTTP 200 (cache) | table code: ok
+     https://en.wikipedia.org/wiki/NUTS_statistical_regions_of_Sweden HTTP 200 (cache) | table code: ok
+
+2. EXTRACTION DE LA TABLE PIB (read_html / html_elements / html_table)
+   Table retenue : classe 'sortable wikitable', dimensions brutes = 245 x 7
+   Ligne d'en-tete repetee retiree -> 244 lignes de donnees, 27 pays
+   Colonnes nettoyees : region, country, country_code, nuts2_code,
+     gdp_nominal_meur_2024, gdp_pps_meur_2024, gdp_pps_pc_eur_2024,
+     gdp_pps_pc_pct_eu_2024, population_millions_2025, population_2025,
+     match_method, in_panel (+ source_url dans le CSV)
+   Valeurs manquantes apres conversion numerique : gdp_nominal_meur_2024=0, gdp_pps_meur_2024=0, gdp_pps_pc_eur_2024=0, gdp_pps_pc_pct_eu_2024=0, population_millions_2025=0
+   Doublons pays+region : 0
+
+3. PAGES PAYS : TABLES CODE NUTS 2 <-> LIBELLE
+   Tables exploitables : 19/27
+   Pages sans table code NUTS 2 exploitable : CY, LV, LT, LU, MT, RO, SK, SI
+   Detail par pays (nb codes NUTS 2 extraits) :
+     AT (Austria) : ok (9 codes)
+     BE (Belgium) : ok (11 codes)
+     BG (Bulgaria) : ok (6 codes)
+     HR (Croatia) : ok (4 codes)
+     CY (Cyprus) : pas de table code NUTS 2
+     CZ (Czech Republic) : ok (8 codes)
+     DK (Denmark) : ok (5 codes)
+     EE (Estonia) : ok (1 codes)
+     FI (Finland) : ok (5 codes)
+     FR (France) : ok (27 codes)
+     DE (Germany) : ok (38 codes)
+     EL (Greece) : ok (13 codes)
+     HU (Hungary) : ok (8 codes)
+     IE (Ireland) : ok (3 codes)
+     IT (Italy) : ok (21 codes)
+     LV (Latvia) : pas de table code NUTS 2
+     LT (Lithuania) : pas de table code NUTS 2
+     LU (Luxembourg) : pas de table code NUTS 2
+     MT (Malta) : pas de table code NUTS 2
+     NL (Netherlands) : ok (12 codes)
+     PL (Poland) : ok (17 codes)
+     PT (Portugal) : ok (9 codes)
+     RO (Romania) : pas de table code NUTS 2
+     SK (Slovakia) : pas de table code NUTS 2
+     SI (Slovenia) : pas de table code NUTS 2
+     ES (Spain) : ok (19 codes)
+     SE (Sweden) : ok (8 codes)
+
+4. APPARIEMENT AVEC LE PANEL (236 REGIONS UE-27)
+   Regions du panel : 236 | appariees : 236 | taux de correspondance : 100.00%
+   Methodes d'appariement (regions appariees) :
+     - ordre intra-pays + codes panel : 28
+     - ordre intra-pays + liste codes page pays : 208
+   Regions du panel NON appariees (0) : aucune
+   Regions scrapees HORS panel (8) - exclues du panel UE-27 :
+     - ES70 : Canary Islands (Spain)
+     - FRY1 : Guadeloupe (France)
+     - FRY2 : Martinique (France)
+     - FRY3 : French Guiana (France)
+     - FRY4 : Réunion (France)
+     - FRY5 : Mayotte (France)
+     - PT20 : Autonomous Region of the Azores (Portugal)
+     - PT30 : Autonomous Region of Madeira (Portugal)
+   Controle de coherence des libelles page pays / table PIB (meme rang) :
+     - AT : 9/9
+     - BE : 11/11
+     - BG : 4/6
+     - CZ : 8/8
+     - DE : 27/38
+     - DK : 1/5
+     - EE : 1/1
+     - EL : 13/13
+     - ES : 17/19
+     - FI : 5/5
+     - FR : 26/27
+     - HR : 4/4
+     - HU : 8/8
+     - IE : 3/3
+     - IT : 15/21
+     - NL : 12/12
+     - PL : 2/17
+     - PT : 2/9
+     - SE : n/a (codes page (8) != codes alignes (8))
+
+5. STATISTIQUES DESCRIPTIVES DES VARIABLES SCRAPEES (244 regions)
+                        variable   n        mean          sd      min        q1
+ PIB nominal 2024 (millions EUR) 244    73 789.7    88 941.8  1 633.0  24 390.2
+     PIB PPS 2024 (millions EUR) 244    73 794.1    84 386.6  1 359.0  26 815.8
+ PIB PPS par habitant 2024 (EUR) 244    37 555.7    14 251.7 12 000.0  28 175.0
+ PIB PPS/hab 2024 (% moyenne UE) 244        94.0        35.7     30.0      70.8
+      Population 2025 (millions) 244         1.8         1.7      0.0       0.9
+     Population 2025 (personnes) 244 1 846 405.7 1 650 576.8 30 000.0 853 250.0
+      median          q3          max
+    45 509.0    91 593.5    865 652.0
+    49 677.0    90 907.5    797 013.0
+    34 650.0    44 100.0    107 200.0
+        87.0       110.0        268.0
+         1.4         2.2         12.5
+ 1 388 000.0 2 199 250.0 12 549 000.0
+
+6. CORRELATIONS RAPIDES AVEC LE PANEL (236 regions appariees, panel 2021)
+                                                              paire   n pearson
+                 PIB PPS/hab 2024 (EUR) vs PIB/hab panel 2021 (EUR) 236   0.898
+               Population 2025 (pers.) vs population Jan 2021 (jan) 236   0.999
+ PIB nominal 2024 (M EUR) vs PIB total implicite panel 2021 (M EUR) 236   0.997
+ spearman
+    0.905
+    0.999
+    0.995
+
+7. 5 PREMIERES LIGNES DE data/raw/web_scraped_nuts2.csv
+        region country country_code nuts2_code gdp_nominal_meur_2024
+    Burgenland Austria           AT       AT11                 11762
+ Lower Austria Austria           AT       AT12                 76878
+        Vienna Austria           AT       AT13                124868
+     Carinthia Austria           AT       AT21                 28270
+        Styria Austria           AT       AT22                 63924
+ gdp_pps_meur_2024 gdp_pps_pc_eur_2024 gdp_pps_pc_pct_eu_2024
+             10384               34400                     86
+             67871               39300                     98
+            110239               54600                    137
+             24958               43800                    110
+             56435               44400                    111
+ population_millions_2025 population_2025
+                    0.301          301000
+                    1.727         1727000
+                    2.028         2028000
+                    0.570          570000
+                    1.271         1271000
+                             match_method in_panel
+ ordre intra-pays + liste codes page pays     TRUE
+ ordre intra-pays + liste codes page pays     TRUE
+ ordre intra-pays + liste codes page pays     TRUE
+ ordre intra-pays + liste codes page pays     TRUE
+ ordre intra-pays + liste codes page pays     TRUE
+
+8. LIMITES
+   - Donnees Wikipedia = instantane de la revision en ligne a la date d'execution :
+     les valeurs peuvent changer (annees 2024/2025 dans la source vs panel 2001-2021).
+   - Aucun champ 'capitale' / 'statut' n'est present dans la table PIB scrapee :
+     les metadonnees disponibles sont code NUTS 2, libelle de region, pays et
+     variables quantitatives (PIB, PPS, population).
+   - L'affectation des codes NUTS 2 aux lignes de la table PIB repose sur l'ordre
+     intra-pays de la table (ordre des codes NUTS 2) ; ce point est controle par
+     comparaison des libelles avec les pages pays quand elles fournissent une table
+     code<->libelle (les ecarts restants sont des libelles locaux ou variantes).
+   - Pages pays sans table code NUTS 2 exploitable (voir section 3) : les codes du
+     panel ont ete utilises pour ces pays (effectifs identiques).
+   - 8 regions scrapees hors panel (regions ultrapheripheriques exclues par le
+     pipeline, regex ^FRY|^ES70|^PT20|^PT30) ne sont pas comptees dans le taux.
+   - Certaines pages pays peuvent utiliser des codes NUTS anciens (ex. Suede), des
+     libelles locaux ou des listes incompletes selon la revision en ligne : lorsque
+     la liste de codes de la page n'est pas coherente avec le panel, la liste de
+     codes du panel est utilisee (effectifs identiques verifies).
+   - Les valeurs sont arrondies par la source ; le PIB PPS/hab est en EUR selon le
+     libelle de la page ; la population est exprimee en millions (2025).
+   - Acces reseau : l'API Wikipedia n'est pas utilisee ; les pages /wiki/ exigent
+     un User-Agent descriptif et une cadence lente (risque HTTP 429 sinon).
+
+9. FICHIERS ECRITS
+   - C:/Users/MSI/Documents/project boumahdi/data/raw/web_scraped_nuts2.csv
+   - C:/Users/MSI/Documents/project boumahdi/outputs/tables/16_web_scraping_validation.csv
+   - C:/Users/MSI/Documents/project boumahdi/outputs/tables/16_web_scraping_summary.txt
+   - C:/Users/MSI/Documents/project boumahdi/outputs/logs/run00_web_scraping.log
+   - C:/Users/MSI/Documents/project boumahdi/data/raw/web_cache (28 fichiers HTML en cache)
+================================================================================

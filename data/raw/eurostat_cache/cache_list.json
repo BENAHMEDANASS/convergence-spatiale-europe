@@ -1,0 +1,114 @@
+{
+  "660fa909001e0ddd0fee550b80d68c52": {
+    "id": ["nama_10r_2gvagr"],
+    "time_format": ["num"],
+    "filters": {
+      "na_item": ["B1GQ"],
+      "unit": ["PCH_PRE"]
+    },
+    "type": ["code"],
+    "select_time": null,
+    "stringsAsFactors": [false],
+    "keepFlags": [false],
+    "source": ["json"],
+    "download_date": ["2026-12-19"]
+  },
+  "50c4476bad5a77fe911390c4d44785d1": {
+    "id": ["nama_10r_2gdp"],
+    "time_format": ["num"],
+    "filters": {
+      "unit": ["EUR_HAB", "MIO_EUR"]
+    },
+    "type": ["code"],
+    "select_time": null,
+    "stringsAsFactors": [false],
+    "keepFlags": [false],
+    "source": ["json"],
+    "download_date": ["2026-12-19"]
+  },
+  "12722d7ffd04060de36c98254e2e9991": {
+    "id": ["nama_10r_2gfcf"],
+    "time_format": ["num"],
+    "filters": {
+      "currency": ["MIO_EUR"],
+      "nace_r2": ["TOTAL"],
+      "sector": ["S1"]
+    },
+    "type": ["code"],
+    "select_time": null,
+    "stringsAsFactors": [false],
+    "keepFlags": [false],
+    "source": ["json"],
+    "download_date": ["2026-12-19"]
+  },
+  "91f5bff487b4c4471d7aa64da418cdeb": {
+    "id": ["demo_r_gind3"],
+    "time_format": ["num"],
+    "filters": {
+      "indic_de": ["GROWRT"]
+    },
+    "type": ["code"],
+    "select_time": null,
+    "stringsAsFactors": [false],
+    "keepFlags": [false],
+    "source": ["json"],
+    "download_date": ["2026-12-19"]
+  },
+  "1ee1a254b40b61477711f0f211bf0b8d": {
+    "id": ["demo_r_gind3"],
+    "time_format": ["num"],
+    "filters": {
+      "indic_de": ["JAN"]
+    },
+    "type": ["code"],
+    "select_time": null,
+    "stringsAsFactors": [false],
+    "keepFlags": [false],
+    "source": ["json"],
+    "download_date": ["2026-12-19"]
+  },
+  "ffa1b69b8f2eb88edf32e95c38037405": {
+    "id": ["edat_lfse_04"],
+    "time_format": ["num"],
+    "filters": {
+      "age": ["Y25-64"],
+      "isced11": ["ED5-8"],
+      "sex": ["T"],
+      "unit": ["PC"]
+    },
+    "type": ["code"],
+    "select_time": null,
+    "stringsAsFactors": [false],
+    "keepFlags": [false],
+    "source": ["json"],
+    "download_date": ["2026-12-19"]
+  },
+  "fe49104b80c1cdda3612f308a0be0386": {
+    "id": ["rd_e_gerdreg"],
+    "time_format": ["num"],
+    "filters": {
+      "sectperf": ["TOTAL"],
+      "unit": ["PC_GDP"]
+    },
+    "type": ["code"],
+    "select_time": null,
+    "stringsAsFactors": [false],
+    "keepFlags": [false],
+    "source": ["json"],
+    "download_date": ["2026-12-19"]
+  },
+  "44873dae01f8e27c6b3654c3f54d073f": {
+    "id": ["hrst_st_rcat"],
+    "time_format": ["num"],
+    "filters": {
+      "category": ["HRST"],
+      "unit": ["PC_POP"]
+    },
+    "type": ["code"],
+    "select_time": null,
+    "stringsAsFactors": [false],
+    "keepFlags": [false],
+    "source": ["json"],
+    "download_date": ["2026-12-19"]
+  }
+}

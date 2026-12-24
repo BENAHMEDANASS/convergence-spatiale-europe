@@ -1,0 +1,24 @@
+/* Ajustements globaux : neutralise les marges par défaut de KaTeX et garantit
+   un rendu sans FOUT (polices chargées via src/fonts.ts). */
+
+.katex-display {
+  margin: 0 !important;
+  text-align: inherit !important;
+}
+
+.katex-display > .katex {
+  text-align: inherit;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #0b111c;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+* {
+  box-sizing: border-box;
+}

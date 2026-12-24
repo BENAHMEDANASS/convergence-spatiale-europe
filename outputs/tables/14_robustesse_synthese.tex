@@ -1,0 +1,67 @@
+% Tableau genere par 02_models_and_tables.R -- necessite \usepackage{booktabs} et \usepackage{graphicx}
+\begin{table}[!htbp]
+\centering
+\caption{Robustesse : parametres spatiaux et vitesse de convergence des quatre modeles principaux.}
+\label{tab:robustesse}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Specification & Modele & $\rho$ & $\lambda$ & $\beta_{\ln y_0}$ & Direct $\ln y_0$ & $b$ (\%/an) & Demi-vie (ans) & LogL & AIC \\
+\midrule
+Matrice W : k = 4 & SAR & 0.472*** &  & -0.0246*** & -0.0260 & 2.64 & 26.6 & 11 392.5 & -22 770.9 \\
+Matrice W : k = 4 & SDM & 0.482*** &  & -0.0584*** & -0.0563 & 5.79 & 12.0 & 11 435.9 & -22 847.7 \\
+Matrice W : k = 4 & SARAR & -0.226*** & 0.625*** & -0.0492*** & -0.0495 & 5.08 & 13.7 & 11 422.9 & -22 829.8 \\
+Matrice W : k = 4 & GNS & 0.581*** & -0.161*** & -0.0582*** & -0.0561 & 5.78 & 12.1 & 11 438.6 & -22 851.3 \\
+\midrule
+Matrice W : k = 5 (reference) & SAR & 0.502*** &  & -0.0238*** & -0.0251 & 2.55 & 27.5 & 11 393.8 & -22 773.6 \\
+Matrice W : k = 5 (reference) & SDM & 0.511*** &  & -0.0579*** & -0.0564 & 5.81 & 12.0 & 11 437.6 & -22 851.2 \\
+Matrice W : k = 5 (reference) & SARAR & -0.172*** & 0.620*** & -0.0491*** & -0.0492 & 5.05 & 13.8 & 11 419.8 & -22 823.7 \\
+Matrice W : k = 5 (reference) & GNS & 0.555*** & -0.073 & -0.0577*** & -0.0562 & 5.79 & 12.1 & 11 438.0 & -22 850.0 \\
+\midrule
+Matrice W : k = 6 & SAR & 0.525*** &  & -0.0238*** & -0.0251 & 2.54 & 27.6 & 11 395.3 & -22 776.6 \\
+Matrice W : k = 6 & SDM & 0.534*** &  & -0.0602*** & -0.0587 & 6.05 & 11.5 & 11 442.5 & -22 860.9 \\
+Matrice W : k = 6 & SARAR & -0.193*** & 0.648*** & -0.0512*** & -0.0513 & 5.27 & 13.3 & 11 425.3 & -22 834.5 \\
+Matrice W : k = 6 & GNS & 0.578*** & -0.076 & -0.0601*** & -0.0584 & 6.02 & 11.6 & 11 442.8 & -22 859.7 \\
+\midrule
+Matrice W : k = 10 & SAR & 0.604*** &  & -0.0234*** & -0.0246 & 2.49 & 28.2 & 11 409.0 & -22 803.9 \\
+Matrice W : k = 10 & SDM & 0.618*** &  & -0.0571*** & -0.0560 & 5.77 & 12.1 & 11 446.9 & -22 869.7 \\
+Matrice W : k = 10 & SARAR & -0.006 & 0.634*** & -0.0477*** & -0.0476 & 4.87 & 14.3 & 11 436.4 & -22 856.9 \\
+Matrice W : k = 10 & GNS & 0.465** & 0.245 & -0.0570*** & -0.0563 & 5.80 & 12.0 & 11 448.8 & -22 871.6 \\
+\midrule
+Sous-periode : 2001-2008 & SAR & 0.357*** &  & -0.0182*** & -0.0188 & 1.90 & 44.1 & 4 738.9 & -9 463.8 \\
+Sous-periode : 2001-2008 & SDM & 0.353*** &  & -0.0690*** & -0.0660 & 6.83 & 10.4 & 4 760.2 & -9 496.4 \\
+Sous-periode : 2001-2008 & SARAR & -0.409*** & 0.627*** & -0.0492*** & -0.0502 & 5.15 & 14.0 & 4 748.4 & -9 480.8 \\
+Sous-periode : 2001-2008 & GNS & -0.362*** & 0.591*** & -0.0618*** & -0.0656 & 6.79 & 10.5 & 4 766.5 & -9 507.1 \\
+\midrule
+Sous-periode : 2009-2021 & SAR & 0.496*** &  & -0.0521*** & -0.0551 & 5.67 & 12.4 & 6 951.0 & -13 887.9 \\
+Sous-periode : 2009-2021 & SDM & 0.530*** &  & -0.1200*** & -0.1155 & 12.28 & 5.7 & 6 994.8 & -13 965.5 \\
+Sous-periode : 2009-2021 & SARAR & -0.122 & 0.606*** & -0.0991*** & -0.0992 & 10.45 & 6.7 & 6 979.5 & -13 942.9 \\
+Sous-periode : 2009-2021 & GNS & 0.150 & 0.433*** & -0.1207*** & -0.1188 & 12.66 & 5.5 & 6 998.5 & -13 971.1 \\
+\midrule
+Moyennes 3 ans : 7 periodes de 3 ans & SAR & 0.613*** &  & -0.0211*** & -0.0231 & 2.40 & 29.3 & 4 794.9 & -9 575.8 \\
+Moyennes 3 ans : 7 periodes de 3 ans & SDM & 0.641*** &  & -0.0534*** & -0.0521 & 5.67 & 12.3 & 4 836.8 & -9 649.6 \\
+Moyennes 3 ans : 7 periodes de 3 ans & SARAR & -0.179** & 0.732*** & -0.0492*** & -0.0497 & 5.39 & 13.0 & 4 827.7 & -9 639.3 \\
+Moyennes 3 ans : 7 periodes de 3 ans & GNS & 0.672*** & -0.065 & -0.0532*** & -0.0519 & 5.64 & 12.4 & 4 837.0 & -9 647.9 \\
+\midrule
+Echantillon : hors 27 capitales (N = 209) & SAR & 0.471*** &  & -0.0224*** & -0.0236 & 2.39 & 29.5 & 10 088.9 & -20 163.8 \\
+Echantillon : hors 27 capitales (N = 209) & SDM & 0.481*** &  & -0.0721*** & -0.0689 & 7.14 & 9.8 & 10 136.2 & -20 248.4 \\
+Echantillon : hors 27 capitales (N = 209) & SARAR & -0.203*** & 0.614*** & -0.0520*** & -0.0523 & 5.37 & 13.0 & 10 112.1 & -20 208.3 \\
+Echantillon : hors 27 capitales (N = 209) & GNS & 0.523*** & -0.064 & -0.0718*** & -0.0684 & 7.08 & 9.9 & 10 136.5 & -20 246.9 \\
+\midrule
+Variable R\&D : HRST (\% population) & SAR & 0.502*** &  & -0.0237*** & -0.0250 & 2.53 & 27.7 & 11 394.3 & -22 774.5 \\
+Variable R\&D : HRST (\% population) & SDM & 0.511*** &  & -0.0579*** & -0.0562 & 5.79 & 12.1 & 11 438.5 & -22 852.9 \\
+Variable R\&D : HRST (\% population) & SARAR & -0.175*** & 0.622*** & -0.0491*** & -0.0492 & 5.05 & 13.8 & 11 420.8 & -22 825.7 \\
+Variable R\&D : HRST (\% population) & GNS & 0.557*** & -0.075 & -0.0577*** & -0.0562 & 5.79 & 12.1 & 11 438.9 & -22 851.8 \\
+\midrule
+Valeurs extremes : winsorisation g 1-99\% (100 obs.) & SAR & 0.541*** &  & -0.0215*** & -0.0229 & 2.32 & 30.2 & 12 190.8 & -24 367.5 \\
+Valeurs extremes : winsorisation g 1-99\% (100 obs.) & SDM & 0.551*** &  & -0.0505*** & -0.0492 & 5.04 & 13.8 & 12 237.4 & -24 450.7 \\
+Valeurs extremes : winsorisation g 1-99\% (100 obs.) & SARAR & -0.289*** & 0.704*** & -0.0462*** & -0.0467 & 4.78 & 14.6 & 12 230.4 & -24 444.8 \\
+Valeurs extremes : winsorisation g 1-99\% (100 obs.) & GNS & 0.680*** & -0.254*** & -0.0494*** & -0.0484 & 4.96 & 14.1 & 12 245.2 & -24 464.5 \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip
+\begin{minipage}{0.95\linewidth}\footnotesize Chaque bloc est une specification ($N$, $T$ et effets detailles dans le CSV). Matrice W : k plus proches voisins (k = 4, 5, 6, 10) ; sous-periodes 2001-2008 et 2009-2021 ; moyennes sur 3 ans (7 periodes, $b$ annualisee : $b = -\ln(1 + 3 d)/3$, $d$ = effet direct) ; exclusion des 27 regions capitales (W re-normalisee) ; R\&D remplacee par le taux de HRST ; croissance $g$ winsorisee aux 1er et 99e centiles. *** p<0,01, ** p<0,05, * p<0,1 (ecarts-types non reportes ici, voir le CSV). SARAR = SARMA (SAC).\end{minipage}
+\end{table}

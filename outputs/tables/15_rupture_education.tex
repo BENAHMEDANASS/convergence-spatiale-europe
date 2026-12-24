@@ -1,0 +1,22 @@
+% Tableau genere par 02_models_and_tables.R -- necessite \usepackage{booktabs}
+\begin{table}[!htbp]
+\centering
+\caption{Controle de la rupture de serie 2014 de l'education superieure (interaction avec post2014).}
+\label{tab:rupture_education}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lllrrrrrr}
+\toprule
+Specification & Modele & Effets fixes & $\beta_{\text{edu}}$ & $\beta_{\text{edu} \times \text{post}}$ & $\beta_{\text{post2014}}$ & $\rho$ & $\lambda$ & LogL \\
+\midrule
+A (reference) & FE within 2D & regions + annees & \shortstack{-0.00005\\(0.00015)} &  &  &  &  & 11 005.2 \\
+B (+ interaction) & FE within 2D & regions + annees & \shortstack{0.00004\\(0.00017)} & \shortstack{-0.00010\\(0.00010)} &  &  &  & 11 005.7 \\
+C (niveau post-2014) & FE within 1D & regions & \shortstack{0.00002\\(0.00017)} &  & \shortstack{0.02245***\\(0.00156)} &  &  & 9 650.3 \\
+D (niveau + interaction) & FE within 1D & regions & \shortstack{0.00018\\(0.00019)} & \shortstack{-0.00020\\(0.00013)} & \shortstack{0.02778***\\(0.00365)} &  &  & 9 651.7 \\
+E (SDM + interaction) & SDM & twoways (within 2D) & \shortstack{-0.00024\\(0.00018)} & \shortstack{0.00023**\\(0.00011)} &  & \shortstack{0.510\\(0.016)} &  & 11 440.3 \\
+F (SARAR + interaction) & SARAR & twoways (within 2D) & \shortstack{-0.00019\\(0.00018)} & \shortstack{0.00017\\(0.00011)} &  & \shortstack{-0.181\\(0.058)} & \shortstack{0.626\\(0.032)} & 11 421.0 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.95\linewidth}\footnotesize \texttt{edu} : part de la population 25-64 ans diplomee du superieur (\texttt{edat\_lfse\_04}) ; \texttt{post2014} = 1 a partir de 2014 ; \texttt{edu\_post} $=$ \texttt{edu} $\times$ \texttt{post2014}. Avec des effets fixes temporels, \texttt{post2014} est colineaire aux indicatrices d'annees : on teste donc une rupture de pente (B, D, E, F), et une rupture de niveau dans une specification a effets fixes regionaux uniquement (C, D). Dans E, le SDM inclut \texttt{edu\_post} et $W$\texttt{edu\_post}. Ecart-type entre parentheses ; *** p<0,01, ** p<0,05, * p<0,1. SARAR = SARMA (SAC).\end{minipage}
+\end{table}

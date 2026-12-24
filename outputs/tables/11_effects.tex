@@ -1,0 +1,35 @@
+% Tableau genere par 02_models_and_tables.R -- necessite \usepackage{booktabs}
+\begin{table}[!htbp]
+\centering
+\caption{Effets directs, indirects et totaux des variables explicatives, par modele.}
+\label{tab:effets}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Variable & Effet & FE (M1) & SLX & SAR & SEM & SDM & SDEM & SARAR & GNS \\
+\midrule
+$\ln y_0$ & \quad Direct & \shortstack{-0.0340***\\(0.0028)} & \shortstack{-0.0558***\\(0.0105)} & \shortstack{-0.0251***\\(0.0027)} & \shortstack{-0.0449***\\(0.0036)} & \shortstack{-0.0564***\\(0.0045)} & \shortstack{-0.0568***\\(0.0044)} & \shortstack{-0.0492***\\(0.0042)} & \shortstack{-0.0562***\\(0.0047)} \\
+ & \quad Indirect & \shortstack{0.0000\\(0.0000)} & \shortstack{0.0254**\\(0.0126)} & \shortstack{-0.0227***\\(0.0028)} & \shortstack{0.0000\\(0.0000)} & \shortstack{0.0256***\\(0.0070)} & \shortstack{0.0273***\\(0.0063)} & \shortstack{0.0074***\\(0.0023)} & \shortstack{0.0253***\\(0.0088)} \\
+ & \quad Total & \shortstack{-0.0340***\\(0.0028)} & \shortstack{-0.0304***\\(0.0043)} & \shortstack{-0.0478***\\(0.0053)} & \shortstack{-0.0449***\\(0.0036)} & \shortstack{-0.0308***\\(0.0058)} & \shortstack{-0.0295***\\(0.0052)} & \shortstack{-0.0418***\\(0.0042)} & \shortstack{-0.0309***\\(0.0079)} \\
+\midrule
+Invest. (\% PIB) & \quad Direct & \shortstack{0.00020***\\(0.00006)} & \shortstack{0.00020\\(0.00013)} & \shortstack{0.00015***\\(0.00005)} & \shortstack{0.00006\\(0.00005)} & \shortstack{0.00018***\\(0.00005)} & \shortstack{0.00015***\\(0.00005)} & \shortstack{0.00005\\(0.00005)} & \shortstack{0.00018***\\(0.00006)} \\
+ & \quad Indirect & \shortstack{0.00000\\(0.00000)} & \shortstack{0.00091***\\(0.00026)} & \shortstack{0.00013***\\(0.00005)} & \shortstack{0.00000\\(0.00000)} & \shortstack{0.00108***\\(0.00022)} & \shortstack{0.00053***\\(0.00013)} & \shortstack{-0.00001\\(0.00001)} & \shortstack{0.00117***\\(0.00028)} \\
+ & \quad Total & \shortstack{0.00020***\\(0.00006)} & \shortstack{0.00111***\\(0.00028)} & \shortstack{0.00028***\\(0.00010)} & \shortstack{0.00006\\(0.00005)} & \shortstack{0.00126***\\(0.00025)} & \shortstack{0.00068***\\(0.00017)} & \shortstack{0.00004\\(0.00004)} & \shortstack{0.00134***\\(0.00032)} \\
+\midrule
+Pop. (log) & \quad Direct & \shortstack{-0.0235***\\(0.0033)} & \shortstack{-0.0177***\\(0.0061)} & \shortstack{-0.0183***\\(0.0029)} & \shortstack{-0.0188***\\(0.0034)} & \shortstack{-0.0185***\\(0.0034)} & \shortstack{-0.0186***\\(0.0034)} & \shortstack{-0.0180***\\(0.0035)} & \shortstack{-0.0181***\\(0.0036)} \\
+ & \quad Indirect & \shortstack{0.0000\\(0.0000)} & \shortstack{-0.0204**\\(0.0080)} & \shortstack{-0.0165***\\(0.0029)} & \shortstack{0.0000\\(0.0000)} & \shortstack{-0.0201**\\(0.0083)} & \shortstack{-0.0108*\\(0.0066)} & \shortstack{0.0027***\\(0.0010)} & \shortstack{-0.0221**\\(0.0104)} \\
+ & \quad Total & \shortstack{-0.0235***\\(0.0033)} & \shortstack{-0.0381***\\(0.0056)} & \shortstack{-0.0348***\\(0.0057)} & \shortstack{-0.0188***\\(0.0034)} & \shortstack{-0.0386***\\(0.0086)} & \shortstack{-0.0294***\\(0.0070)} & \shortstack{-0.0153***\\(0.0031)} & \shortstack{-0.0403***\\(0.0108)} \\
+\midrule
+Educ. (\%) & \quad Direct & \shortstack{-0.00004\\(0.00015)} & \shortstack{-0.00001\\(0.00020)} & \shortstack{-0.00014\\(0.00013)} & \shortstack{-0.00006\\(0.00014)} & \shortstack{-0.00002\\(0.00013)} & \shortstack{-0.00002\\(0.00013)} & \shortstack{-0.00004\\(0.00014)} & \shortstack{-0.00002\\(0.00015)} \\
+ & \quad Indirect & \shortstack{0.00000\\(0.00000)} & \shortstack{-0.00000\\(0.00042)} & \shortstack{-0.00013\\(0.00012)} & \shortstack{0.00000\\(0.00000)} & \shortstack{0.00004\\(0.00041)} & \shortstack{-0.00009\\(0.00033)} & \shortstack{0.00001\\(0.00002)} & \shortstack{0.00003\\(0.00046)} \\
+ & \quad Total & \shortstack{-0.00004\\(0.00015)} & \shortstack{-0.00001\\(0.00035)} & \shortstack{-0.00027\\(0.00025)} & \shortstack{-0.00006\\(0.00014)} & \shortstack{0.00002\\(0.00044)} & \shortstack{-0.00012\\(0.00036)} & \shortstack{-0.00004\\(0.00012)} & \shortstack{0.00001\\(0.00050)} \\
+\midrule
+R\&D (\% PIB) & \quad Direct & \shortstack{-0.00030\\(0.00095)} & \shortstack{-0.00027\\(0.00098)} & \shortstack{-0.00030\\(0.00085)} & \shortstack{-0.00021\\(0.00079)} & \shortstack{-0.00054\\(0.00088)} & \shortstack{-0.00048\\(0.00087)} & \shortstack{-0.00020\\(0.00080)} & \shortstack{-0.00054\\(0.00090)} \\
+ & \quad Indirect & \shortstack{0.00000\\(0.00000)} & \shortstack{-0.00087\\(0.00172)} & \shortstack{-0.00027\\(0.00077)} & \shortstack{0.00000\\(0.00000)} & \shortstack{-0.00262\\(0.00315)} & \shortstack{-0.00130\\(0.00212)} & \shortstack{0.00003\\(0.00012)} & \shortstack{-0.00279\\(0.00365)} \\
+ & \quad Total & \shortstack{-0.00030\\(0.00095)} & \shortstack{-0.00115\\(0.00203)} & \shortstack{-0.00057\\(0.00162)} & \shortstack{-0.00021\\(0.00079)} & \shortstack{-0.00315\\(0.00359)} & \shortstack{-0.00179\\(0.00258)} & \shortstack{-0.00017\\(0.00068)} & \shortstack{-0.00333\\(0.00412)} \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.95\linewidth}\footnotesize Effets marginaux simules (B = 2000 tirages multinormaux des coefficients, graine 20261219) a partir de $S_k(W) = (I - \rho W)^{-1}(\beta_k I + \theta_k W)$ : Direct = moyenne des elements diagonaux de $S_k$ ; Total = moyenne des sommes de lignes ; Indirect = Total $-$ Direct. Ecarts-types simules entre parentheses ; *** p<0,01, ** p<0,05, * p<0,1 (tests asymptotiques sur les tirages). FE (M1) et SLX : modeles non spatiaux de reference (pour SLX, ecarts-types simules a partir du vcov robuste cluster par region). Pour SEM et SDEM ($\rho = 0$, $S = I$) : Direct $= \beta_k$, Indirect $= 0$ (SEM) ou $\theta_k$ (SDEM). La dependance d'erreur ($\lambda$) n'entre pas dans les effets de $X$ ; pour SARAR et GNS, les effets sont ceux de la forme reduite conditionnelle a $X$. SARAR = SARMA (SAC).\end{minipage}
+\end{table}

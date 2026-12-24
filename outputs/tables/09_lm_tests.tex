@@ -1,0 +1,23 @@
+% Tableau genere par 02_models_and_tables.R -- necessite \usepackage{booktabs}
+\begin{table}[!htbp]
+\centering
+\caption{Tests de multiplicateurs de Lagrange de dependance spatiale (Debarsy et Ertur, 2010).}
+\label{tab:lm_tests}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Modele & Test & Statistique & ddl & p-value \\
+\midrule
+FE absolue & LM-lag (H0 : rho = 0) & 1077.21 & 1 & 3.0e-236 \\
+FE absolue & LM-err (H0 : lambda = 0) & 1144.83 & 1 & 6.0e-251 \\
+FE absolue & LM-lag robuste (H0 : rho = 0 | lambda) & 22.24 & 1 & 2.4e-06 \\
+FE absolue & LM-err robuste (H0 : lambda = 0 | rho) & 89.86 & 1 & 2.6e-21 \\
+FE conditionnelle & LM-lag (H0 : rho = 0) & 1042.12 & 1 & 1.3e-228 \\
+FE conditionnelle & LM-err (H0 : lambda = 0) & 1081.66 & 1 & 3.2e-237 \\
+FE conditionnelle & LM-lag robuste (H0 : rho = 0 | lambda) & 0.44 & 1 & 0.5054 \\
+FE conditionnelle & LM-err robuste (H0 : lambda = 0 | rho) & 39.99 & 1 & 2.6e-10 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.95\linewidth}\footnotesize Tests sur le modele within a deux dimensions ; matrice $W$ k = 5. $\rho$ : coefficient de $Wy$ ; $\lambda$ : coefficient de $Wu$. Les statistiques suivent un $\chi^2$ a 1 degre de liberte sous $H_0$. Lecture : si le LM-lag robuste est significatif et le LM-err robuste non significatif, la specification pointe vers un retard spatial (SAR/SDM) ; inversement vers une erreur spatiale (SEM/SDEM) ; si les deux sont significatifs, le modele general (GNS) est indique.\end{minipage}
+\end{table}

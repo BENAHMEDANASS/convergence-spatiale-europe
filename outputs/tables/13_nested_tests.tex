@@ -1,0 +1,36 @@
+% Tableau genere par 02_models_and_tables.R -- necessite \usepackage{booktabs}
+\begin{table}[!htbp]
+\centering
+\caption{Tests de modeles emboites : rapports de vraisemblance et tests de Wald.}
+\label{tab:emboites}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lllrrrrrl}
+\toprule
+Non restreint & Restreint & H0 & ddl & LR & p (LR) & Wald & p (Wald) & Decision (5\%) \\
+\midrule
+GNS & SDM & $\lambda = 0$ (erreur spatiale) & 1 & 0.8 & 0.3693 & 0.9 & 0.3426 & Non rejet H0 \\
+GNS & SDEM & $\rho = 0$ (retard spatial) & 1 & 8.0 & 0.0047 & 136.4 & 1.6e-31 & Rejet H0 \\
+GNS & SARAR & $\theta = 0$ (effets de $WX$) & 5 & 36.3 & 8.2e-07 & 86.7 & 3.3e-17 & Rejet H0 \\
+GNS & SAR & $\lambda = 0$ et $\theta = 0$ & 6 & 88.4 & 6.6e-17 & 87.6 & 9.5e-17 & Rejet H0 \\
+GNS & SEM & $\rho = 0$ et $\theta = 0$ & 6 & 44.2 & 6.9e-08 & 223.1 & 2.2e-45 & Rejet H0 \\
+GNS & SLX & $\rho = \lambda = 0$ & 2 & 786.7 & 1.5e-171 & 137.3 & 1.5e-30 & Rejet H0 \\
+GNS & FE & $\rho = \lambda = 0$ et $\theta = 0$ & 7 & 865.5 & 1.3e-182 & 224.0 & 9.2e-45 & Rejet H0 \\
+SDM & SAR & $\theta = 0$ & 5 & 87.6 & 2.2e-17 & 92.5 & 2.0e-18 & Rejet H0 \\
+SDM & SLX & $\rho = 0$ & 1 & 785.9 & 6.4e-173 & 963.2 & 1.8e-211 & Rejet H0 \\
+SDM & FE & $\rho = 0$ et $\theta = 0$ & 6 & 864.7 & 1.6e-183 & 1055.7 & 8.0e-225 & Rejet H0 \\
+SDEM & SEM & $\theta = 0$ & 5 & 36.2 & 8.8e-07 & 38.5 & 3.0e-07 & Rejet H0 \\
+SDEM & SLX & $\lambda = 0$ & 1 & 778.7 & 2.3e-171 & 969.1 & 9.6e-213 & Rejet H0 \\
+SDEM & FE & $\lambda = 0$ et $\theta = 0$ & 6 & 857.5 & 5.7e-182 & 1007.6 & 2.1e-214 & Rejet H0 \\
+SARAR & SAR & $\lambda = 0$ & 1 & 52.0 & 5.4e-13 & 363.9 & 4.0e-81 & Rejet H0 \\
+SARAR & SEM & $\rho = 0$ & 1 & 7.8 & 0.0051 & 8.6 & 0.0034 & Rejet H0 \\
+SARAR & FE & $\rho = \lambda = 0$ & 2 & 829.2 & 8.7e-181 & 372.5 & 1.3e-81 & Rejet H0 \\
+SAR & FE & $\rho = 0$ & 1 & 777.2 & 5.0e-171 & 934.3 & 3.5e-205 & Rejet H0 \\
+SEM & FE & $\lambda = 0$ & 1 & 821.4 & 1.2e-180 & 1040.0 & 3.7e-228 & Rejet H0 \\
+SLX & FE & $\theta = 0$ & 5 & 78.9 & 1.4e-15 & 18.4 & 0.0025 & Rejet H0 \\
+SDM & SEM & $\theta + \rho\beta = 0$ (facteur commun) & 5 & 43.4 & 3.1e-08 & 45.2 & 1.3e-08 & Rejet H0 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.95\linewidth}\footnotesize LR $= 2(\text{LogL}_{NR} - \text{LogL}_{R})$, calcule sur les QLL propres ; Wald $= (R\hat\delta)'[R\,\widehat V(\hat\delta)R']^{-1}(R\hat\delta)$, avec $R\hat\delta = 0$ les restrictions (coefficients nuls du modele non restreint). Les deux statistiques suivent un $\chi^2$ a ddl degres de liberte sous $H_0$. Les restrictions portent sur les noms bruts de \texttt{splm} : \texttt{lambda} = $\rho$ ($Wy$), \texttt{rho} = $\lambda$ ($Wu$), \texttt{W\_*} = $\theta$. SDM et SEM ne sont pas emboites au sens standard ; le cas particulier du facteur commun $\theta + \rho\beta = 0$ (SDM contre SEM, qui donne le SEM avec $\lambda = \rho$) est teste par un Wald non lineaire (matrice delta) et par le LR SDM/SEM. En presence de colinearite $\rho$/$\lambda$ sur la crete de la vraisemblance profilee, le Wald local peut s'ecarter sensiblement du LR, generalement privilegie ; les deux statistiques sont reportees.\end{minipage}
+\end{table}
