@@ -1,6 +1,6 @@
 # Notes orales de soutenance
 
-**18 diapositives · 11 min 05 s (hors questions du jury)**
+**24 diapositives · 15 min 35 s (hors questions du jury)**
 
 Les durées comprennent le temps de montrer les figures. Lire les ordres de grandeur, pas tous les chiffres des tableaux. Les six repères « À montrer » suivent l'ordre du PDF.
 
@@ -76,14 +76,38 @@ Dans le SDM, une hausse d'un point de pourcentage du taux FBCF/PIB est associée
 
 Comparer la carte du niveau en 2021 (à gauche) et celle de la croissance moyenne (à droite). Les tests locaux sont descriptifs ; leur seuil de 5 % n'est pas ajusté pour les comparaisons multiples.
 
-## 16. À l'épreuve des variantes — 40 s
+## 16. Coulisses : des données au code — 40 s
+
+Suivre les flèches : Eurostat fournit les séries et GISCO les contours NUTS 2024. Le premier script harmonise les séries, construit le panel et le voisinage `W`, et produit les tables et figures descriptives. Le second lit les objets préparés pour estimer les modèles et tester leur robustesse. Les sorties des deux scripts alimentent le rapport et le PDF de soutenance. Le scraping Wikipédia reste un contrôle descriptif à part : aucune de ses données n'entre dans le panel ou les estimations.
+
+## 17. Où vivent les données ? — 40 s
+
+Dans `data/raw/`, on garde les extraits Eurostat et les caches de téléchargement. Les contours GISCO mis en cache sont au format GeoJSON. Dans `data/processed/`, on retrouve le panel, les poids `W`, la table de correspondance NUTS et la provenance des valeurs du panel. R relit directement les objets `.rds` ; le CSV du panel permet de vérifier les lignes sans R. Enfin, `outputs/` regroupe les tables, les figures et les journaux d'exécution : c'est là qu'on consulte les résultats.
+
+## 18. Du brut au panel : cinq règles — 45 s
+
+Chaque région a une ligne par année de 2001 à 2021, soit 236 fois 21 : 4 956 observations. On prend d'abord la valeur directe au code NUTS 2024, puis la correspondance avec un ancien code. Si toute une série manque après ces étapes, on prend le parent NUTS 1, puis NUTS 0 à défaut. On interpole les trous intérieurs. Aux bornes, on prend le parent s'il existe, sinon on reporte la valeur la plus proche. Le fichier `03_imputation_summary.csv` compte les étiquettes de provenance : pour la R&D, 40,9 % des cellules ne sont pas des valeurs directes.
+
+## 19. Comment le code est organisé — 40 s
+
+Le script 01 comporte 946 lignes et 13 sections après les paramètres : `harmonise_series()` applique les mêmes règles aux séries à harmoniser. Le script 02, 1 306 lignes et 10 sections après les paramètres, utilise les objets déjà préparés. `model_qll()` recalcule le critère de comparaison. `sim_effects()` simule les effets directs, indirects et totaux, avec une graine fixe de 20261219. Les contrôles `stopifnot()` vérifient notamment que les régions du panel et de `W` sont dans le même ordre ; sinon le script s'arrête.
+
+## 20. Difficultés (1) : les données — 50 s
+
+La correspondance NUTS donne la priorité aux codes 2024 ; après une scission, deux régions peuvent hériter de la valeur de l'ancienne. En Roumanie, le PIB par habitant manquant de 2002 à 2011 est recalculé avec le PIB et la population ; en Belgique, la valeur de 2003 est reportée sur 2000 à 2002. La R&D lacunaire est notamment interpolée ou approximée par une série parente. Pour les 11 croissances démographiques sous −40 ‰, la borne à −0,04 sert seulement à calculer `pop` : le drapeau `pop_capped` les repère et `g`, `n` et `popg` restent inchangés. Les maxima atteignent 71,87 % pour la croissance et 229,74 % pour l'investissement. On teste la winsorisation sur `g` seulement.
+
+## 21. Difficultés (2) : les calculs — 55 s
+
+Pour le SEM, le SDEM, le SARAR et le GNS, on écarte la vraisemblance stockée par `splm`. On recalcule une quasi-log-vraisemblance commune pour les comparaisons, sans réestimer les coefficients. Dans `splm`, `lambda` désigne le retard de croissance, `rho` l'erreur spatiale : les tables les identifient par `rho_Wy` et `lambda_Wu`. On contrôle aussi l'ordre région puis année avant les décalages et les LM. Ces tests supposent l'absence de `WX`, donc ils ne décident pas seuls du modèle. Pour GNS contre SDEM, LR et Wald rejettent tous les deux, mais leurs statistiques sont très éloignées ; on privilégie le LR. Le test lié au changement de CITE en 2014 n'apporte pas de preuve solide de rupture. Le SDM est le mieux classé en référence, pas dans toutes les variantes.
+
+## 22. À l'épreuve des variantes — 40 s
 
 Nous changeons le nombre de voisines, avec 4, 6 ou 10 au lieu de 5. Nous modifions aussi l'échantillon : sous-périodes, moyennes triennales et exclusion des régions capitales. Côté mesures, nous testons le remplacement de la R&D par HRST et la winsorisation, qui borne les valeurs extrêmes. Le classement n'est pas uniforme : selon la variante, le GNS peut avoir un AIC plus faible.
 
-## 17. Trois limites d'interprétation — 35 s
+## 23. Trois limites d'interprétation — 35 s
 
 Premièrement, l'imputation de 40,9 % de la R&D rend l'interprétation de cette variable délicate. Deuxièmement, les variantes de voisinage ne couvrent ni la distance inverse ni la contiguïté. Enfin, les effets fixes et les tests de robustesse ne constituent pas une stratégie d'identification causale. La non-significativité de l'éducation ou de la R&D ne prouve pas une absence d'effet.
 
-## 18. Conclusion : ce que l'on peut retenir — 25 s
+## 24. Conclusion : ce que l'on peut retenir — 25 s
 
 Trois résultats : les écarts diminuent, le rattrapage estimé dépend de la prise en compte de l'espace, et l'investissement est associé à la croissance au-delà de la région elle-même. L'étape suivante serait de tester d'autres voisinages et d'utiliser une stratégie d'identification adaptée pour étudier la causalité.
