@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.18)  24 DEC 2026 12:49
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.18)  24 DEC 2026 13:40
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -800,98 +800,18 @@ Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
 \backup@length=\skip68
 \ar@cellbox=\box79
 )
-(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty
-Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
-\TX@col@width=\dimen317
-\TX@old@table=\dimen318
-\TX@old@col=\dimen319
-\TX@target=\dimen320
-\TX@delta=\dimen321
-\TX@cols=\count362
-\TX@ftn=\toks49
-)
-(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.st
-y (C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
-Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
-
-(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodulesh
-apes.code.tex
-File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfnodeparttextbox=\box80
-)
-(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodulepl
-ot.code.tex
-File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)
-(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp
--version-0-65.sty
-Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@nodesepstart=\dimen322
-\pgf@nodesepend=\dimen323
-)
-(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp
--version-1-18.sty
-Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
-))
-(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.sty
-(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.co
-de.tex
-Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
-\pgffor@iter=\dimen324
-\pgffor@skip=\dimen325
-\pgffor@stack=\toks50
-\pgffor@toks=\toks51
-))
-(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz\
-tikz.code.tex
-Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
-
-(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibrar
-yplothandlers.code.tex
-File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@plot@mark@count=\count363
-\pgfplotmarksize=\dimen326
-)
-\tikz@lastx=\dimen327
-\tikz@lasty=\dimen328
-\tikz@lastxsaved=\dimen329
-\tikz@lastysaved=\dimen330
-\tikz@lastmovetox=\dimen331
-\tikz@lastmovetoy=\dimen332
-\tikzleveldistance=\dimen333
-\tikzsiblingdistance=\dimen334
-\tikz@figbox=\box81
-\tikz@figbox@bg=\box82
-\tikz@tempbox=\box83
-\tikz@tempbox@bg=\box84
-\tikztreelevel=\count364
-\tikznumberofchildren=\count365
-\tikznumberofcurrentchild=\count366
-\tikz@fig@count=\count367
-
-(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodulema
-trix.code.tex
-File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfmatrixcurrentrow=\count368
-\pgfmatrixcurrentcolumn=\count369
-\pgf@matrix@numberofcolumns=\count370
-)
-\tikz@expandcount=\count371
-
-(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/
-libraries\tikzlibrarytopaths.code.tex
-File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)))
-(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/
-libraries\tikzlibrarypositioning.code.tex
-File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)
-(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/
-libraries\tikzlibrarycalc.code.tex
-File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)
-LaTeX Font Info:    Trying to load font information for T1+lmss on input line 9
-3.
+(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerthemeMadrid.
+sty
+(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamercolorthemewh
+ale.sty)
+(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamercolorthemeor
+chid.sty)
+(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerinnerthemero
+unded.sty)
+(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerouterthemein
+folines.sty))
+LaTeX Font Info:    Trying to load font information for T1+lmss on input line 3
+2.
 
 (C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmss.fd
 File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -899,28 +819,28 @@ File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 (C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdfte
 x.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count372
+\l__color_backend_stack_int=\count362
 ) (presentation_pedagogique.aux)
 \openout1 = `presentation_pedagogique.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 93.
-LaTeX Font Info:    ... okay on input line 93.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 93.
-LaTeX Font Info:    ... okay on input line 93.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 93.
-LaTeX Font Info:    ... okay on input line 93.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 93.
-LaTeX Font Info:    ... okay on input line 93.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 93.
-LaTeX Font Info:    ... okay on input line 93.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 93.
-LaTeX Font Info:    ... okay on input line 93.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 93.
-LaTeX Font Info:    ... okay on input line 93.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 93.
-LaTeX Font Info:    ... okay on input line 93.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 93.
-LaTeX Font Info:    ... okay on input line 93.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -930,14 +850,14 @@ LaTeX Font Info:    ... okay on input line 93.
 * layout: <same size as paper>
 * layoutoffset:(h,v)=(0.0pt,0.0pt)
 * modes: includehead includefoot 
-* h-part:(L,W,R)=(17.64056pt, 419.96295pt, 17.64056pt)
-* v-part:(T,H,B)=(0.0pt, 256.0748pt, 0.0pt)
-* \paperwidth=455.24408pt
-* \paperheight=256.0748pt
-* \textwidth=419.96295pt
-* \textheight=227.62207pt
-* \oddsidemargin=-54.62943pt
-* \evensidemargin=-54.62943pt
+* h-part:(L,W,R)=(11.74713pt, 340.7011pt, 11.74713pt)
+* v-part:(T,H,B)=(0.0pt, 273.14662pt, 0.0pt)
+* \paperwidth=364.19536pt
+* \paperheight=273.14662pt
+* \textwidth=340.7011pt
+* \textheight=244.6939pt
+* \oddsidemargin=-60.52286pt
+* \evensidemargin=-60.52286pt
 * \topmargin=-72.26999pt
 * \headheight=14.22636pt
 * \headsep=0.0pt
@@ -959,17 +879,17 @@ LaTeX Font Info:    ... okay on input line 93.
 
 (C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count373
-\scratchdimen=\dimen335
-\scratchbox=\box85
-\nofMPsegments=\count374
-\nofMParguments=\count375
-\everyMPshowfont=\toks52
-\MPscratchCnt=\count376
-\MPscratchDim=\dimen336
-\MPnumerator=\count377
-\makeMPintoPDFobject=\count378
-\everyMPtoPDFconversion=\toks53
+\scratchcounter=\count363
+\scratchdimen=\dimen317
+\scratchbox=\box80
+\nofMPsegments=\count364
+\nofMParguments=\count365
+\everyMPshowfont=\toks49
+\MPscratchCnt=\count366
+\MPscratchDim=\dimen318
+\MPnumerator=\count367
+\makeMPintoPDFobject=\count368
+\everyMPtoPDFconversion=\toks50
 )
 (C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-bas
 e.sty
@@ -980,196 +900,243 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 (C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-Package hyperref Info: Link coloring OFF on input line 93.
+Package hyperref Info: Link coloring OFF on input line 32.
  (presentation_pedagogique.out) (presentation_pedagogique.out)
 \@outlinefile=\write5
 \openout5 = `presentation_pedagogique.out'.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/lmr/m/n --> OT1/cmss/m/n on input line 93.
+(Font)                  OT1/lmr/m/n --> OT1/cmss/m/n on input line 32.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/lmr/bx/n --> OT1/cmss/b/n on input line 93.
+(Font)                  OT1/lmr/bx/n --> OT1/cmss/b/n on input line 32.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 93.
+(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 32.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmss/b/n --> OT1/lmss/b/n on input line 93.
+(Font)                  OT1/cmss/b/n --> OT1/lmss/b/n on input line 32.
 \symnumbers=\mathgroup6
 \sympureletters=\mathgroup7
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/lmss/m/n --> T1/lmr/m/n on input line 93.
-LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 93.
+(Font)                  OT1/lmss/m/n --> T1/lmr/m/n on input line 32.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 32.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/lmr/bx/n --> T1/lmss/b/n on input line 93.
+(Font)                  OT1/lmr/bx/n --> T1/lmss/b/n on input line 32.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  OT1/lmr/bx/n --> T1/lmss/b/n on input line 93.
-LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 93.
+(Font)                  OT1/lmr/bx/n --> T1/lmss/b/n on input line 32.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 32.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/lmss/m/n --> T1/lmss/m/n on input line 93.
+(Font)                  OT1/lmss/m/n --> T1/lmss/m/n on input line 32.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/lmss/bx/n --> T1/lmss/m/n on input line 93.
-LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 93.
+(Font)                  OT1/lmss/bx/n --> T1/lmss/m/n on input line 32.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 32.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/lmr/m/it --> T1/lmss/m/it on input line 93.
+(Font)                  OT1/lmr/m/it --> T1/lmss/m/it on input line 32.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/lmr/bx/it --> T1/lmss/m/it on input line 93.
-LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 93.
+(Font)                  OT1/lmr/bx/it --> T1/lmss/m/it on input line 32.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 32.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 93.
+(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 32.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 93.
+(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 32.
 LaTeX Font Info:    Overwriting symbol font `numbers' in version `bold'
-(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 93.
+(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 32.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 93.
+(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 32.
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `bold'
-(Font)                  OT1/lmss/b/n --> T1/lmr/b/n on input line 93.
+(Font)                  OT1/lmss/b/n --> T1/lmr/b/n on input line 32.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  T1/lmss/b/n --> T1/lmss/b/n on input line 93.
+(Font)                  T1/lmss/b/n --> T1/lmss/b/n on input line 32.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 93.
+(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 32.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 93.
+(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 32.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  T1/lmtt/m/n --> T1/lmtt/b/n on input line 93.
+(Font)                  T1/lmtt/m/n --> T1/lmtt/b/n on input line 32.
 
-(presentation_pedagogique.nav)
-LaTeX Font Info:    Trying to load font information for TS1+lmss on input line 
-93.
+(presentation_pedagogique.nav) [1
 
-(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmss.fd
-File: ts1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
+{C:/Users/MSI/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/MSI/Ap
+pData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}]
 LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 
-125.
+52.
 
 (C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmss.fd
 File: ot1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 1
-25.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 5
+2.
 
 (C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-125.
+52.
 
 (C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-125.
+52.
 
 (C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 125.
+(Font)              <10.95> on input line 52.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 125.
+(Font)              <8> on input line 52.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 125.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 125
-.
+(Font)              <6> on input line 52.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 52.
+
 
 (C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 125
-.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 52.
+
 
 (C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <12> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 125.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <8> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 125.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <6> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 125.
-
-[1
-
-{C:/Users/MSI/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/MSI/Ap
-pData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}{C:/Users/MSI/AppData/
-Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}]
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 160.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10.95> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 160.
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
-60.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 52.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <8> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 52.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <6> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 52.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 5
+2.
 
 (C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) [2
 
-{C:/Users/MSI/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}] [3
-
-{C:/Users/MSI/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}] 
-[4
-
-{C:/Users/MSI/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}]
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 280.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 280.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 280.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 280.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <7> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 280.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <5> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 280.
-LaTeX Font Info:    Calculating math sizes for size <17> on input line 280.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <17> on input line 280.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <11.89995> on input line 280.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8.5> on input line 280.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <17> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 280.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <11.89995> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 280.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <8.5> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 280.
- [5
-
-{C:/Users/MSI/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}]
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.4> on input line 315.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <14.4> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 315.
-
-[6
-
-] [7
-
-] [8
+{C:/Users/MSI/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}{C
+:/Users/MSI/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}]
+LaTeX Font Info:    Font shape `T1/lmss/b/n' in size <10.95> not available
+(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 65.
+LaTeX Font Info:    Font shape `T1/lmss/b/n' in size <8> not available
+(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 65.
+LaTeX Font Info:    Font shape `T1/lmss/b/n' in size <6> not available
+(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 65.
+ [3
 
 ]
-LaTeX Font Info:    Calculating math sizes for size <23> on input line 430.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <23> on input line 430.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <16.09993> on input line 430.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <11.5> on input line 430.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <23> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 430.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <16.09993> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 430.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <11.5> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 430.
- [9
+<../outputs/figures/fig01_carte_pib_par_habitant.png, id=58, 794.97pt x 448.074
+pt>
+File: ../outputs/figures/fig01_carte_pib_par_habitant.png Graphic file (type pn
+g)
+<use ../outputs/figures/fig01_carte_pib_par_habitant.png>
+Package pdftex.def Info: ../outputs/figures/fig01_carte_pib_par_habitant.png  u
+sed on input line 74.
+(pdftex.def)             Requested size: 314.25838pt x 177.12744pt.
+ [4
 
-] [10
+ <../outputs/figures/fig01_carte_pib_par_habitant.png>]
+<../outputs/figures/fig02_carte_croissance_moyenne.png, id=66, 650.43pt x 505.8
+9pt>
+File: ../outputs/figures/fig02_carte_croissance_moyenne.png Graphic file (type 
+png)
+<use ../outputs/figures/fig02_carte_croissance_moyenne.png>
+Package pdftex.def Info: ../outputs/figures/fig02_carte_croissance_moyenne.png 
+ used on input line 83.
+(pdftex.def)             Requested size: 227.7333pt x 177.1259pt.
+ [5
 
-] [11
+ <../outputs/figures/fig02_carte_croissance_moyenne.png>]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <12> on input line 97.
+LaTeX Font Info:    Font shape `T1/lmss/b/n' in size <12> not available
+(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 97.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <12> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 97.
+ [6
 
-] [12
+]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <17.28> on input line 110.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 110.
+LaTeX Font Info:    Font shape `T1/lmss/b/n' in size <17.28> not available
+(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 110.
+LaTeX Font Info:    Font shape `T1/lmss/b/n' in size <10> not available
+(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 110.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <17.28> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 110.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 110.
+ [7
+
+{C:/Users/MSI/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C
+:/Users/MSI/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}] [8
+
+] [9
+
+]
+LaTeX Font Info:    Trying to load font information for TS1+lmss on input line 
+156.
+
+(C:\Users\MSI\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmss.fd
+File: ts1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+) [10
+
+{C:/Users/MSI/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 170.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 170.
+LaTeX Font Info:    Font shape `T1/lmss/b/n' in size <7> not available
+(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 170.
+LaTeX Font Info:    Font shape `T1/lmss/b/n' in size <5> not available
+(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 170.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <7> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 170.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <5> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 170.
+ [11
+
+]
+<../outputs/figures/fig03_sigma_convergence.png, id=128, 650.43pt x 303.534pt>
+File: ../outputs/figures/fig03_sigma_convergence.png Graphic file (type png)
+<use ../outputs/figures/fig03_sigma_convergence.png>
+Package pdftex.def Info: ../outputs/figures/fig03_sigma_convergence.png  used o
+n input line 179.
+(pdftex.def)             Requested size: 340.70673pt x 158.99646pt.
+
+[12
+
+ <../outputs/figures/fig03_sigma_convergence.png>]
+<../outputs/figures/fig04_moran_I_annuel.png, id=136, 650.43pt x 289.08pt>
+File: ../outputs/figures/fig04_moran_I_annuel.png Graphic file (type png)
+<use ../outputs/figures/fig04_moran_I_annuel.png>
+Package pdftex.def Info: ../outputs/figures/fig04_moran_I_annuel.png  used on i
+nput line 188.
+(pdftex.def)             Requested size: 340.70673pt x 151.4252pt.
+ [13
+
+ <../outputs/figures/fig04_moran_I_annuel.png>]
+<../outputs/figures/fig07_vitesse_et_effets.png, id=145, 794.97pt x 332.442pt>
+File: ../outputs/figures/fig07_vitesse_et_effets.png Graphic file (type png)
+<use ../outputs/figures/fig07_vitesse_et_effets.png>
+Package pdftex.def Info: ../outputs/figures/fig07_vitesse_et_effets.png  used o
+n input line 197.
+(pdftex.def)             Requested size: 340.70232pt x 142.47551pt.
+ [14
+
+ <../outputs/figures/fig07_vitesse_et_effets.png>] [15
+
+]
+<../outputs/figures/fig06_lisa_carte.png, id=160, 794.97pt x 419.166pt>
+File: ../outputs/figures/fig06_lisa_carte.png Graphic file (type png)
+<use ../outputs/figures/fig06_lisa_carte.png>
+Package pdftex.def Info: ../outputs/figures/fig06_lisa_carte.png  used on input
+ line 234.
+(pdftex.def)             Requested size: 326.04898pt x 171.91673pt.
+ [16
+
+ <../outputs/figures/fig06_lisa_carte.png>] [17
+
+] [18
 
 ]
 \tf@nav=\write6
@@ -1181,7 +1148,8 @@ LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <11.5> not available
 \tf@snm=\write8
 \openout8 = `presentation_pedagogique.snm'.
 
- (presentation_pedagogique.aux)
+
+(presentation_pedagogique.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -1191,33 +1159,32 @@ d.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 25061 strings out of 467871
- 493652 string characters out of 5419343
- 877599 words of memory out of 5000000
- 53402 multiletter control sequences out of 15000+600000
- 787086 words of font info for 155 fonts, out of 8000000 for 9000
+ 21954 strings out of 467871
+ 424751 string characters out of 5419343
+ 805258 words of memory out of 5000000
+ 50325 multiletter control sequences out of 15000+600000
+ 730261 words of font info for 112 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 101i,14n,107p,428b,1152s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 101i,15n,107p,428b,508s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/MSI/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb>
 <C:/Users/MSI/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C
 :/Users/MSI/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/
-Users/MSI/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Use
-rs/MSI/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Users
-/MSI/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss12.pfb><C:/Users/M
-SI/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss17.pfb><C:/Users/MSI
-/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss8.pfb><C:/Users/MSI/Ap
-pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/MSI/Ap
-pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsso10.pfb><C:/Users/MSI/App
-Data/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsso12.pfb><C:/Users/MSI/AppD
-ata/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsso17.pfb><C:/Users/MSI/AppDa
-ta/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsso8.pfb><C:/Users/MSI/AppData
-/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/MSI/AppData/L
-ocal/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/MSI/AppData/Loca
-l/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/MSI/AppData/Local/P
-rograms/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
-Output written on presentation_pedagogique.pdf (12 pages, 300968 bytes).
+Users/MSI/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Us
+ers/MSI/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss12.pfb><C:/User
+s/MSI/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss17.pfb><C:/Users/
+MSI/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss8.pfb><C:/Users/MSI
+/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/MSI
+/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsso10.pfb><C:/Users/MSI/
+AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsso12.pfb><C:/Users/MSI/A
+ppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsso17.pfb><C:/Users/MSI/Ap
+pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsso8.pfb><C:/Users/MSI/AppD
+ata/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/MSI/AppDat
+a/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/MSI/AppData/L
+ocal/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/MSI/AppData/Loca
+l/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
+Output written on presentation_pedagogique.pdf (18 pages, 1970887 bytes).
 PDF statistics:
- 201 PDF objects out of 1000 (max. 8388607)
- 25 named destinations out of 1000 (max. 500000)
- 61 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 271 PDF objects out of 1000 (max. 8388607)
+ 37 named destinations out of 1000 (max. 500000)
+ 109 words of extra memory for PDF output out of 10000 (max. 10000000)
 
