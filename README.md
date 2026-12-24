@@ -30,6 +30,12 @@ Les régions les plus pauvres rattrapent-elles les plus riches, et le voisinage 
 | `presentation_pedagogique/` | Diapositives Beamer, notes orales et PDF |
 | `presentation_remotion/` | Vidéo Remotion (sources uniquement) |
 
+## Documentation détaillée
+
+- [`DOCUMENTATION_TECHNIQUE.md`](DOCUMENTATION_TECHNIQUE.md) : organisation des données, du code R et des problèmes rencontrés (solutions et limites).
+- [`PRESENTATION_BRIEF.md`](PRESENTATION_BRIEF.md) : cahier des charges de la présentation pédagogique.
+- [`PRESENTATION_BRIEF_V2.md`](PRESENTATION_BRIEF_V2.md) : ajout demandé pour rendre visibles la méthode, le code, les données et les difficultés.
+
 ## Reproduire les analyses
 
 Prérequis : R, packages `eurostat`, `giscoR`, `sf`, `spdep`, `plm`, `splm` (voir les appels `library()` dans les scripts), et une distribution LaTeX pour les documents.
