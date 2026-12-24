@@ -239,6 +239,101 @@
   {Les regroupements locaux de PIB par habitant en 2021 ne coïncident pas toujours avec ceux de la croissance moyenne.}
   {Eurostat, tests de Moran locaux (seuil de 5\,\%, non ajusté)}
 
+\begin{frame}{Coulisses : des données au code}
+  \textbf{La chaîne de traitement, des sources au PDF}\par
+  \medskip
+  \begingroup\centering
+    \begin{tikzpicture}[
+      stage/.style={draw=mitLavender,fill=mitLavender!20,text=mitInk,
+        align=center,text width=48mm,minimum height=12mm,inner sep=1.5mm,font=\small},
+      flow/.style={->,thick,mitBlue}]
+      \node[stage] (sources) at (0,0) {\textbf{Sources}\\Eurostat et contours GISCO};
+      \node[stage] (prepare) at (62mm,0) {\textbf{Préparer et décrire}\\\texttt{01\_data\_and\_eda.R}};
+      \node[stage] (processed) at (62mm,-17mm) {\textbf{Données traitées}\\Panel et poids $W$};
+      \node[stage] (estimate) at (0,-17mm) {\textbf{Estimer et tester}\\\texttt{02\_models\_and\_tables.R}};
+      \node[stage] (results) at (0,-34mm) {\textbf{Résultats}\\Tables et figures};
+      \node[stage] (pdf) at (62mm,-34mm) {\textbf{Documents PDF}\\Rapport et soutenance};
+      \draw[flow] (sources) -- (prepare);
+      \draw[flow] (prepare) -- (processed);
+      \draw[flow] (processed) -- (estimate);
+      \draw[flow] (estimate) -- (results);
+      \draw[flow] (results) -- (pdf);
+    \end{tikzpicture}\par
+  \endgroup
+  \medskip
+  Le script 01 fournit aussi des tables et des figures exploratoires.
+  \Takeaway{Le scraping Wikipédia est un contrôle séparé : ni le panel ni les estimations ne l'utilisent.}
+\end{frame}
+
+\begin{frame}{Où vivent les données ?}
+  \renewcommand{\arraystretch}{1.23}
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    \textbf{Dossier} & \textbf{Ce qu'on y trouve} \\
+    \midrule
+    \texttt{data/raw/} & Extraits Eurostat et caches, dont les contours GISCO (GeoJSON). \\
+    \texttt{data/processed/} & Panel, poids $W$, origine des valeurs et table de correspondance NUTS. \\
+    \texttt{outputs/} & Tables, figures et journaux d'exécution. \\
+    \bottomrule
+  \end{tabularx}\par
+  \Takeaway{Le \texttt{.rds} conserve les objets pour R ; le \texttt{.csv} permet de vérifier les données sans R. GeoJSON stocke les contours.}
+\end{frame}
+
+\begin{frame}{Du brut au panel : cinq règles}
+  \textbf{236 régions $\times$ 21 années $=$ 4\,956 observations} (2001--2021)\par
+  \medskip
+  \begin{enumerate}\setlength{\itemsep}{.35em}
+    \item Retenir en priorité la \textbf{valeur directe} NUTS 2024.
+    \item À défaut, appliquer la \textbf{correspondance} des anciens codes.
+    \item Si la série régionale est vide, prendre le \textbf{parent} NUTS 1, puis NUTS 0 à défaut.
+    \item Entre deux valeurs, faire une \textbf{interpolation linéaire}.
+    \item Aux bornes, utiliser le parent sinon \textbf{reporter} la valeur disponible la plus proche.
+  \end{enumerate}
+  \Takeaway{R\&D : \textbf{40,9\,\% imputée ou reconstruite} (59,1\,\% directe).\par
+    Chaque cellule porte une étiquette ; bilan : \texttt{03\_imputation\_summary.csv}.}
+\end{frame}
+
+\begin{frame}{Comment le code est organisé}
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    \textbf{Script R} & \textbf{Rôle et taille} \\
+    \midrule
+    \texttt{01\_data\_and\_eda.R} & Préparer et décrire :\\
+    & 946 lignes, 13 sections hors paramètres. \\
+    \texttt{02\_models\_and\_tables.R} & Estimer et vérifier :\\
+    & 1\,306 lignes, 10 sections hors paramètres. \\
+    \bottomrule
+  \end{tabularx}\par
+  \medskip
+  \begin{itemize}\setlength{\itemsep}{.35em}
+    \item \texttt{harmonise\_series()} aligne les séries sur NUTS 2024.
+    \item \texttt{model\_qll()} recalcule la quasi-log-vraisemblance.
+    \item \texttt{sim\_effects()} simule les effets, avec la graine \texttt{20261219}.
+    \item \texttt{stopifnot()} arrête le script si le panel et $W$ sont désalignés.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Difficultés (1) : les données}
+  \begin{itemize}\setlength{\itemsep}{.65em}
+    \item \textbf{Millésimes NUTS} : une table relie les codes à NUTS 2024 ; une région scindée peut fournir la même valeur aux nouvelles.
+    \item \textbf{PIB/hab. manquant} : calcul PIB/population en Roumanie (2002--2011) ; report de 2003 en Belgique (2000--2002).
+    \item \textbf{R\&D lacunaire} : interpolation ou recours à un agrégat parent ; les sources sont comptées dans le bilan d'imputation.
+    \item \textbf{Démographie} : 11 taux sous $-40$\,\textperthousand{} bornés à ce seuil pour \texttt{pop} seulement ; \texttt{g}, \texttt{n} et \texttt{popg} restent inchangés.
+    \item \textbf{Valeurs extrêmes} : la winsorisation ne porte que sur la croissance, en robustesse ; l'investissement n'est pas modifié.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Difficultés (2) : les calculs}
+  \begin{itemize}\setlength{\itemsep}{.5em}
+    \item \textbf{Vraisemblance} : \texttt{logLik} de \texttt{splm} est erroné pour SEM, SDEM, SARAR et GNS. Quasi-log-vraisemblance recalculée pour tous, sans changer les coefficients.
+    \item \textbf{Contrôles} : ordre région puis année vérifié avant d'appliquer $W$ et les LM ; convention \texttt{lambda}/\texttt{rho} inversée dans \texttt{splm}, puis corrigée dans les résultats.
+    \item \textbf{Tests} : les LM supposent l'absence de $WX$ ; pour GNS contre SDEM, les statistiques LR et Wald divergent (LR privilégié).
+    \item \textbf{Éducation} : le changement de CITE en 2014 est testé par interaction, sans preuve solide de rupture.
+    \item \textbf{Classement} : le SDM est retenu sur l'échantillon de référence, mais le GNS peut avoir un AIC inférieur dans les variantes.
+  \end{itemize}
+\end{frame}
+
 \begin{frame}{À l'épreuve des variantes}
   \begin{itemize}\setlength{\itemsep}{.75em}
     \item \textbf{Voisinage} : 4, 6 et 10 plus proches voisines au lieu de 5.

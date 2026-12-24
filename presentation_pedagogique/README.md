@@ -1,6 +1,6 @@
 # Présentation pédagogique de soutenance
 
-**Convergence régionale et effets de débordement dans l'Union européenne** — Groupe de travaux pratiques, INSEA. La soutenance compte **18 diapositives en Beamer 4:3** et dure environ **11 min 05 s**, hors questions. La mise en page s'inspire du modèle MIT Lecture-15 : fond blanc, barre de titre bleue et pied de page en trois segments.
+**Convergence régionale et effets de débordement dans l'Union européenne** — Groupe de travaux pratiques, INSEA. La soutenance compte **24 diapositives en Beamer 4:3** et dure environ **15 min 35 s**, hors questions. La mise en page s'inspire du modèle MIT Lecture-15 : fond blanc, barre de titre bleue et pied de page en trois segments.
 
 - [PDF de soutenance](presentation_pedagogique.pdf)
 - [Source LaTeX Beamer](presentation_pedagogique.tex)
@@ -27,9 +27,17 @@ Les six PNG viennent de `../outputs/figures/`. Ils sont intégrés sans recadrag
 | 13 | Rattrapage : la vitesse dépend du modèle | `fig07_vitesse_et_effets.png` |
 | 14 | Investissement : effets propres et retombées | — |
 | 15 | LISA : où se situent les regroupements ? | `fig06_lisa_carte.png` |
-| 16 | À l'épreuve des variantes | — |
-| 17 | Trois limites d'interprétation | — |
-| 18 | Conclusion : ce que l'on peut retenir | — |
+| 16 | Coulisses : des données au code | — |
+| 17 | Où vivent les données ? | — |
+| 18 | Du brut au panel : cinq règles | — |
+| 19 | Comment le code est organisé | — |
+| 20 | Difficultés (1) : les données | — |
+| 21 | Difficultés (2) : les calculs | — |
+| 22 | À l'épreuve des variantes | — |
+| 23 | Trois limites d'interprétation | — |
+| 24 | Conclusion : ce que l'on peut retenir | — |
+
+Le bloc **« Coulisses : des données au code »** (16–21) suit le parcours des sources jusqu'au PDF. Il montre où retrouver les données et leurs étiquettes de provenance, ce que font les deux scripts R et comment le projet traite les difficultés de données et de calcul. Voir la [documentation technique](../DOCUMENTATION_TECHNIQUE.md) pour les détails et les renvois au code.
 
 ## Compiler le PDF
 
