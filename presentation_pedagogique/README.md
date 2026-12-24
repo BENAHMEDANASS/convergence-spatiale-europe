@@ -2,48 +2,67 @@
 
 **Projet :** Convergence régionale et effets de débordement dans l'Union européenne  
 **Sous-titre :** Une analyse spatiale en panel (NUTS-2, 2001-2021)  
-**Format :** 12 diapositives Beamer 16:9, français, 10 à 12 minutes  
+**Format :** 18 diapositives Beamer 4:3, style inspiré du modèle MIT Lecture-15, français, 10 à 12 minutes  
 **Auteur :** groupe de travaux pratiques, INSEA (noms des étudiants non fournis, donc non inventés)
 
 ## Fichiers livrés
 
 | Fichier | Rôle |
 |---|---|
-| `presentation_pedagogique.pdf` | Diapositives finales, 12 pages, 16:9 |
-| `presentation_pedagogique.tex` | Source LaTeX Beamer éditable |
-| `notes_orales.md` | Conducteur oral complet, transitions et questions probables |
+| `presentation_pedagogique.pdf` | Diapositives finales, 18 pages, 4:3 |
+| `presentation_pedagogique.tex` | Source LaTeX Beamer éditable (thème Madrid, 6 figures intégrées) |
+| `notes_orales.md` | Conducteur oral des 18 diapositives, une phrase simple par figure, transitions et questions probables |
 | `translator.sty` | Shim local minimal pour Beamer, car le paquet `translator` manque dans la MiKTeX présente |
 | `amsthm.sty` | Copie locale du paquet standard déjà présent dans MiKTeX, pour stabiliser la compilation sans installation |
 | `README.md` | Ce fichier |
 
 Aucun fichier existant du projet n'a été modifié. La vidéo et le projet Remotion n'ont pas été touchés.
 
-## Plan des 12 diapositives
+## Plan des 18 diapositives
 
 | # | Titre | Idées portées | Durée |
 |---|---|---|---|
-| 1 | Titre et question de départ | Question de recherche, intuition du rattrapage, association conditionnelle | 40 s |
-| 2 | Ce que nous avons fait, et ce qui n'est pas une réplication | Méthodes issues des articles, données Eurostat/GISCO, travail réalisé, Cigar non répliqué | 1 min |
-| 3 | Données : un panel européen cylindré | 236 régions, 21 ans, 4 956 observations, aucune valeur manquante | 50 s |
-| 4 | Variables et imputation de la R&D | Cinq régresseurs, R&D imputée à 40,9 %, autres variables aussi imputées | 1 min |
-| 5 | Voisinage : la matrice W des 5 plus proches voisins | Matrice 236 × 236, poids 1/5, exemple graphique, variantes k | 55 s |
-| 6 | Pourquoi l'espace compte : trois canaux à distinguer | Rho (croissance des voisines), thêta (caractéristiques), lambda (chocs communs) | 1 min |
-| 7 | Huit modèles, regroupés par mécanisme | 0, 1, 2 ou 3 canaux ; SDM comme compromis, GNS comme modèle général | 1 min 5 s |
-| 8 | Démarche : partir large, tester, simplifier | FE + LM robustes, estimation des 8 modèles, AIC/BIC, GNS vs SDM, robustesse | 1 min |
-| 9 | Résultats : rattrapage et dépendance spatiale | β = -0,0579***, b = 5,81 %/an, ρ = 0,511***, Moran p < 0,001, baisse des deux σ | 1 min |
-| 10 | Effets directs, indirects : lire au-delà du coefficient | Effets du SDM, investissement +1 point de pourcentage de FBCF/PIB, prudence causale | 1 min 15 s |
-| 11 | Robustesse et limites | Variantes, sous-périodes, GNS parfois meilleur, Cigar, W économiques, R&D, CITE 2014 | 1 min |
-| 12 | Conclusion : trois messages à retenir | Rattrapage, espace, prudence ; perspectives | 45 s |
+| 1 | Titre et question de départ | Question de recherche, intuition du rattrapage, association conditionnelle | 30 s |
+| 2 | Travail réalisé : une application originale | Méthodes issues des articles, données Eurostat/GISCO, travail réalisé, Cigar non répliqué | 45 s |
+| 3 | Données : un panel européen cylindré | 236 régions, 21 ans, 4 956 observations, aucune valeur manquante | 35 s |
+| 4 | Figure 1 — PIB par habitant | Carte des écarts de PIB par habitant en 2021 | 30 s |
+| 5 | Figure 2 — Croissance moyenne | Carte de la croissance annuelle moyenne 2001-2021 | 30 s |
+| 6 | Variables : ce que l'on cherche à expliquer | Cinq régresseurs, R&D imputée à 40,9 %, autres variables aussi imputées | 45 s |
+| 7 | La matrice W des 5 plus proches voisins | Matrice 236 × 236, poids 1/5, lignes normalisées, variantes k | 40 s |
+| 8 | Pourquoi l'espace compte : trois canaux | Rho (croissance des voisines), thêta (caractéristiques), lambda (chocs communs) | 40 s |
+| 9 | Huit modèles, regroupés par mécanisme | 0, 1, 2 ou 3 canaux ; SDM comme compromis, GNS comme modèle général | 45 s |
+| 10 | Démarche : partir large, tester, simplifier | FE + LM robustes, estimation des 8 modèles, AIC/BIC, GNS vs SDM, robustesse | 45 s |
+| 11 | Résultats : rattrapage et dépendance spatiale | β = -0,0579***, b = 5,81 %/an, ρ = 0,511***, Moran p < 0,001, baisse des deux σ | 45 s |
+| 12 | Figure 3 — Convergence sigma | Baisse de la dispersion non pondérée et pondérée | 25 s |
+| 13 | Figure 4 — Moran I annuel | Dépendance spatiale positive et significative chaque année | 25 s |
+| 14 | Figure 5 — Vitesse et effets | Vitesse plus élevée dans les modèles spatiaux ; effet indirect de ln y0 positif avec WX, négatif en SAR | 30 s |
+| 15 | Lire les effets au-delà du coefficient | Effets directs, indirects et totaux du SDM ; investissement +1 point de pourcentage de FBCF/PIB ; prudence causale | 50 s |
+| 16 | Figure 6 — Cartes LISA | Grappes High-High et Low-Low pour le niveau et la croissance | 30 s |
+| 17 | Robustesse et limites des résultats | Variantes, sous-périodes, GNS parfois meilleur, Cigar, W économiques, R&D, CITE 2014 | 45 s |
+| 18 | Conclusion : trois messages à retenir | Rattrapage, espace, prudence ; perspectives | 35 s |
 
-Total indicatif : **11 min 30 s**. Le texte oral contient environ 1 560 mots, soit 10,8 à 12 minutes selon le débit.
+Total indicatif : **11 min 10 s**. Le texte oral contient environ 1 500 mots, soit 10 à 12 minutes selon le débit.
+
+## Figures intégrées
+
+Une figure par diapositive dédiée, avec titre court, légende en une phrase et source sous l'image. Les fichiers sont lus dans `../outputs/figures/` et ne sont pas modifiés.
+
+| Diapositive | Figure | Fichier |
+|---|---|---|
+| 4 | PIB par habitant en 2021 | `../outputs/figures/fig01_carte_pib_par_habitant.png` |
+| 5 | Croissance annuelle moyenne 2001-2021 | `../outputs/figures/fig02_carte_croissance_moyenne.png` |
+| 12 | Convergence sigma | `../outputs/figures/fig03_sigma_convergence.png` |
+| 13 | Moran I annuel | `../outputs/figures/fig04_moran_I_annuel.png` |
+| 14 | Vitesse de convergence et effets | `../outputs/figures/fig07_vitesse_et_effets.png` |
+| 16 | Cartes LISA | `../outputs/figures/fig06_lisa_carte.png` |
 
 ## Choix de conception
 
-- **Gros texte et faible densité :** 12 diapositives, 3 à 4 idées par page, titres courts, encarts colorés, tableaux limités à quatre colonnes.
+- **Style MIT Lecture-15 :** format 4:3, fond blanc, thème Madrid, textes foncés bleu nuit, accents sobres, pied de page en trois segments.
+- **Gros texte et faible densité :** une idée par diapositive, titres courts, listes hiérarchisées, tableaux limités à quatre colonnes.
+- **Figures lisibles :** image pleine largeur limitée à 68 % de la hauteur (66 % pour la carte LISA), légende et source en taille lisible.
 - **Pas de mur d'équations :** les modèles sont présentés par nombre de canaux ouverts, avec les termes `W y`, `W X` et `W u`.
-- **Figures natives :** le schéma de voisinage et la barre d'imputation de la R&D sont dessinés en TikZ. Les figures existantes (`fig03`, `fig04`, `fig07`, etc.) ont été examinées mais ne sont pas intégrées, afin de garder des textes grands et d'éviter les légendes fines ; leurs chiffres sont repris des CSV et du rapport.
-- **Palette :** fond crème, bleu marine pour les titres, vert pour les notions positives, ambre pour les alertes et les points de vigilance.
-- **Notes orales :** chaque section donne le message clé, un texte oral suivi et une transition. Les questions probables sont traitées à part, hors temps de présentation.
+- **Notes orales :** chaque section donne le message clé, un texte oral suivi et une transition ; chaque figure a une phrase simple d'explication. Les questions probables sont traitées à part, hors temps de présentation.
 
 ## Compilation sans installation
 
@@ -54,7 +73,7 @@ pdflatex -interaction=nonstopmode -halt-on-error --disable-installer presentatio
 pdflatex -interaction=nonstopmode -halt-on-error --disable-installer presentation_pedagogique.tex
 ```
 
-La MiKTeX présente fournit Beamer mais pas `translator.sty` ; le shim local `translator.sty` permet de compiler sans installer de paquet. `amsthm.sty` est une copie locale d'un fichier déjà présent dans MiKTeX. Aucun paquet n'a été installé.
+La MiKTeX présente fournit Beamer mais pas `translator.sty` ; le shim local `translator.sty` permet de compiler sans installer de paquet. `amsthm.sty` est une copie locale d'un fichier déjà présent dans MiKTeX. Aucun paquet n'a été installé. Les fichiers auxiliaires (`.aux`, `.nav`, `.snm`, `.toc`, `.out`) sont générés par la compilation et ne doivent pas être versionnés.
 
 ## Sources et contrôles
 
@@ -69,6 +88,7 @@ La MiKTeX présente fournit Beamer mais pas `translator.sty` ; le shim local `tr
 - **Sigma pondéré :** il baisse de 0,884 à 0,530, comme le sigma non pondéré (0,852 à 0,557). Ne pas reprendre la phrase contraire du rapport, à corriger séparément.
 - **Moran de la croissance :** p < 0,001 (p maximum observé 2,06 × 10⁻⁴).
 - **Investissement :** `inv = 100 × FBCF/PIB`. Une hausse de 1 point est une hausse de 1 point de pourcentage du taux de FBCF/PIB. Les effets du SDM sont exprimés en points de pourcentage de croissance du PIB réel par habitant : 0,018 en direct, 0,108 en indirect, 0,126 au total.
+- **Effet indirect de ln y0 :** positif dans les modèles avec `W X` (SDM : +0,0256 ; SLX : +0,0254 ; SDEM : +0,0273 ; GNS : +0,0253 ; SARAR : +0,0074), négatif en SAR (−0,0227). Ne pas écrire « positif dans les modèles spatiaux » sans nuance.
 - **Causalité :** les effets sont des associations simulées, compatibles avec des retombées ; aucun mécanisme causal ni canal unique n'est identifié.
 - **Éducation et R&D :** non significatives dans cette spécification et cet échantillon ; cela ne signifie pas une absence d'effet.
 - **SDM :** meilleur compromis AIC/BIC sur l'échantillon de référence, avec un avantage très mince sur le SEM en BIC et un AIC presque égal à celui du GNS ; sa dominance n'est pas universelle en robustesse.
