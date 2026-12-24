@@ -1,533 +1,268 @@
-\documentclass[aspectratio=169,12pt]{beamer}
+\documentclass[aspectratio=43,11pt]{beamer}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs,array,tabularx}
+\usepackage{booktabs,tabularx}
+\usepackage{graphicx}
 \usepackage{tikz}
-\usetikzlibrary{positioning,calc}
 
-% ---------- Palette ----------
-\definecolor{navy}{HTML}{14213D}
-\definecolor{teal}{HTML}{0F766E}
-\definecolor{amber}{HTML}{B45309}
-\definecolor{cream}{HTML}{FAF7F0}
-\definecolor{ink}{HTML}{1F2937}
-\definecolor{muted}{HTML}{475569}
-\definecolor{lightteal}{HTML}{E7F3F1}
-\definecolor{lightamber}{HTML}{FFF4D6}
-\definecolor{lightred}{HTML}{FDECEA}
-\definecolor{lightgray}{HTML}{EEF2F6}
+\definecolor{mitBlue}{HTML}{3333B2}
+\definecolor{mitInk}{HTML}{191959}
+\definecolor{mitShade}{HTML}{262686}
+\definecolor{mitLavender}{HTML}{ADADE0}
 
-% ---------- Thème ----------
-\usefonttheme{default}
-\setbeamercolor{background canvas}{bg=cream}
-\setbeamercolor{normal text}{fg=ink,bg=cream}
-\setbeamercolor{structure}{fg=teal}
-\setbeamercolor{frametitle}{fg=navy}
-\setbeamercolor{footline left}{fg=muted,bg=cream}
-\setbeamercolor{footline right}{fg=teal,bg=cream}
-\setbeamercolor{card teal}{bg=lightteal,fg=ink}
-\setbeamercolor{card navy}{bg=navy!6,fg=ink}
-\setbeamercolor{card amber}{bg=lightamber,fg=ink}
-\setbeamercolor{card red}{bg=lightred,fg=ink}
-\setbeamercolor{block title}{bg=navy,fg=white}
-\setbeamercolor{block body}{bg=navy!6,fg=ink}
-\setbeamercolor{block title alerted}{bg=amber!92!black,fg=white}
-\setbeamercolor{block body alerted}{bg=lightamber,fg=ink}
-\setbeamercolor{block title example}{bg=teal,fg=white}
-\setbeamercolor{block body example}{bg=lightteal,fg=ink}
-
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=mitInk,bg=white}
+\setbeamercolor{structure}{fg=mitBlue}
+\setbeamercolor{frametitle}{fg=white,bg=mitBlue}
+\setbeamercolor{takeaway}{fg=mitInk,bg=mitLavender!30}
+\setbeamercolor{foot theme}{fg=white,bg=mitInk}
+\setbeamercolor{foot context}{fg=mitInk,bg=mitLavender}
+\setbeamercolor{foot page}{fg=white,bg=mitBlue}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{footline}{size=\footnotesize}
 \setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{blocks}[rounded][shadow=false]
 \setbeamertemplate{itemize items}[circle]
-\setbeamersize{text margin left=0.62cm,text margin right=0.62cm}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt}
-\setlength{\leftmargini}{1.15em}
-
-\setbeamerfont{frametitle}{size=\fontsize{17}{20}\selectfont,series=\bfseries}
-\setbeamerfont{block title}{size=\small,series=\bfseries}
-\setbeamerfont{block body}{size=\small}
-\setbeamerfont{footline}{size=\fontsize{7}{8}\selectfont}
+\setbeamersize{text margin left=4mm,text margin right=4mm}
 
 \setbeamertemplate{frametitle}{%
-  \vspace{0.20cm}%
-  \usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par
-  \vspace{0.04cm}%
-  {\color{teal}\rule{1.15cm}{1.6pt}}%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=7mm,dp=2.6mm,leftskip=4mm]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}%
 }
 
 \setbeamertemplate{footline}{%
-  \leavevmode
-  \hbox to \paperwidth{%
-    \hskip .62cm
-    {\usebeamerfont{footline}\usebeamercolor[fg]{footline left}Convergence régionale et effets de débordement \;·\; NUTS-2, 2001--2021}%
-    \hfill
-    {\usebeamerfont{footline}\usebeamercolor[fg]{footline right}\insertframenumber\,/\,\inserttotalframenumber}%
-    \hskip .62cm
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=.43\paperwidth,ht=2.7ex,dp=1.1ex,leftskip=4mm]{foot theme}
+      \usebeamerfont{footline}Convergence régionale
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.37\paperwidth,ht=2.7ex,dp=1.1ex,center]{foot context}
+      \usebeamerfont{footline}INSEA · Économétrie spatiale
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.20\paperwidth,ht=2.7ex,dp=1.1ex,center]{foot page}
+      \usebeamerfont{footline}\insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}%
   }%
-  \vspace{0.04cm}%
-  {\color{teal!30}\hspace{.62cm}\rule{\dimexpr\paperwidth-1.24cm\relax}{0.6pt}}%
-  \vspace{0.08cm}%
 }
 
-% ---------- Raccourcis ----------
-\newcommand{\good}{\textcolor{teal}{\ensuremath{\bullet}}}
-\newcommand{\none}{\textcolor{muted}{\ensuremath{-}}}
-\newcommand{\source}[1]{{\footnotesize\color{muted}#1}}
-\newenvironment{statcard}[1]
-  {\begin{beamercolorbox}[wd=\linewidth,sep=0.17cm,rounded=true]{#1}\centering}
-  {\par\end{beamercolorbox}}
-
-\title[Convergence régionale et effets de débordement]{Convergence régionale et effets de débordement dans l'Union européenne}
-\subtitle{Une analyse spatiale en panel (NUTS-2, 2001--2021)}
-\author[Groupe TP INSEA]{Groupe de travaux pratiques -- INSEA}
-\institute{INSEA}
-\date{Année universitaire 2025--2026}
-\hypersetup{
-  pdfsubject={Présentation pédagogique de soutenance, 12 diapositives},
-  pdfkeywords={convergence regionale, econometrie spatiale, panel, effets de debordement, NUTS-2}
+\newcommand{\Takeaway}[1]{%
+  \par\medskip
+  \begin{beamercolorbox}[wd=\linewidth,sep=2mm]{takeaway}
+    #1
+  \end{beamercolorbox}\par
 }
+
+\newcommand{\FigureSlide}[4]{%
+  \begin{frame}{#1}
+    \begingroup\centering
+      \includegraphics[width=\linewidth,height=.70\paperheight,keepaspectratio]{../outputs/figures/#2}\par
+    \endgroup
+    \vspace{1mm}
+    {\small #3\par}
+    {\footnotesize\color{mitShade}Source~: #4.\par}
+  \end{frame}%
+}
+
+\title{Convergence régionale et effets de débordement dans l'Union européenne}
+\author{Groupe de travaux pratiques -- INSEA}
+\date{2025--2026}
+\hypersetup{pdfsubject={Soutenance d'économétrie spatiale : régions NUTS-2, 2001--2021}}
 
 \begin{document}
 
-% =====================================================================
-% 1. TITRE ET QUESTION
-% =====================================================================
-\begin{frame}[plain]
-\begin{tikzpicture}[remember picture,overlay]
-  \fill[navy] (current page.north west) rectangle ([yshift=-0.22cm]current page.north east);
-  \fill[teal] (current page.south west) rectangle ([yshift=0.10cm]current page.south east);
-  \fill[amber!12] ([xshift=-0.9cm,yshift=-0.9cm]current page.north east) circle (1.9cm);
-  \fill[teal!8] ([xshift=0.9cm,yshift=0.9cm]current page.south west) circle (2.0cm);
-\end{tikzpicture}
-
-\vspace{0.05cm}
-{\color{teal}\bfseries\small TRAVAUX PRATIQUES D'ÉCONOMÉTRIE SPATIALE \;·\; INSEA \;·\; 2025--2026}\par
-\vspace{0.22cm}
-{\color{navy}\bfseries\fontsize{21}{25}\selectfont Convergence régionale et effets de débordement dans l'Union européenne\par}
-\vspace{0.12cm}
-{\color{muted}\large Une analyse spatiale en panel (NUTS-2, 2001--2021)\par}
-\vspace{0.28cm}
-\noindent\colorbox{lightamber}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
-  \color{navy}\bfseries\large Les régions européennes rattrapent-elles leur retard, et que doivent-elles à leurs voisines ?}}\par
-\vfill
-\begin{columns}[T]
-\begin{column}{0.62\textwidth}
-{\color{muted}\small Groupe de travaux pratiques \;·\; INSEA}\par
-{\color{muted}\small Pr. Ilyes Boumahdi}
-\end{column}
-\begin{column}{0.38\textwidth}
-\raggedleft{\color{teal}\bfseries\small 12 diapositives \;·\; 10--12 min}
-\end{column}
-\end{columns}
+\begin{frame}{Soutenance d'économétrie spatiale}
+  \begingroup\small\color{mitShade}\bfseries UNION EUROPÉENNE · NUTS-2 · 2001--2021\par\endgroup
+  \medskip
+  {\LARGE\bfseries Convergence régionale\\ et effets de débordement\par}
+  \bigskip
+  \Takeaway{\textbf{Question de recherche}\par
+    Les régions européennes les moins riches rattrapent-elles leur retard, et que change la prise en compte de leurs voisines ?}
+  \bigskip
+  {\small Groupe de travaux pratiques -- INSEA\par
+   Pr. Ilyes Boumahdi · Année universitaire 2025--2026\par}
 \end{frame}
 
-% =====================================================================
-% 2. CE QUE NOUS AVONS FAIT VS RÉPLICATION
-% =====================================================================
-\begin{frame}{Ce que nous avons fait, et ce qui n'est pas une réplication}
-\begin{columns}[T]
-\begin{column}{0.485\textwidth}
-\begin{exampleblock}{Méthodes issues des articles}
-\small
-Convergence conditionnelle ; tests LM (Debarsy et Ertur, 2010) ; modèles spatiaux (Halleck Vega et Elhorst, 2015) ; effets marginaux (LeSage et Pace, 2009).
-\end{exampleblock}
-\end{column}
-\begin{column}{0.485\textwidth}
-\begin{block}{Données primaires}
-\small
-Eurostat : 8 extractions pour les variables. GISCO : contours et centroïdes NUTS-2 pour la géographie.
-\end{block}
-\end{column}
-\end{columns}
-\vspace{0.10cm}
-\begin{columns}[T]
-\begin{column}{0.485\textwidth}
-\begin{exampleblock}{Travail réalisé}
-\small
-Panel cylindré, matrice $W$, estimations R/\texttt{splm} ; quasi-vraisemblance (QLL) recalculée ; tests LR/Wald ; effets simulés ($B=2\,000$) ; robustesse.
-\end{exampleblock}
-\end{column}
-\begin{column}{0.485\textwidth}
-\begin{alertblock}{Ce qui n'est pas une réplication}
-\small
-\textbf{Cigar} (Halleck Vega et Elhorst, 2015) n'a pas été répliqué : pas de validation croisée du code sur cet article.
-\end{alertblock}
-\end{column}
-\end{columns}
+\begin{frame}{Une application, pas une réplication}
+  \begin{itemize}\setlength{\itemsep}{.8em}
+    \item \textbf{Construire} un panel régional à partir d'Eurostat et définir un voisinage géographique à partir des contours GISCO.
+    \item \textbf{Estimer} le rattrapage conditionnel, comparer les modèles et distinguer les effets propres des retombées estimées.
+    \item \textbf{Vérifier} la sensibilité des résultats aux choix de voisinage, d'échantillon et de mesure.
+  \end{itemize}
+  \Takeaway{La réplication \emph{Cigar} de Halleck Vega et Elhorst (2015) n'a pas été réalisée. Le scraping Wikipédia est un contrôle annexe, non utilisé dans les estimations.}
 \end{frame}
 
-% =====================================================================
-% 3. DONNÉES
-% =====================================================================
-\begin{frame}{Données : un panel européen cylindré}
-\begin{columns}[T]
-\begin{column}{0.235\textwidth}
-\begin{statcard}{card teal}
-{\color{teal}\bfseries\fontsize{24}{27}\selectfont 236}\par
-{\small régions NUTS-2}
-\end{statcard}
-\end{column}
-\begin{column}{0.235\textwidth}
-\begin{statcard}{card navy}
-{\color{navy}\bfseries\fontsize{24}{27}\selectfont 21}\par
-{\small années, 2001--2021}
-\end{statcard}
-\end{column}
-\begin{column}{0.235\textwidth}
-\begin{statcard}{card teal}
-{\color{teal}\bfseries\fontsize{24}{27}\selectfont 4\,956}\par
-{\small observations}
-\end{statcard}
-\end{column}
-\begin{column}{0.235\textwidth}
-\begin{statcard}{card amber}
-{\color{amber!85!black}\bfseries\fontsize{24}{27}\selectfont 0}\par
-{\small valeur manquante}
-\end{statcard}
-\end{column}
-\end{columns}
-\vspace{0.12cm}
-\begin{block}{Périmètre}
-\small UE-27, NUTS-2, 2001--2021 : les mêmes 236 régions sont observées chaque année. Panel cylindré : $236 \times 21 = 4\,956$ observations, aucune valeur manquante après harmonisation et imputation.
-\end{block}
-\begin{exampleblock}{Sources}
-\small Eurostat pour les variables ; GISCO pour les contours et les centroïdes servant à construire $W$.
-\end{exampleblock}
+\begin{frame}{Le panel et les variables}
+  \textbf{236 régions NUTS-2 de l'UE-27} · 2001--2021 · \textbf{4\,956 observations}\par
+  {\small Hors régions ultrapériphériques.\par}
+  \medskip
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    \textbf{Variable} & \textbf{Rôle dans le modèle} \\
+    \midrule
+    Croissance $g_{it}$ & Croissance réelle du PIB par habitant, à expliquer \\
+    Revenu initial & Log du PIB par habitant de l'année précédente \\
+    Investissement & Formation brute de capital fixe en \% du PIB \\
+    Démographie ($pop$) & Log de la croissance démographique transformée \\
+    Éducation & Part des 25--64 ans diplômés du supérieur \\
+    R\&D & Dépenses de R\&D en \% du PIB \\
+    \bottomrule
+  \end{tabularx}
+  \Takeaway{\textbf{40,9\,\%} des valeurs de R\&D sont imputées.}
 \end{frame}
 
-% =====================================================================
-% 4. VARIABLES ET IMPUTATION R&D
-% =====================================================================
-\begin{frame}{Variables : ce que l'on cherche à expliquer}
-\begin{columns}[T]
-\begin{column}{0.54\textwidth}
-{\small
-\renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.58cm}>{\raggedright\arraybackslash}X@{}}
-\toprule
-\textbf{Symbole} & \textbf{Rôle dans le modèle} \\
-\midrule
-$g_{it}$ & Croissance du PIB réel par habitant \\
-$\ln y_{0,it}$ & PIB/hab. initial en $t-1$, en log \\
-$inv_{it}$ & Investissement : FBCF / PIB \\
-$pop_{it}$ & Croissance démographique (log) \\
-$edu_{it}$ & Diplômés du supérieur, 25--64 ans (\%) \\
-$rd_{it}$ & Dépenses de R\&D / PIB \\
-\bottomrule
-\end{tabularx}
-\par\vspace{0.06cm}
-{\footnotesize\color{muted} Effets fixes régionaux et annuels dans tous les modèles.\par
-D'autres variables sont aussi imputées, en moindre proportion.}
-}
-\end{column}
-\begin{column}{0.42\textwidth}
-\begin{statcard}{card amber}
-{\color{amber!85!black}\bfseries\fontsize{24}{27}\selectfont 40,9\,\%}\par
-{\small de la R\&D est imputée}\par
-\vspace{0.08cm}
-\begin{tikzpicture}[x=5.05cm,y=1cm]
-  \fill[teal] (0,0) rectangle (0.5908,0.56);
-  \fill[amber] (0.5908,0) rectangle (0.7107,0.56);
-  \fill[amber!65] (0.7107,0) rectangle (0.8913,0.56);
-  \fill[red!55] (0.8913,0) rectangle (1,0.56);
-  \draw[white,line width=0.8pt] (0,0) rectangle (1,0.56);
-  \node[white,font=\bfseries\scriptsize] at (0.2954,0.28) {59,1\,\% observé};
-\end{tikzpicture}\par
-\vspace{0.05cm}
-{\scriptsize\color{muted} 40,9\,\% imputés, dont 10,9\,\% via l'agrégat parent (crosswalk, interpolation).}\par
-\end{statcard}
-\vspace{0.05cm}
-\begin{exampleblock}{Pourquoi c'est important}
-\small Une R\&D imputée à 40,9\,\% mesure moins bien l'effort réel : son coefficient peut être atténué.
-\end{exampleblock}
-\end{column}
-\end{columns}
+\FigureSlide{PIB par habitant : 2001 et 2021}
+  {fig01_carte_pib_par_habitant.png}
+  {Les écarts de PIB par habitant en euros courants persistent.}
+  {Eurostat et contours GISCO NUTS 2024}
+
+\FigureSlide{Croissance moyenne : 2001--2021}
+  {fig02_carte_croissance_moyenne.png}
+  {La croissance est souvent plus forte en Europe centrale et orientale.}
+  {Eurostat et contours GISCO NUTS 2024}
+
+\begin{frame}{Qui est voisin de qui ?}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.60\textwidth}
+      \begin{itemize}\setlength{\itemsep}{.7em}
+        \item À partir des centroïdes GISCO, on sélectionne les \textbf{5 plus proches voisines} de chaque région.
+        \item Dans la matrice $W$, chacune reçoit un poids $1/5$ ; les autres régions et la région elle-même ont un poids nul.
+        \item $(Wg)_i$ est la croissance moyenne des cinq voisines de la région $i$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{.37\textwidth}
+      \centering
+      \begin{tikzpicture}[every node/.style={circle,minimum size=6mm,inner sep=0pt}]
+        \foreach \angle/\neighbor in {90/1,162/2,234/3,306/4,18/5} {
+          \draw[mitLavender,thick] (0,0) -- (\angle:13mm);
+          \node[draw=mitBlue,fill=mitLavender!35] at (\angle:13mm) {\neighbor};
+        }
+        \node[fill=mitBlue,text=white,minimum size=8mm] at (0,0) {$i$};
+      \end{tikzpicture}\par
+      {\small Cinq voisines, cinq poids égaux\par}
+    \end{column}
+  \end{columns}
+  \Takeaway{Le voisinage est géographique : deux régions n'ont pas besoin de partager une frontière.}
 \end{frame}
 
-% =====================================================================
-% 5. MATRICE W
-% =====================================================================
-\begin{frame}{Voisinage : la matrice $W$ des 5 plus proches voisins}
-\begin{columns}[T]
-\begin{column}{0.56\textwidth}
-\begin{itemize}
-\item \textbf{Matrice $236 \times 236$} : une ligne par région, une colonne par voisine.
-\item \textbf{5 plus proches voisins} : $w_{ij}=1/5$ si $j$ est voisin de $i$, sinon $0$ ; diagonale nulle.
-\item \textbf{Lignes normalisées} : $\sum_j w_{ij}=1$, donc $(Wg)_i$ est la croissance moyenne des 5 voisines de $i$.
-\end{itemize}
-\vspace{0.08cm}
-\source{Centroïdes NUTS-2 (GISCO) ; même ordre des régions dans $W$ et dans le panel. Variantes de robustesse : $k=4,6,10$.}
-\end{column}
-\begin{column}{0.41\textwidth}
-\begin{statcard}{card navy}
-\begin{tikzpicture}[scale=0.86,every node/.style={font=\small}]
-  \coordinate (C) at (0,0);
-  \foreach \ang/\lab in {90/1,162/2,234/3,306/4,18/5} {
-    \coordinate (N\lab) at (\ang:1.55);
-    \draw[teal,line width=1.1pt] (C) -- (N\lab);
-    \node[circle,draw=teal,fill=lightteal,minimum size=0.72cm,inner sep=0pt] at (N\lab) {\lab};
-  }
-  \node[circle,draw=navy,fill=navy,text=white,minimum size=0.95cm,inner sep=0pt,font=\bfseries] at (C) {$i$};
-  \node[fill=cream,inner sep=1pt,font=\scriptsize,text=teal] at (0.98,0.70) {$w_{ij}=1/5$};
-\end{tikzpicture}\par
-{\scriptsize\color{muted} Exemple : région $i$ et ses 5 voisines, chacune de poids 0,2.}
-\end{statcard}
-\end{column}
-\end{columns}
+\begin{frame}{Pourquoi l'espace compte}
+  \begin{itemize}\setlength{\itemsep}{1em}
+    \item \textbf{Croissance des voisines} ($Wg$) : le modèle relie la croissance d'une région à celle de ses voisines.
+    \item \textbf{Caractéristiques des voisines} ($WX$) : leurs investissements ou d'autres variables observées peuvent être associés à sa croissance.
+    \item \textbf{Chocs non observés} ($Wu$) : les erreurs du modèle peuvent être corrélées entre régions proches.
+  \end{itemize}
+  \Takeaway{Ces trois liens ne représentent pas le même phénomène, et aucun ne suffit à établir une causalité.}
 \end{frame}
 
-% =====================================================================
-% 6. TROIS CANAUX
-% =====================================================================
-\begin{frame}{Pourquoi l'espace compte : trois canaux à distinguer}
-\begin{columns}[T]
-\begin{column}{0.32\textwidth}
-\begin{exampleblock}{Croissance des voisines}
-{\large $\rho\,Wy$}\par
-\small La croissance de mes voisines est liée à la mienne.\par
-{\scriptsize\color{muted} Demande, sous-traitance, navetteurs.}
-\end{exampleblock}
-\end{column}
-\begin{column}{0.32\textwidth}
-\begin{block}{Caractéristiques des voisines}
-{\large $\theta\,WX$}\par
-\small Investissement, éducation, R\&D des voisines.\par
-{\scriptsize\color{muted} Diffusion des connaissances.}
-\end{block}
-\end{column}
-\begin{column}{0.32\textwidth}
-\begin{alertblock}{Chocs communs non observés}
-{\large $\lambda\,Wu$}\par
-\small Les parties inexpliquées bougent ensemble.\par
-{\scriptsize\color{muted} Crise, climat, politique nationale.}
-\end{alertblock}
-\end{column}
-\end{columns}
-\vspace{0.12cm}
-\begin{exampleblock}{L'enjeu}
-\small Omettre un canal peut modifier les coefficients, la vitesse estimée et les tests. $\theta$ décrit les voisines : il ne prouve pas une autocorrélation positive de la croissance.
-\end{exampleblock}
-\vspace{0.02cm}
-\source{Canaux : Manski (1993) ; mise en œuvre en panel spatial : Elhorst (2014).}
+\begin{frame}{Huit spécifications comparées}
+  \textbf{FE} désigne la référence non spatiale à effets fixes ; les sept autres spécifications ajoutent un ou plusieurs termes spatiaux.\par
+  \medskip
+  \renewcommand{\arraystretch}{1.11}
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    \textbf{Spécification} & \textbf{Termes spatiaux inclus} \\
+    \midrule
+    FE & Aucun \\
+    SLX, SAR, SEM & $WX$ ; $Wg$ ; $Wu$, respectivement \\
+    \textbf{SDM} & $Wg$ et $WX$ (modèle spatial de Durbin) \\
+    SDEM & $WX$ et $Wu$ \\
+    SARAR & $Wg$ et $Wu$ \\
+    GNS & $Wg$, $WX$ et $Wu$ \\
+    \bottomrule
+  \end{tabularx}\par
+  \medskip
+  Toutes incluent des effets fixes régionaux et annuels.
 \end{frame}
 
-% =====================================================================
-% 7. HUIT MODÈLES
-% =====================================================================
-\begin{frame}{Huit modèles, regroupés par mécanisme}
-\begin{columns}[T]
-\begin{column}{0.485\textwidth}
-\begin{block}{0 canal · FE}
-\small Référence non spatiale : aucun terme de voisinage.
-\end{block}
-\end{column}
-\begin{column}{0.485\textwidth}
-\begin{exampleblock}{1 canal}
-\small \textbf{SLX} : $WX$ (caractéristiques des voisines).\par
-\textbf{SAR} : $Wy$ (croissance des voisines).\par
-\textbf{SEM} : $Wu$ (chocs communs).
-\end{exampleblock}
-\end{column}
-\end{columns}
-\vspace{0.04cm}
-\begin{columns}[T]
-\begin{column}{0.485\textwidth}
-\begin{exampleblock}{2 canaux}
-\small \textbf{SDM} : $Wy + WX$ (croissance + caractéristiques).\par
-\textbf{SDEM} : $WX + Wu$ (caractéristiques + chocs).\par
-\textbf{SARAR} : $Wy + Wu$ (croissance + chocs).
-\end{exampleblock}
-\end{column}
-\begin{column}{0.485\textwidth}
-\begin{alertblock}{3 canaux · GNS (Manski)}
-\small $Wy + WX + Wu$ : les trois canaux sont ouverts.\par
-\vspace{0.03cm}
-Le \textbf{SDM} est le modèle spatial de Durbin, retenu comme compromis.
-\end{alertblock}
-\end{column}
-\end{columns}
-\vspace{0.03cm}
-\source{D'après Halleck Vega et Elhorst (2015) et Elhorst (2014).}
+\begin{frame}{Comment choisir le modèle ?}
+  \begin{enumerate}\setlength{\itemsep}{1em}
+    \item \textbf{Diagnostiquer} la dépendance spatiale avec les tests LM à partir de la référence FE ; ces tests n'incluent pas $WX$.
+    \item \textbf{Comparer} les huit spécifications sur le même échantillon : plus l'AIC ou le BIC est bas, meilleur est le classement selon ce critère.
+    \item \textbf{Vérifier} les simplifications par les tests emboîtés, puis refaire les estimations sous plusieurs variantes.
+  \end{enumerate}
+  \Takeaway{Un modèle mieux classé sur l'échantillon de référence ne gagne pas nécessairement dans les variantes.}
 \end{frame}
 
-% =====================================================================
-% 8. DÉMARCHE
-% =====================================================================
-\begin{frame}{Démarche : partir large, tester, simplifier}
-\begin{columns}[T]
-\begin{column}{0.485\textwidth}
-\begin{exampleblock}{1 · FE + tests LM (Debarsy et Ertur, 2010)}
-\small En conditionnel : LM-err robuste $=39{,}99$ ($p<0{,}001$) ; LM-lag robuste $=0{,}44$ ($p=0{,}505$). Ces tests supposent $\theta=0$.
-\end{exampleblock}
-\end{column}
-\begin{column}{0.485\textwidth}
-\begin{block}{2 · Estimer large}
-\small Huit modèles, même échantillon, effets fixes régionaux et annuels. QLL recalculée ; effets simulés ($B=2\,000$).
-\end{block}
-\end{column}
-\end{columns}
-\vspace{0.08cm}
-\begin{columns}[T]
-\begin{column}{0.485\textwidth}
-\begin{exampleblock}{3 · Comparer et simplifier}
-\small AIC/BIC minimaux pour le SDM : $-22\,851{,}2$ et $-22\,773{,}1$. GNS vs SDM ($H_0:\lambda=0$) : LR $=0{,}81$, $p=0{,}369$ : non rejet.
-\end{exampleblock}
-\end{column}
-\begin{column}{0.485\textwidth}
-\begin{block}{4 · Vérifier}
-\small Robustesse : $k=4,6,10$, sous-périodes, échantillon, mesures ; test de rupture CITE 2014. Un bon AIC/BIC n'est pas une preuve de causalité.
-\end{block}
-\end{column}
-\end{columns}
-\vspace{0.04cm}
-{\small\color{navy}\textbf{À retenir :} le SDM est retenu comme compromis parcimonieux, pas comme modèle vrai.}\par
+\begin{frame}{Pourquoi retenir le SDM ?}
+  \textbf{Sur l'échantillon de référence}, le modèle spatial de Durbin a les deux critères d'information les plus bas.\par
+  \medskip
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    AIC & $-22\,851{,}20$ \\
+    BIC & $-22\,773{,}10$ \\
+    \bottomrule
+  \end{tabular}
+  \medskip
+  \begin{itemize}\setlength{\itemsep}{.6em}
+    \item Le BIC du SEM et l'AIC du GNS restent proches ; le test emboîté ne rejette pas la restriction menant du GNS au SDM.
+    \item Le coefficient du retard spatial est \textbf{$\rho=0{,}511$}, significatif à 1\,\% : les croissances des régions proches sont liées dans le modèle.
+  \end{itemize}
 \end{frame}
 
-% =====================================================================
-% 9. RÉSULTATS PRINCIPAUX
-% =====================================================================
-\begin{frame}{Résultats : rattrapage et dépendance spatiale}
-\begin{columns}[T]
-\begin{column}{0.485\textwidth}
-\begin{statcard}{card teal}
-{\small\bfseries\color{teal} RATTRAPAGE CONDITIONNEL}\par
-{\color{navy}\bfseries\fontsize{23}{26}\selectfont $-0{,}0579^{***}$}\par
-{\small $\beta_{\ln y_0}$ dans le SDM}\par
-{\small Vitesse $5{,}81$\,\%/an \;·\; demi-vie $12{,}0$ ans}\par
-\end{statcard}
-\end{column}
-\begin{column}{0.485\textwidth}
-\begin{statcard}{card navy}
-{\small\bfseries\color{navy} DÉPENDANCE SPATIALE POSITIVE}\par
-{\color{teal}\bfseries\fontsize{23}{26}\selectfont $\rho=0{,}511^{***}$}\par
-{\small Croissance des voisines (SDM)}\par
-{\small $I$ de Moran positif ; croissance : $p<0{,}001$\par}
-\end{statcard}
-\end{column}
-\end{columns}
-\vspace{0.06cm}
-\begin{block}{L'espace change la vitesse ; la dispersion baisse aussi}
-\begin{columns}[T]
-\begin{column}{0.47\textwidth}
-\small
-\textbf{Vitesse :} FE $3{,}46$ \%; SDM $5{,}81$\,\%/an.\par
-\textbf{Demi-vie :} FE $20{,}2$ ; SDM $12{,}0$ ans.
-\end{column}
-\begin{column}{0.49\textwidth}
-\small
-\textbf{Dispersion 2000--2021 :}\par
-$\sigma$ non pondéré $0{,}852 \to 0{,}557$ ; $\sigma$ pondéré $0{,}884 \to 0{,}530$.
-\end{column}
-\end{columns}
-\vspace{0.02cm}
-\small Effet total de $\ln y_0$ dans le SDM : $-0{,}0308^{***}$ : le rattrapage reste négatif, atténué par les voisines plus riches.
-\end{block}
-\vspace{0.01cm}
-\source{$^{***}p<0{,}01$. Estimations avec effets fixes régionaux et annuels.}
+\FigureSlide{Les écarts de revenu se resserrent}
+  {fig03_sigma_convergence.png}
+  {De 2000 à 2021, la dispersion du log du PIB/hab. baisse : $0{,}852$ à $0{,}557$ sans pondération, $0{,}884$ à $0{,}530$ en pondérant par la population.}
+  {Eurostat, calculs du projet}
+
+\FigureSlide{Moran : un lien spatial persistant}
+  {fig04_moran_I_annuel.png}
+  {Pour la croissance, l'indice de Moran est positif chaque année ($p<0{,}001$), tout comme pour le niveau de PIB par habitant.}
+  {Eurostat, calculs du projet avec $W$ à 5 voisines}
+
+\FigureSlide{Rattrapage : la vitesse dépend du modèle}
+  {fig07_vitesse_et_effets.png}
+  {La vitesse estimée passe de 3,46\,\%/an en FE (demi-vie de 20,2 ans) à 5,81\,\%/an dans le SDM (12,0 ans).}
+  {Estimations et simulations du projet}
+
+\begin{frame}{Investissement : effets propres et retombées}
+  Dans le SDM, \textbf{+1 point de pourcentage de FBCF/PIB} est associé aux écarts moyens suivants, en points de pourcentage de croissance du PIB réel par habitant.\par
+  \medskip
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\linewidth}{@{}lXr@{}}
+    \toprule
+    \textbf{Effet estimé} & \textbf{Où le lire} & \textbf{Variation} \\
+    \midrule
+    Direct & Dans la région elle-même & $+0{,}018$ \\
+    Indirect & Dans les autres régions, via les liens spatiaux & $+0{,}108$ \\
+    Total & Somme des deux effets & $+0{,}126$ \\
+    \bottomrule
+  \end{tabularx}
+  \Takeaway{Ces associations sont compatibles avec des retombées, sans établir de mécanisme causal ni de canal unique.}
+  \medskip
+  {\small L'éducation et la R\&D ne sont pas significatives dans les spécifications retenues.\par}
 \end{frame}
 
-% =====================================================================
-% 10. EFFETS DIRECTS ET INDIRECTS
-% =====================================================================
-\begin{frame}{Effets directs, indirects : lire au-delà du coefficient}
-\begin{columns}[T]
-\begin{column}{0.66\textwidth}
-{\small
-\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{@{}lccc@{}}
-\toprule
-\textbf{Variable} & \textbf{Direct} & \textbf{Indirect} & \textbf{Total} \\
-\midrule
-$\ln y_0$ & $-0{,}0564^{***}$ & $+0{,}0256^{***}$ & $-0{,}0308^{***}$ \\
-Investissement & $0{,}018^{***}$ & $0{,}108^{***}$ & $0{,}126^{***}$ \\
-Population (log) & $-0{,}0185^{***}$ & $-0{,}0201^{**}$ & $-0{,}0386^{***}$ \\
-Éducation & \multicolumn{3}{c}{non significatif} \\
-R\&D & \multicolumn{3}{c}{non significatif} \\
-\bottomrule
-\end{tabular}
-\par\vspace{0.05cm}
-{\footnotesize\color{muted} Effets simulés du SDM, en points de pourcentage de croissance du PIB réel/hab., pour $+1$ point de pourcentage de FBCF/PIB.}
-}
-\end{column}
-\begin{column}{0.32\textwidth}
-\begin{statcard}{card amber}
-{\small\bfseries\color{amber!85!black} INVESTISSEMENT}\par
-{\normalsize\bfseries $+1$ point de pourcentage de FBCF/PIB}\par
-\vspace{0.02cm}
-{\color{navy}\bfseries\normalsize $0{,}126$ pt de croissance au total}\par
-{\small dont $0{,}108$ chez les voisines}\par
-\vspace{0.03cm}
-{\small Retombées $\approx 6\times$ l'effet direct.}\par
-\end{statcard}
-\end{column}
-\end{columns}
-\vspace{0.04cm}
-\begin{alertblock}{Prudence causale \normalfont\footnotesize($^{***}p<0{,}01$ ; $^{**}p<0{,}05$)}
-\small Associations compatibles avec des retombées, pas un mécanisme causal ni un canal unique.
-\end{alertblock}
+\FigureSlide{LISA : où se situent les regroupements ?}
+  {fig06_lisa_carte.png}
+  {Les regroupements locaux de PIB par habitant en 2021 ne coïncident pas toujours avec ceux de la croissance moyenne.}
+  {Eurostat, tests de Moran locaux (seuil de 5\,\%, non ajusté)}
+
+\begin{frame}{À l'épreuve des variantes}
+  \begin{itemize}\setlength{\itemsep}{.75em}
+    \item \textbf{Voisinage} : 4, 6 et 10 plus proches voisines au lieu de 5.
+    \item \textbf{Échantillon} : sous-périodes, moyennes triennales et estimations hors régions capitales.
+    \item \textbf{Mesures} : qualification scientifique et technique (HRST) à la place de la R\&D ; winsorisation des valeurs extrêmes.
+  \end{itemize}
+  \Takeaway{Le classement des modèles dépend de la variante : le GNS est parfois mieux classé que le SDM selon l'AIC.}
 \end{frame}
 
-% =====================================================================
-% 11. LIMITES ET ROBUSTESSE
-% =====================================================================
-\begin{frame}{Robustesse et limites : ce que l'on peut conclure}
-\begin{columns}[T]
-\begin{column}{0.485\textwidth}
-\begin{exampleblock}{Ce qui résiste}
-\small Convergence et $\rho>0$ ; retombées positives de l'investissement. Variantes $k=4,6,10$, sous-périodes, hors capitales, HRST, winsorisation.
-\end{exampleblock}
-\end{column}
-\begin{column}{0.485\textwidth}
-\begin{alertblock}{Ce qui nuance}
-\small 2001--2008 : effet total proche de zéro. GNS parfois meilleur BIC. Hors sous-périodes, $b$ varie de $5{,}04$ à $7{,}14$\,\%/an. Le SDM est un compromis, pas une vérité universelle.
-\end{alertblock}
-\end{column}
-\end{columns}
-\vspace{0.08cm}
-\begin{columns}[T]
-\begin{column}{0.485\textwidth}
-\begin{block}{Ce qui manque}
-\small \textbf{Cigar non répliqué} : pas de validation croisée. Pas de matrices $W$ économiques ou de réseau (commerce, migrations, co-invention).
-\end{block}
-\end{column}
-\begin{column}{0.485\textwidth}
-\begin{alertblock}{Ce qui reste fragile}
-\small R\&D imputée à 40,9\,\% ; éducation et R\&D non significatives. CITE 2014 : pas de rupture solide de pente.
-\end{alertblock}
-\end{column}
-\end{columns}
-\vspace{0.02cm}
-{\small\color{navy}\textbf{À retenir :} robuste aux variantes testées, pas à toutes les hypothèses possibles.}\par
+\begin{frame}{Trois limites d'interprétation}
+  \begin{itemize}\setlength{\itemsep}{1em}
+    \item \textbf{Imputation} : 40,9\,\% des valeurs de R\&D sont imputées, ce qui invite à la prudence pour ce régresseur.
+    \item \textbf{Voisinage} : ni matrice de distance inverse ni matrice de contiguïté n'ont été testées.
+    \item \textbf{Causalité} : un coefficient non significatif n'établit pas une absence d'effet ; un coefficient significatif ne suffit pas à établir un effet causal.
+  \end{itemize}
 \end{frame}
 
-% =====================================================================
-% 12. CONCLUSION
-% =====================================================================
-\begin{frame}{Conclusion : trois messages à retenir}
-\begin{columns}[T]
-\begin{column}{0.32\textwidth}
-\begin{exampleblock}{1 · Rattrapage}
-\small SDM : $b=5{,}81$\,\%/an, demi-vie $12{,}0$ ans. FE : $3{,}46$\,\%/an, $20{,}2$ ans.
-\end{exampleblock}
-\end{column}
-\begin{column}{0.32\textwidth}
-\begin{block}{2 · L'espace compte}
-\small $\rho=0{,}511^{***}$ ; investissement : $0{,}126$ point au total, dont $0{,}108$ chez les voisines.
-\end{block}
-\end{column}
-\begin{column}{0.32\textwidth}
-\begin{alertblock}{3 · Prudence}
-\small Associations, pas causalité. SDM = compromis AIC/BIC. Cigar non répliqué ; pas de $W$ économique.
-\end{alertblock}
-\end{column}
-\end{columns}
-\vspace{0.12cm}
-\begin{block}{Et ensuite ?}
-\small Matrices économiques ou de réseau ; panel dynamique ; hétérogénéité régionale ; évaluation des fonds structurels.
-\end{block}
+\begin{frame}{Conclusion : ce que l'on peut retenir}
+  \begin{itemize}\setlength{\itemsep}{1em}
+    \item \textbf{Rattrapage} : les écarts de revenu diminuent et le SDM indique une convergence conditionnelle.
+    \item \textbf{Voisinage} : la croissance est spatialement corrélée et la vitesse de convergence estimée dépend du modèle choisi.
+    \item \textbf{Retombées} : l'investissement est associé à la croissance dans la région et au-delà, sans preuve de causalité.
+  \end{itemize}
+  \Takeaway{Pour aller plus loin : tester d'autres définitions du voisinage et une stratégie d'identification causale.}
 \end{frame}
 
 \end{document}
