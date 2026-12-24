@@ -2,6 +2,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+\usepackage{amsmath,amssymb}
 \usepackage{booktabs,tabularx}
 \usepackage{graphicx}
 \usepackage{tikz}
@@ -153,6 +154,238 @@
     \item \textbf{Chocs non observés} ($Wu$) : les erreurs du modèle peuvent être corrélées entre régions proches.
   \end{itemize}
   \Takeaway{Ces trois liens ne représentent pas le même phénomène, et aucun ne suffit à établir une causalité.}
+\end{frame}
+
+\begin{frame}{H1--H4 : ce que les équations doivent trancher}
+  {\small $H_1$ à $H_3$ ont un signe attendu ; $H_4$ est une comparaison sans direction a priori.\par}
+  \vspace{-1mm}
+  {\footnotesize
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Hypothèse} & \textbf{Résultat attendu} & \textbf{Mesure qui tranche} \\
+    \midrule
+    \textbf{H1} Convergence conditionnelle & $\beta_{\ln y_0}<0$ : rattrapage conditionnel. & Signe et significativité de $\hat\beta_{\ln y_0}$ ; effet total du SDM. \\
+    \addlinespace[1pt]
+    \textbf{H2} Dépendance spatiale positive & Lien positif entre voisines. & $I$ de Moran, tests LM, $\hat\rho$ (SDM), $\hat\lambda$ (SEM). \\
+    \addlinespace[1pt]
+    \textbf{H3} Effets des voisines & Effets indirects significatifs (revenu initial, investissement). & $\theta$ et effets directs, indirects, totaux de $S_k(W)$. \\
+    \addlinespace[1pt]
+    \textbf{H4} Comparaison, vitesse, robustesse & Pas de signe attendu. & $b$, $t_{1/2}$ (FE, SDM) ; AIC, BIC, LR/Wald ; variantes. \\
+    \bottomrule
+  \end{tabularx}\par}
+  \Takeaway{Un coefficient non significatif ne prouve pas une absence d'effet ; un coefficient significatif n'établit pas une causalité.}
+  {\footnotesize\color{mitShade}Source~: rapport, § Problématique ; conventions du script \texttt{02\_models\_and\_tables.R}.\par}
+\end{frame}
+
+\begin{frame}{H1 · Convergence conditionnelle de base}
+  \[
+  \begin{aligned}
+    g_{it}={}&\beta_{\ln y_0}\ln y_{0,it}+\beta_{inv}inv_{it}
+    +\beta_{pop}pop_{it}\\
+    &+\beta_{edu}edu_{it}+\beta_{rd}rd_{it}+\varepsilon_{it}.
+  \end{aligned}
+  \]
+  \vspace{-1.5mm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.55\textwidth}
+      {\footnotesize
+      \begin{itemize}\setlength{\itemsep}{.1em}
+        \item $g_{it}$ : croissance réelle du PIB/hab. (décimale dans l'équation ; $\times100$ pour le \%). 
+        \item $\ln y_{0,it}$ : log du PIB/hab. nominal en $t-1$ ; $inv_{it}$ : FBCF/PIB (\%) ; $edu_{it}$ : \% des 25--64 ans diplômés du supérieur ; $rd_{it}$ : R\&D/PIB (\%).
+        \item $pop_{it}=\ln(0{,}05+n_{it})$ avec $n_{it}=GROWRT_{it}/1000$ (croissance démographique décimale).
+        \item $\beta_k$ : coefficient de $x_k$ ; $\varepsilon_{it}$ : erreur.
+      \end{itemize}}
+    \end{column}
+    \begin{column}{.41\textwidth}
+      \begin{beamercolorbox}[wd=\linewidth,sep=1.8mm]{takeaway}
+        {\footnotesize\textbf{H1 · ce qu'on attend}\par\smallskip
+        $\beta_{\ln y_0}<0$ : à caractéristiques données, un revenu initial plus faible est associé à une croissance ultérieure plus forte.\par\smallskip
+        \textbf{Mesure :} signe et significativité de $\hat\beta_{\ln y_0}$, puis effet total dans le SDM.\par\smallskip
+        \textbf{Indices :} $i=1,\ldots,N$ (région) ; $t=2001,\ldots,2021$ ; $N=236$, $T=21$.\par}
+      \end{beamercolorbox}
+    \end{column}
+  \end{columns}
+  \vspace{-1mm}
+  {\footnotesize\color{mitShade}Source~: rapport, § Méthode et § Données.\par}
+\end{frame}
+
+\begin{frame}{H1 · Effets fixes région et année}
+  \[
+  \begin{aligned}
+    g_{it}={}&\beta_{\ln y_0}\ln y_{0,it}+\beta_{inv}inv_{it}
+    +\beta_{pop}pop_{it}+\beta_{edu}edu_{it}+\beta_{rd}rd_{it}\\
+    &+\mu_i+\tau_t+\varepsilon_{it}.
+  \end{aligned}
+  \]
+  \vspace{-1.5mm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.55\textwidth}
+      {\footnotesize
+      \begin{itemize}\setlength{\itemsep}{.1em}
+        \item $\mu_i$ : effet fixe régional, propre à la région $i$ et constant dans le temps.
+        \item $\tau_t$ : effet fixe annuel, commun à toutes les régions pour l'année $t$.
+        \item $\varepsilon_{it}$ : terme d'erreur idiosyncratique.
+        \item \emph{Within} à 2 dimensions : $\tilde z_{it}=z_{it}-\bar z_i-\bar z_t+\bar z$. On retire les moyennes régionales et les chocs annuels communs.
+      \end{itemize}}
+    \end{column}
+    \begin{column}{.41\textwidth}
+      \begin{beamercolorbox}[wd=\linewidth,sep=1.8mm]{takeaway}
+        {\footnotesize\textbf{Repère validé (FE)}\par\smallskip
+        $\hat\beta_{\ln y_0}=-0{,}0340$ (é.-t. cluster $0{,}0035$), significatif à 1\,\%.\par\smallskip
+        $b=3{,}46$\,\%/an ; $t_{1/2}=20{,}2$ ans.\par\smallskip
+        \textbf{Lecture :} H1 attend $\beta_{\ln y_0}<0$ ; H4 compare cette vitesse FE à celle du SDM.\par}
+      \end{beamercolorbox}
+    \end{column}
+  \end{columns}
+  {\footnotesize\color{mitShade}Source~: rapport, § Méthode et § Résultats ; script 02 (\texttt{within twoways}).\par}
+\end{frame}
+
+\begin{frame}{Espace · Écriture générale du modèle}
+  \[
+    y_t=\rho Wy_t+X_t\beta+WX_t\theta+\mu+\tau_t\mathbf{1}_N+\varepsilon_t,
+    \qquad y_t\equiv g_t.
+  \]
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.51\textwidth}
+      {\footnotesize
+      \begin{itemize}\setlength{\itemsep}{.16em}
+        \item $g_t\equiv y_t$, $\varepsilon_t$ : vecteurs $N\times1$ de croissance et d'erreur pour l'année $t$ ; $X_t$ : matrice $N\times5$ des variables $(\ln y_0,inv,pop,edu,rd)$ ; $\beta$, $\theta$ : vecteurs $5\times1$ (propres, voisins).
+        \item $W$ : matrice $N\times N$ des 5 plus proches voisines, lignes normalisées (poids $1/5$), diagonale nulle.
+        \item $\mu$ : effets fixes régionaux ; $\tau_t$ : effet fixe annuel ; $\mathbf{1}_N$ : vecteur de uns.
+      \end{itemize}}
+    \end{column}
+    \begin{column}{.45\textwidth}
+      {\footnotesize
+      \begin{itemize}\setlength{\itemsep}{.16em}
+        \item $\rho$ : coefficient du retard spatial $Wg_t$ ; $\theta_k$ : coefficient de la caractéristique voisine $(Wx_k)_t$.
+        \item Erreur spatiale éventuelle : $\varepsilon_t=\lambda W\varepsilon_t+\nu_t$ ; $\lambda$ : coefficient d'erreur, $\nu_t$ : bruit blanc de variance $\sigma^2$.
+        \item Le rapport note $u_t$ l'erreur et $\varepsilon_t$ l'innovation ; ici $\nu_t$ est l'innovation.
+      \end{itemize}}
+    \end{column}
+  \end{columns}
+  \Takeaway{\textbf{H2} attend $\rho>0$ (ou $\lambda>0$) ; \textbf{H3} attend des $\theta_k$ et des effets indirects significatifs. Les restrictions sur $\rho$, $\lambda$ et $\theta$ définissent les huit modèles.}
+  {\footnotesize\color{mitShade}Source~: rapport, § Méthode (GNS à doubles effets fixes) ; script 02.\par}
+\end{frame}
+
+\begin{frame}{H2--H3 · Le SDM en équation}
+  \[
+    g_{it}=\rho(Wg_t)_i+\sum_{k=1}^{5}\beta_k x_{k,it}
+    +\sum_{k=1}^{5}\theta_k(Wx_{k,t})_i+\mu_i+\tau_t+\varepsilon_{it}.
+  \]
+  {\footnotesize
+  \begin{itemize}\setlength{\itemsep}{.18em}
+    \item Pour la région $i$ et l'année $t$, $\rho(Wg_t)_i$ : lien avec la croissance moyenne des 5 voisines ; \textbf{H2} attend $\rho>0$. Validé : $\hat\rho=0{,}511^{***}$ (é.-t. $0{,}016$).
+    \item Pour la variable $k$, $\sum_k\beta_k x_{k,it}=x_{it}'\beta$ : rôle des caractéristiques propres de la région $i$ ; \textbf{H1} attend $\beta_{\ln y_0}<0$.
+    \item $\sum_k\theta_k(Wx_{k,t})_i=(Wx_t)_i'\theta$ : rôle des mêmes caractéristiques chez les voisines ; \textbf{H3} attend des effets indirects significatifs. Ici $\theta_{\ln y_0}$ et $\theta_{inv}$ sont significatifs à 1\,\%.
+    \item SDM $=$ GNS avec $\lambda=0$ (pas d'erreur spatiale). \textbf{H4} : GNS contre SDM, LR $=0{,}81$ ; $p=0{,}369$ (non-rejet), AIC et BIC minimaux.
+  \end{itemize}}
+  \Takeaway{Le SDM combine un lien de croissance entre voisines ($\rho$) et des liens via leurs caractéristiques ($\theta$) ; il ne suppose pas constant l'effet marginal d'une variable.}
+  {\footnotesize\color{mitShade}Source~: rapport, § Méthode et tableaux 3--4 ; \texttt{10\_spatial\_coefs.csv}.\par}
+\end{frame}
+
+\begin{frame}{H3 · Du coefficient aux effets spatiaux}
+  \[
+  \begin{aligned}
+    S_k(W)&=(I_N-\rho W)^{-1}(\beta_k I_N+\theta_k W),\\
+    \mathrm{Direct}_k&=\frac{1}{N}\operatorname{tr}(S_k),\qquad
+    \mathrm{Total}_k=\frac{1}{N}\mathbf{1}_N' S_k(W)\mathbf{1}_N=\frac{\beta_k+\theta_k}{1-\rho},\\
+    \mathrm{Indirect}_k&=\mathrm{Total}_k-\mathrm{Direct}_k.
+  \end{aligned}
+  \]
+  {\footnotesize
+  \begin{itemize}\setlength{\itemsep}{.08em}
+    \item $S_k(W)$ : matrice $N\times N$ des effets marginaux de $x_k$ ; l'entrée $(i,j)$ relie $x_{jk}$ à $g_i$.
+    \item Diagonale de $S_k(W)$ : effets directs (même région) ; hors-diagonale : effets indirects (autres régions). $I_N$ : identité ; $\operatorname{tr}$ : trace ; $\mathbf{1}_N$ : vecteur de uns.
+    \item $(I_N-\rho W)^{-1}$ : multiplicateur spatial des rétroactions ; $\beta_k$ et $\theta_k$ : coefficients propre et voisin de $x_k$.
+    \item $\hat\delta$, $\hat V$ : paramètres et covariance estimés ; $B=2\,000$ tirages de $\mathcal{N}(\hat\delta,\hat V)$ donnent moyenne et écart-type simulés.
+  \end{itemize}}
+  \Takeaway{\textbf{H3} est soutenue si l'effet indirect est significatif ; le coefficient brut n'est pas l'effet marginal, car les rétroactions déplacent le total.}
+  {\footnotesize\color{mitShade}Source~: rapport, § Méthode ; script 02 (\texttt{sim\_effects()}) ; \texttt{11\_effects.csv}.\par}
+\end{frame}
+
+\begin{frame}{H1--H3 · Les effets du SDM en chiffres}
+  \vspace{-2mm}
+  \centering
+  {\scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.0}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Variable} & \textbf{Direct} & \textbf{Indirect} & \textbf{Total} \\
+    \midrule
+    $\ln y_0$ & $-0{,}0564^{***}$ (0,0045) & $0{,}0256^{***}$ (0,0070) & $-0{,}0308^{***}$ (0,0058) \\
+    Investissement (\% PIB) & $0{,}00018^{***}$ (0,00005) & $0{,}00108^{***}$ (0,00022) & $0{,}00126^{***}$ (0,00025) \\
+    Population (log) & $-0{,}0185^{***}$ (0,0034) & $-0{,}0201^{**}$ (0,0083) & $-0{,}0386^{***}$ (0,0086) \\
+    Éducation (\%) & $-0{,}00002$ (0,00013) & $0{,}00004$ (0,00041) & $0{,}00002$ (0,00044) \\
+    R\&D (\% PIB) & $-0{,}00054$ (0,00088) & $-0{,}00262$ (0,00315) & $-0{,}00315$ (0,00359) \\
+    \bottomrule
+  \end{tabular}\par}
+  \vspace{-.5mm}
+  \raggedright
+  {\scriptsize \textbf{Unités :} $g$ en décimal ; investissement $\times100$ : $+0{,}018$ / $+0{,}108$ / $+0{,}126$ point de croissance par point de FBCF/PIB.\\ (direct / indirect / total). É.-t. simulés entre parenthèses ; $^{***}p<0{,}01$, $^{**}p<0{,}05$, $^{*}p<0{,}10$.\par}
+  \vspace{-.5mm}
+  \Takeaway{\textbf{H1 :} direct et total du revenu initial négatifs, significatifs à 1\,\%. \textbf{H3 :} indirect significatif pour $\ln y_0$ et l'investissement ; non établi pour l'éducation et la R\&D.}
+  {\footnotesize\color{mitShade}Source~: rapport, tableau 5 ; \texttt{11\_effects.csv} ($B=2\,000$).\par}
+\end{frame}
+
+\begin{frame}{H4 · Vitesse de convergence et demi-vie}
+  \[
+    b=-\frac{\ln(1+h\,d_{\ln y_0})}{h},\qquad t_{1/2}=\frac{\ln 2}{b}.
+  \]
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}
+      {\footnotesize
+      \begin{itemize}\setlength{\itemsep}{.06em}
+        \item $d_{\ln y_0}$ : effet direct estimé de $\ln y_0$ sur $g$.
+        \item $h$ : horizon ($1$ annuel ; $3$ triennal).
+        \item $b$ : vitesse annuelle (décimale ; $\times100$ en \%/an).
+      \end{itemize}}
+    \end{column}
+    \begin{column}{.49\textwidth}
+      {\footnotesize
+      \begin{itemize}\setlength{\itemsep}{.06em}
+        \item $t_{1/2}$ : demi-vie (ans) pour diviser par deux l'écart à l'équilibre estimé ; pas le temps de rejoindre les plus riches.
+        \item $B=2\,000$ tirages : $b^{(b)}$ et $t_{1/2}^{(b)}$ recalculés puis moyennés.
+      \end{itemize}}
+    \end{column}
+  \end{columns}
+  \vspace{1mm}
+  \centering
+  {\footnotesize
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    & $d_{\ln y_0}$ & $b$ (\%/an) & $t_{1/2}$ (ans) \\
+    \midrule
+    FE & $-0{,}0340^{***}$ & $3{,}46$ & $20{,}2$ \\
+    SDM & $-0{,}0564^{***}$ & $5{,}81$ \; {\scriptsize(é.-t. $0{,}47$)} & $12{,}0$ \; {\scriptsize(é.-t. $1{,}0$)} \\
+    \bottomrule
+  \end{tabular}\par}
+  \Takeaway{\textbf{H4 :} la vitesse estimée dépend de la spécification (FE vs SDM). \textbf{H1 :} $d_{\ln y_0}<0$ et $b>0$ vont dans le sens d'un rattrapage conditionnel.}
+  {\scriptsize\color{mitShade}Source~: rapport, § Méthode et § Résultats ; \texttt{11\_convergence\_speed.csv}. $^{***}p<0{,}01$.\par}
+\end{frame}
+
+\begin{frame}{H1--H4 · Des équations aux résultats}
+  \vspace{-1mm}
+  {\scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.08}
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{H} & \textbf{Équation, mesure} & \textbf{Résultat chiffré} & \textbf{Lecture} \\
+    \midrule
+    \textbf{H1} & $\beta_{\ln y_0}<0$ ; $d_{\ln y_0}$, $b$ & FE : $\hat\beta=-0{,}0340^{***}$ ; SDM : $d=-0{,}0564^{***}$, total $-0{,}0308^{***}$ ; $b=5{,}81$\,\%/an & Convergence conditionnelle soutenue ; pas de preuve causale. \\
+    \addlinespace[1pt]
+    \textbf{H2} & $I$ de Moran, LM ; $\rho$ (SDM), $\lambda$ (SEM) & $I$ croissance $>0$ chaque année ($p\le0{,}0002$) ; $\hat\rho=0{,}511^{***}$ ; $\hat\lambda=0{,}524^{***}$ & Dépendance positive soutenue ; association, pas mécanisme. \\
+    \addlinespace[1pt]
+    \textbf{H3} & $\theta$, $S_k(W)$, effet indirect & $\ln y_0$ : ind. $+0{,}0256^{***}$ ; inv. ($+1$ pp) : $+0{,}018$ / $+0{,}108$ / $+0{,}126$ pp & Soutenue (revenu initial, investissement) ; non établie (éducation, R\&D). \\
+    \addlinespace[1pt]
+    \textbf{H4} & $b$, $t_{1/2}$ ; AIC, BIC, LR/Wald ; variantes & AIC $-22\,851{,}2$ ; BIC $-22\,773{,}1$ ; GNS$\to$SDM : LR $=0{,}81$ ($p=0{,}369$) ; $b$ : $3{,}46\to5{,}81$\,\% & SDM : meilleur compromis ; vitesse sensible au modèle ; GNS parfois mieux classé. \\
+    \bottomrule
+  \end{tabularx}\par}
+  \Takeaway{Seuls les effets significatifs sont présentés comme établis ; les autres restent non concluants, et non « nuls ».}
+  {\scriptsize\color{mitShade}Source~: rapport, § Résultats, § Discussions ; tableaux 3--6 ; *** p<0,01, ** p<0,05, * p<0,10.\par}
 \end{frame}
 
 \begin{frame}{Huit spécifications comparées}
